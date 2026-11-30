@@ -26,25 +26,18 @@ export default function Books() {
         </p>
       </div>
 
-       <Link
-  to="/books/under-the-baobab"
-  style={{
-    display: 'inline-block',
-    background: '#927443',
-    color: '#FFFFFF',
-    padding: '18px 28px',
-    fontSize: '15px',
-    fontWeight: 600,
-    letterSpacing: '1px',
-    textDecoration: 'none',
-    borderRadius: '4px',
-    marginBottom: '32px',
-    border: '1px solid #EAC76D',
-    boxShadow: '0 0 10px #EAC76D, 0 0 22px rgba(234,184,75,0.55)'
-  }}
->
-  DOWNLOAD UNDER THE BAOBAB FOR FREE →
-</Link>
+            <Link
+        to="/books/under-the-baobab"
+        className="book-buy-link"
+        style={{
+          background: '#927443',
+          color: '#FFFFFF',
+          padding: '18px 28px',
+          marginBottom: '32px'
+        }}
+      >
+        DOWNLOAD UNDER THE BAOBAB FOR FREE →
+      </Link>
 
       <div className="books-grid">
         {books.map((b, i) => (
