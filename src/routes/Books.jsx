@@ -28,7 +28,7 @@ export default function Books() {
 
             <Link
         to="/books/under-the-baobab"
-        className="book-buy-link"
+className="btn btn--sm hero__btn-complimentary"
         style={{
           background: '#927443',
           color: '#FFFFFF',
