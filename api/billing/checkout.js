@@ -130,7 +130,7 @@ export default {
     try {
       session = await stripe.checkout.sessions.create(
         {
-          mode: 'subscription', branding_settings: { display_name: 'ÉCLAT' },
+          mode: 'subscription',
           line_items: [{ price: priceId, quantity: 1 }],
           customer: user.stripe_customer_id || undefined,
           client_reference_id: String(user.id),
@@ -168,7 +168,7 @@ export default {
         try {
           session = await stripe.checkout.sessions.create(
             {
-              mode: 'subscription', branding_settings: { display_name: 'ÉCLAT' },
+              mode: 'subscription',
               line_items: [{ price: priceId, quantity: 1 }],
               customer: undefined,
               client_reference_id: String(user.id),
