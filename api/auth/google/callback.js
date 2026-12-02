@@ -96,7 +96,8 @@ export default {
           redirect_uri: redirectUri,
           grant_type: 'authorization_code',
         }),
-      })      if (!tokenRes.ok) {
+      })     
+        if (!tokenRes.ok) {
         const body = await tokenRes.json().catch(() => null)
         const knownErrors = [
           'invalid_client',
