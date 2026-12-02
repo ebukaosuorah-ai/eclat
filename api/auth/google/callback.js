@@ -96,8 +96,20 @@ export default {
           redirect_uri: redirectUri,
           grant_type: 'authorization_code',
         }),
-      })
-      if (!tokenRes.ok) throw new Error(`token exchange failed: ${tokenRes.status}`)
+      })      if (!tokenRes.ok) {
+        const body = await tokenRes.json().catch(() => null)
+        const knownErrors = [
+          'invalid_client',
+          'invalid_grant',
+          'redirect_uri_mismatch',
+          'unauthorized_client',
+          'invalid_request',
+        ]
+        const reason = knownErrors.includes(body?.error) ? body.error : 'other'
+        console.error('Google token endpoint rejected the request', tokenRes.status, reason)
+        throw new Error('token exchange failed')
+      }
+      
       const tokenBody = await tokenRes.json()
       idToken = tokenBody.id_token
       if (!idToken) throw new Error('no id_token in token response')
