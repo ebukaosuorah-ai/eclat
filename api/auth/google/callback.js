@@ -102,6 +102,7 @@ export default {
       idToken = tokenBody.id_token
       if (!idToken) throw new Error('no id_token in token response')
     } catch {
+      console.error('Google sign-in: token exchange failed')
       return redirectWithError(returnTo, headers)
     }
 
