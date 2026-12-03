@@ -80,6 +80,9 @@ export default {
     if (!isProductKey(key)) {
       return new Response('Unknown product', { status: 400 })
     }
+    if (key === 'book-hardcopy') {
+      return redirectTo('/books', request)
+    }
     const product = checkoutProductFor(key)
     const stripe = stripeForProductId(product.productId)
     const [firstProductId, secondProductId = firstProductId] = productIdsFor(key)
