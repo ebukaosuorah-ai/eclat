@@ -25,6 +25,7 @@ function ProductTile({ product, priceInfo, pricesLoading, subs, preselected, set
   // "Subscribe" button that redirects silently back here.
   const owned = !!record && ['active', 'trialing', 'past_due'].includes(record.status)
 
+  const isPrintBook = product.key === 'book-hardcopy'
   const intervalData = priceInfo?.intervals?.[interval]
   const priceLabel = intervalData ? formatAmount(intervalData.amount) : null
   const showSkeleton = pricesLoading || !priceLabel
@@ -44,38 +45,48 @@ function ProductTile({ product, priceInfo, pricesLoading, subs, preselected, set
 
       <span className="plan__row">
         <span className="plan__name">{product.name}</span>
-        <span className="plan__price">
-          {showSkeleton ? <span className="plan__skeleton" aria-hidden="true" /> : priceLabel}
-        </span>
+        {!isPrintBook && (
+          <span className="plan__price">
+            {showSkeleton ? <span className="plan__skeleton" aria-hidden="true" /> : priceLabel}
+          </span>
+        )}
       </span>
 
-      <span className="plan__interval">
-        <span className="chips" role="group" aria-label={`${product.name} billing interval`}>
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={interval === 'monthly'}
-            onClick={() => setInterval_('monthly')}
-          >
-            Bi-monthly
-          </button>
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={interval === 'annual'}
-            onClick={() => setInterval_('annual')}
-          >
-            Annual
-          </button>
+      {!isPrintBook && (
+        <span className="plan__interval">
+          <span className="chips" role="group" aria-label={`${product.name} billing interval`}>
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={interval === 'monthly'}
+              onClick={() => setInterval_('monthly')}
+            >
+              Bi-monthly
+            </button>
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={interval === 'annual'}
+              onClick={() => setInterval_('annual')}
+            >
+              Annual
+            </button>
+          </span>
         </span>
-      </span>
+      )}
 
       <span className="plan__note">
-        {owned ? (
+        {isPrintBook && (
+          <Link to="/books" className="btn">
+            Browse books
+          </Link>
+        )}
+        {owned && (
           <Link to="/account" className="btn btn--ghost">
             Manage
           </Link>
-        ) : (
+        )}
+        {!isPrintBook && !owned && (
           <a href={checkoutHref} className="btn">
             Subscribe
           </a>
