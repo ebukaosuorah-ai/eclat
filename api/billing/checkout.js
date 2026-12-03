@@ -15,9 +15,9 @@
  * `interval` selects which one; defaults to monthly if omitted/invalid.
  */
 import { sql } from '../../lib/db.js'
-import { getProduct, isProductKey } from '../../lib/products.js'
+import { ECLAT_ONLINE_LIVE_PRODUCT, isProductKey, productIdsFor } from '../../lib/products.js'
 import { hashToken, parseCookies } from '../../lib/session.js'
-import { stripe } from '../../lib/stripe.js'
+import { checkoutProductFor, stripeForProductId } from '../../lib/stripe.js'
 
 // WR-07: canonical, server-controlled public origin for the Stripe Checkout
 // success/cancel URLs — never the incoming request's Host-derived origin (a
@@ -80,7 +80,9 @@ export default {
     if (!isProductKey(key)) {
       return new Response('Unknown product', { status: 400 })
     }
-    const product = getProduct(key)
+    const product = checkoutProductFor(key)
+    const stripe = stripeForProductId(product.productId)
+    const [firstProductId, secondProductId = firstProductId] = productIdsFor(key)
 
     const cookies = parseCookies(request.headers.get('cookie'))
     const raw = cookies.session
@@ -90,6 +92,7 @@ export default {
 
     const hash = hashToken(raw)
     let user
+    let customerId
     try {
       const { rows } = await sql`
         SELECT u.id, u.stripe_customer_id FROM sessions s
@@ -107,11 +110,21 @@ export default {
       // boundary.
       const { rows: existing } = await sql`
         SELECT 1 FROM subscriptions
-        WHERE user_id = ${user.id} AND stripe_product_id = ${product.productId}
+        WHERE user_id = ${user.id} AND stripe_product_id IN (${firstProductId}, ${secondProductId})
           AND status IN ('active', 'trialing', 'past_due')
       `
       if (existing.length) {
         return redirectTo('/subscribe', request)
+      }
+      customerId = user.stripe_customer_id
+      if (product === ECLAT_ONLINE_LIVE_PRODUCT) {
+        const { rows: customers } = await sql`
+          SELECT stripe_customer_id FROM subscriptions
+          WHERE user_id = ${user.id} AND stripe_product_id = ${product.productId}
+            AND stripe_customer_id IS NOT NULL
+          ORDER BY updated_at DESC, stripe_subscription_id DESC LIMIT 1
+        `
+        customerId = customers[0]?.stripe_customer_id
       }
     } catch {
       // Fail closed on a DB error — never proceed to create a real Checkout
@@ -132,7 +145,7 @@ export default {
         {
           mode: 'subscription',
           line_items: [{ price: priceId, quantity: 1 }],
-          customer: user.stripe_customer_id || undefined,
+          customer: customerId || undefined,
           client_reference_id: String(user.id),
           subscription_data: { metadata: { userId: String(user.id) } },
           success_url: successUrl,
@@ -159,7 +172,7 @@ export default {
       // etc.) must still fail closed exactly as before — this is not a
       // generic retry-on-any-error, only this one narrow, known-safe case.
       const isStaleCustomer =
-        user.stripe_customer_id &&
+        customerId &&
         err?.type === 'StripeInvalidRequestError' &&
         err?.code === 'resource_missing' &&
         err?.param === 'customer'

@@ -24,7 +24,8 @@
  */
 import { sql } from '../../lib/db.js'
 import { getSessionUser } from '../../lib/session-user.js'
-import { stripe } from '../../lib/stripe.js'
+import { isProductKey, productIdsFor } from '../../lib/products.js'
+import { stripeForProductId } from '../../lib/stripe.js'
 
 // WR-07: canonical, server-controlled public origin for the portal's
 // return_url — never the incoming request's Host-derived origin (a crafted
@@ -84,15 +85,24 @@ export default {
     // 4. Body { action } enum validation (D-08) — only the fixed action is
     // read; the client never supplies a user-id or customer-id (D-07/T7).
     let action
+    let product
     try {
       const body = await request.json()
       action = body.action
+      product = body.product
     } catch {
       return Response.json({ error: 'unavailable' }, { status: 400, headers: noStore })
     }
     if (action !== 'manage' && action !== 'payment_method_update') {
       return Response.json({ error: 'unavailable' }, { status: 400, headers: noStore })
     }
+
+    if (product !== undefined && !isProductKey(product)) {
+      return Response.json({ error: 'unavailable' }, { status: 400, headers: noStore })
+    }
+    const [firstProductId = null, secondProductId = firstProductId] = product
+      ? productIdsFor(product)
+      : []
 
     // 5-7. Own-customer scoping + portal session + response. Wrapped so any
     // failure (DB or Stripe) degrades to a generic 500 — the StripeError is
@@ -101,8 +111,13 @@ export default {
       // 5. Own-customer scoping (D-07/T7): stripe_customer_id comes from the
       // user's OWN subscriptions rows, never the client.
       const { rows } = await sql`
-        SELECT stripe_customer_id FROM subscriptions
-        WHERE user_id = ${session.user.id} LIMIT 1
+        SELECT stripe_customer_id, stripe_product_id FROM subscriptions
+        WHERE user_id = ${session.user.id}
+          AND stripe_customer_id IS NOT NULL
+          AND (${firstProductId}::text IS NULL OR stripe_product_id IN (${firstProductId}, ${secondProductId}))
+        ORDER BY (status IN ('active', 'trialing', 'past_due')) DESC,
+          updated_at DESC, stripe_subscription_id DESC
+        LIMIT 1
       `
       const customer = rows[0]?.stripe_customer_id
       if (!customer) {
@@ -112,6 +127,7 @@ export default {
       // 6. Portal session (D-05/D-06): return_url from PUBLIC_ORIGIN ONLY
       // (WR-07/T4); payment_method_update deep-links the portal's card-update
       // flow (D-08).
+      const stripe = stripeForProductId(rows[0].stripe_product_id)
       const portal = await stripe.billingPortal.sessions.create({
         customer,
         return_url: `${PUBLIC_ORIGIN}/account`,

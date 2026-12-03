@@ -40,7 +40,7 @@
  */
 import { sql } from '../../../lib/db.js'
 import { gatedParagraphsFor } from '../../../lib/gated-content.js'
-import { getProduct } from '../../../lib/products.js'
+import { productIdsFor } from '../../../lib/products.js'
 import { getSessionUser } from '../../../lib/session-user.js'
 
 // ============================================================================
@@ -104,10 +104,11 @@ export default {
       // memoized. status = 'active' ONLY (D-06); eclat-online productId
       // ONLY (D-03/GATE-03); no date comparison (D-05 — any active Online
       // subscription unlocks the entire back-archive).
+      const [legacyProductId, liveProductId] = productIdsFor('eclat-online')
       const { rows } = await sql`
         SELECT 1 FROM subscriptions
         WHERE user_id = ${session.user.id}
-          AND stripe_product_id = ${getProduct('eclat-online').productId}
+          AND stripe_product_id IN (${legacyProductId}, ${liveProductId})
           AND status = 'active'
         LIMIT 1
       `
