@@ -14,12 +14,8 @@
  * or tokens, only Stripe's own status value verbatim plus current_period_end.
  */
 import { sql } from '../../lib/db.js'
-import { isProductKey, PRODUCTS } from '../../lib/products.js'
+import { PRODUCT_ID_TO_KEY } from '../../lib/products.js'
 import { getSessionUser } from '../../lib/session-user.js'
-
-const PRODUCT_ID_TO_KEY = Object.fromEntries(
-  Object.entries(PRODUCTS).map(([key, { productId }]) => [productId, key]),
-)
 
 export default {
   async fetch(request) {
@@ -32,12 +28,14 @@ export default {
       const { rows } = await sql`
         SELECT stripe_product_id, status, current_period_end
         FROM subscriptions WHERE user_id = ${session.user.id}
+        ORDER BY (status IN ('active', 'trialing', 'past_due')) DESC,
+          updated_at DESC, stripe_subscription_id DESC
       `
 
       const subscriptions = {}
       for (const row of rows) {
         const key = PRODUCT_ID_TO_KEY[row.stripe_product_id]
-        if (!key || !isProductKey(key)) continue
+        if (!key || subscriptions[key]) continue
         subscriptions[key] = {
           status: row.status,
           current_period_end: row.current_period_end,

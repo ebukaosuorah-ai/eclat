@@ -20,7 +20,7 @@
 import { sql } from '../../lib/db.js'
 import { PRODUCT_ID_TO_KEY, planLabelFor } from '../../lib/products.js'
 import { getSessionUser } from '../../lib/session-user.js'
-import { stripe } from '../../lib/stripe.js'
+import { stripeForProductId } from '../../lib/stripe.js'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -60,6 +60,8 @@ export default {
         SELECT stripe_product_id, status, current_period_end,
                stripe_customer_id, stripe_price_id, stripe_subscription_id
         FROM subscriptions WHERE user_id = ${session.user.id}
+        ORDER BY (status IN ('active', 'trialing', 'past_due')) DESC,
+          updated_at DESC, stripe_subscription_id DESC
       `)
 
       // Step 3 — slug-keyed base map (D-02/D-16): unknown product ids are
@@ -69,7 +71,7 @@ export default {
       rowForKey = {}
       for (const row of rows) {
         const key = PRODUCT_ID_TO_KEY[row.stripe_product_id]
-        if (!key) continue
+        if (!key || subscriptions[key]) continue
         subscriptions[key] = {
           status: row.status,
           planLabel: planLabelFor(row.stripe_price_id),
@@ -85,12 +87,21 @@ export default {
       return Response.json({ error: 'unavailable' }, { status: 500, headers: noStore })
     }
 
-    // Step 4 — best-effort live Stripe enrichment (D-07 single customer).
-    // Each section is an independent try/catch that leaves its section's
-    // `available: false` on failure (D-04) — never one big try, never a
-    // 502 on /api/billing/account.
-    const customerId = rows[0]?.stripe_customer_id
-    if (customerId) {
+    // Enrich each Stripe customer once, using the account that owns the subscription.
+    const customersByAccount = new Map()
+    for (const [key, row] of Object.entries(rowForKey)) {
+      const stripe = stripeForProductId(row.stripe_product_id)
+      const customerId = row.stripe_customer_id
+      if (!stripe || !customerId) continue
+      if (!customersByAccount.has(stripe)) customersByAccount.set(stripe, new Map())
+      const customers = customersByAccount.get(stripe)
+      if (!customers.has(customerId)) customers.set(customerId, [])
+      customers.get(customerId).push(key)
+    }
+    const billingGroups = [...customersByAccount].flatMap(([stripe, customers]) =>
+      [...customers].map(([customerId, keys]) => ({ stripe, customerId, keys })),
+    )
+    await Promise.all(billingGroups.map(async ({ stripe, customerId, keys }) => {
       // Section A — live cancel_at_period_end + renewal (D-14): the DB does
       // not persist the cancel flag (upsertSubscription never writes it), so
       // read it live. current_period_end lives on the first subscription
@@ -99,7 +110,7 @@ export default {
       try {
         const { data } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 })
         liveSubs = data
-        for (const key of Object.keys(subscriptions)) {
+        for (const key of keys) {
           const held = rowForKey[key]
           const live = liveSubs.find((sub) => sub.id === held.stripe_subscription_id)
           if (!live) continue
@@ -139,7 +150,7 @@ export default {
             expMonth: pm.card.exp_month,
             expYear: pm.card.exp_year,
           }
-          for (const key of Object.keys(subscriptions)) {
+          for (const key of keys) {
             subscriptions[key].card = card
           }
         }
@@ -147,8 +158,8 @@ export default {
         // Leave card.available = false → the UI renders '—' (D-04/D-15).
       }
 
-      // Section C — invoices (D-09..D-12): one shared list for ALL held
-      // products, most-recent-first (Stripe's natural ordering), limit 12,
+      // Section C — invoices are shared by the products billed to this customer.
+      // Stripe returns the most recent first. Limit 12,
       // no pagination (D-10). Only presentation-safe fields cross the wire.
       try {
         const { data } = await stripe.invoices.list({ customer: customerId, limit: 12, status: 'paid' })
@@ -158,13 +169,13 @@ export default {
           amount_paid: invoice.amount_paid,
           hosted_invoice_url: invoice.hosted_invoice_url,
         }))
-        for (const key of Object.keys(subscriptions)) {
+        for (const key of keys) {
           subscriptions[key].invoices = { available: true, items }
         }
       } catch {
         // Leave invoices.available = false → the error note (D-04).
       }
-    }
+    }))
 
     // Step 5 — always 200 with DB state, even if every section failed (D-04).
     return Response.json({ subscriptions }, { headers: noStore })

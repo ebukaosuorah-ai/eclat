@@ -13,7 +13,7 @@
  * client bypass the allowlist enforced by api/billing/checkout.js.
  */
 import { PRODUCTS } from '../../lib/products.js'
-import { stripe } from '../../lib/stripe.js'
+import { checkoutProductFor, stripeForProductId } from '../../lib/stripe.js'
 
 export default {
   async fetch(request) {
@@ -22,8 +22,10 @@ export default {
     }
 
     const products = {}
-    for (const [key, product] of Object.entries(PRODUCTS)) {
+    for (const key of Object.keys(PRODUCTS)) {
       try {
+        const product = checkoutProductFor(key)
+        const stripe = stripeForProductId(product.productId)
         const [monthly, annual] = await Promise.all([
           stripe.prices.retrieve(product.prices.monthly),
           stripe.prices.retrieve(product.prices.annual),

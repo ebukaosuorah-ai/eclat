@@ -67,14 +67,14 @@ export default function Account() {
   }
 
   // Portal CTA (WR-06): never an anchor or popup. POST the fixed
-  // { action } enum, then assign the server-returned URL. A non-ok response
+  // action and product slug, then assign the server-returned URL. A non-ok response
   // is a no-op — the DB-driven page state stays on screen (D-04). Returning
   // to /account remounts the route → fresh useAccount fetch (D-06 §7).
-  async function openPortal(action) {
+  async function openPortal(action, product) {
     const res = await fetch('/api/billing/portal', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action }),
+      body: JSON.stringify({ action, product }),
     })
     if (!res.ok) return
     const { url } = await res.json()
@@ -92,13 +92,12 @@ export default function Account() {
   const invoicesUnavailable = heldKeys.some(
     (key) => subs[key].invoices && subs[key].invoices.available === false
   )
-  // The server intentionally assigns the SAME shared invoice list to every
-  // held product key (one Stripe customer, one invoice list — see
-  // api/billing/account.js Section C) — read it from a single held key
-  // rather than combining every held product's copy, which would just
-  // duplicate the identical list once per held product.
-  const invoiceItems = ((subs[heldKeys[0]] && subs[heldKeys[0]].invoices && subs[heldKeys[0]].invoices.items) || [])
-    .slice() // defensive shallow copy — never mutate the underlying payload
+  // Products billed to the same Stripe customer share an invoice list.
+  const invoices = heldKeys.flatMap((key) => subs[key].invoices?.items ?? [])
+  const invoiceItems = [...new Map(invoices.map((invoice) => [
+    invoice.hosted_invoice_url ?? invoice.number,
+    invoice,
+  ])).values()]
     .sort((a, b) => b.created - a.created) // most-recent-first (D-10)
     .slice(0, 12) // cap at 12 rows (D-09)
 
@@ -209,7 +208,7 @@ export default function Account() {
                         <button
                           type="button"
                           className="btn btn--sm"
-                          onClick={() => openPortal('manage')}
+                          onClick={() => openPortal('manage', key)}
                         >
                           Manage
                         </button>
@@ -240,7 +239,7 @@ export default function Account() {
                           type="button"
                           className="btn btn--sm"
                           style={{ marginLeft: 'auto', flex: '0 0 auto' }}
-                          onClick={() => openPortal('payment_method_update')}
+                          onClick={() => openPortal('payment_method_update', key)}
                         >
                           Update payment method
                         </button>
@@ -269,7 +268,7 @@ export default function Account() {
                 {invoiceItems.map((item) => {
                   const { number, created, amount_paid, hosted_invoice_url } = item
                   return (
-                    <div className="invoice" key={number}>
+                    <div className="invoice" key={hosted_invoice_url ?? number}>
                       <span className="invoice__date">
                         {DATE_FMT.format(new Date(created * 1000))}
                       </span>

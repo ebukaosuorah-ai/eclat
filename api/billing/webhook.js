@@ -35,7 +35,8 @@
  * error messages.
  */
 import { db } from '../../lib/db.js'
-import { stripe } from '../../lib/stripe.js'
+import { ECLAT_ONLINE_LIVE_PRODUCT } from '../../lib/products.js'
+import { eclatOnlineStripe, eclatOnlineWebhookSecret, stripe } from '../../lib/stripe.js'
 
 // WR-05: fail fast at module load, mirroring lib/stripe.js (STRIPE_SECRET_KEY)
 // and lib/db.js (POSTGRES_URL) — an unset webhook signing secret must be a
@@ -55,11 +56,18 @@ if (!process.env.STRIPE_WEBHOOK_SECRET) {
  * back to a stripe_customer_id lookup if the metadata path can't be
  * trusted (row doesn't actually exist). Returns null if neither resolves.
  */
-async function resolveUserId(client, sub) {
+async function resolveUserId(client, sub, isEclatOnline) {
   const metadataUserId = sub.metadata?.userId // set via Pattern 2's subscription_data.metadata
   if (metadataUserId) {
     const { rows } = await client.query('SELECT id FROM users WHERE id = $1', [metadataUserId])
     if (rows.length) return rows[0].id
+  }
+  if (isEclatOnline) {
+    const { rows } = await client.query(
+      'SELECT user_id FROM subscriptions WHERE stripe_subscription_id = $1 AND stripe_product_id = $2',
+      [sub.id, ECLAT_ONLINE_LIVE_PRODUCT.productId],
+    )
+    return rows[0]?.user_id ?? null
   }
   if (sub.customer) {
     const { rows } = await client.query('SELECT id FROM users WHERE stripe_customer_id = $1', [
@@ -87,8 +95,11 @@ async function resolveUserId(client, sub) {
  * delayed older event can never overwrite a row that already reflects a
  * newer one (no resurrected-canceled / revoked-active subscriber).
  */
-async function upsertSubscription(client, sub, eventCreated) {
-  const userId = await resolveUserId(client, sub)
+async function upsertSubscription(client, sub, eventCreated, isEclatOnline) {
+  const item = sub.items.data[0]
+  const productId = item?.price?.product ?? null
+  if (isEclatOnline !== (productId === ECLAT_ONLINE_LIVE_PRODUCT.productId)) return
+  const userId = await resolveUserId(client, sub, isEclatOnline)
   if (!userId) {
     // Cannot reconcile yet (e.g. checkout.session.completed hasn't landed
     // and stripe_customer_id isn't backfilled) — record-only, no throw, so
@@ -101,9 +112,7 @@ async function upsertSubscription(client, sub, eventCreated) {
   // items.data[0] — Basil API version moved current_period_end (and the
   // price/product reference) off the subscription root onto the first
   // subscription item (RESEARCH.md Pitfall 2).
-  const item = sub.items.data[0]
   const priceId = item?.price?.id ?? null
-  const productId = item?.price?.product ?? null
   const currentPeriodEnd = item?.current_period_end
     ? new Date(item.current_period_end * 1000)
     : null
@@ -138,15 +147,24 @@ export default {
     const rawBody = await request.text()
     const signature = request.headers.get('stripe-signature')
 
+    const destinations = [[stripe, process.env.STRIPE_WEBHOOK_SECRET]]
+    if (eclatOnlineStripe) destinations.push([eclatOnlineStripe, eclatOnlineWebhookSecret])
     let event
-    try {
-      event = stripe.webhooks.constructEvent(rawBody, signature, process.env.STRIPE_WEBHOOK_SECRET)
-    } catch (err) {
-      // 400 — signature verification owns this status code. Never log the
-      // payload or the signing secret, only the failure reason.
-      console.error(`webhook: signature verification failed: ${err.message}`)
+    let eventStripe
+    for (const [client, secret] of destinations) {
+      try {
+        event = client.webhooks.constructEvent(rawBody, signature, secret)
+        eventStripe = client
+        break
+      } catch {
+        // The other Stripe account may have signed this delivery.
+      }
+    }
+    if (!event) {
+      console.error('webhook: signature verification failed')
       return new Response('Invalid signature', { status: 400 })
     }
+    const isEclatOnline = eventStripe === eclatOnlineStripe
 
     const client = await db.connect()
     try {
@@ -168,7 +186,7 @@ export default {
       switch (event.type) {
         case 'checkout.session.completed': {
           const session = event.data.object
-          if (session.customer && session.client_reference_id) {
+          if (!isEclatOnline && session.customer && session.client_reference_id) {
             await client.query(
               `UPDATE users SET stripe_customer_id = $1
                WHERE id = $2 AND (stripe_customer_id IS NULL OR stripe_customer_id <> $1)`,
@@ -176,8 +194,8 @@ export default {
             )
           }
           if (session.subscription) {
-            const sub = await stripe.subscriptions.retrieve(session.subscription)
-            await upsertSubscription(client, sub, event.created)
+            const sub = await eventStripe.subscriptions.retrieve(session.subscription)
+            await upsertSubscription(client, sub, event.created, isEclatOnline)
           }
           break
         }
@@ -185,7 +203,7 @@ export default {
         case 'customer.subscription.updated':
         case 'customer.subscription.deleted': {
           const sub = event.data.object
-          await upsertSubscription(client, sub, event.created)
+          await upsertSubscription(client, sub, event.created, isEclatOnline)
           break
         }
         case 'invoice.payment_failed': {
@@ -198,8 +216,9 @@ export default {
           if (subId) {
             await client.query(
               `UPDATE subscriptions SET status = 'past_due', updated_at = now()
-               WHERE stripe_subscription_id = $1`,
-              [subId],
+               WHERE stripe_subscription_id = $1
+                 AND (stripe_product_id IS NOT DISTINCT FROM $2) = $3`,
+              [subId, ECLAT_ONLINE_LIVE_PRODUCT.productId, isEclatOnline],
             )
           } else {
             console.error(`webhook: invoice.payment_failed ${event.id} has no resolvable subscription id`)
