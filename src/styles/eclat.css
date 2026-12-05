@@ -3070,3 +3070,51 @@ a.series-nav__item:hover {
     right: 0;
   }
 }
+
+/* Christmas palette across the holiday homepage. */
+body:has(.home--holiday) .header {
+  background: rgba(255, 248, 233, .94);
+  border-bottom-color: #a77c48;
+  box-shadow: 0 3px 0 #243b30;
+}
+
+.home--holiday {
+  background: #fff8eb;
+  --band: #f0e3cb;
+}
+
+.home--holiday .hero {
+  border-bottom: 3px double #c6975b;
+}
+
+.home--holiday .hero__wash {
+  background:
+    radial-gradient(ellipse at 0% 91%, #284033 0%, transparent 31%),
+    radial-gradient(ellipse at 100% 95%, #263d31 0%, transparent 32%),
+    radial-gradient(ellipse at 58% 24%, #57374e 0%, #382337 54%, #1e1524 100%);
+}
+
+.home--holiday .section-head {
+  border-bottom-color: #b99563;
+}
+
+.home--holiday .newest__cover > div {
+  outline: 1px solid #b99563;
+  outline-offset: 6px;
+  box-shadow: 0 14px 42px #94704b45;
+}
+
+.home--holiday .band {
+  border-block: 1px solid #c7a778;
+}
+
+.home--holiday .cta {
+  border-block: 3px double #c6975b;
+  background: radial-gradient(ellipse at 50% 110%, #354b39, #241928 76%);
+}
+
+body:has(.home--holiday) .footer {
+  background: #f0e3cb;
+  border-top-color: #b99563;
+  box-shadow: inset 0 3px 0 #293f34;
+}
