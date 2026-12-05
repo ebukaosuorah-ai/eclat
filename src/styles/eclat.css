@@ -1281,102 +1281,45 @@ a:hover .cover--book {
   color: rgba(247, 243, 236, 0.66);
 }
 
-/* --- seasonal: thanksgiving (remove after season) --- */
-/* Everything here is scoped under .home--thanksgiving (the class Home adds to main#main); flipping THANKSGIVING in Home.jsx turns it all off. */
-.home--thanksgiving .hero__wash {
-  background: radial-gradient(120% 80% at 50% 4%, #fffaf2 0%, #f4e6d2 55%, #e9d2b4 100%);
+/* Holiday accents for the homepage. */
+.home--holiday {
+  --band: #eee2cf;
 }
 
-.home--thanksgiving .hero__halo {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 250, 242, 0.94) 0%,
-    rgba(255, 250, 242, 0.78) 52%,
-    rgba(255, 250, 242, 0) 100%
-  );
+.home--holiday .hero__wash {
+  background:
+    radial-gradient(circle at 9% 23%, #bc925b 0 2px, transparent 3px),
+    radial-gradient(circle at 15% 34%, #d4b68e 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 26%, #d4b68e 0 2px, transparent 3px),
+    radial-gradient(circle at 93% 42%, #bc925b 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 14%, #fffcf5 0%, #f2e8d8 58%, #e7d4bd 100%);
 }
 
-.home--thanksgiving {
-  --band: #f1e3cd;
-}
-
-.home--thanksgiving .cta {
-  background: radial-gradient(70% 55% at 50% 100%, oklch(0.34 0.09 40) 0%, var(--ink) 72%);
-}
-
-/* Leaves: above the wash, below the fan (z 2) and copy (z 4); never clickable. */
-.home--thanksgiving .tg-leaves {
+.home--holiday .hero__wash::before,
+.home--holiday .hero__wash::after {
+  content: "❄" / "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
+  color: #947146;
+  opacity: .48;
   pointer-events: none;
 }
 
-/* The span is a full-height column, so translateY percentages are percentages of the hero height on every tier. */
-.home--thanksgiving .tg-leaf {
-  position: absolute;
-  top: 0;
-  left: var(--x);
-  width: var(--s);
-  height: 100%;
-  fill: currentColor;
-  opacity: 0;
-  animation: tgLeafFall var(--t) linear var(--d) infinite;
+.home--holiday .hero__wash::before {
+  inset: 14% auto auto 6%;
+  font-size: clamp(14px, 2.4vw, 34px);
 }
 
-.home--thanksgiving .tg-leaf svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  animation: tgLeafSway var(--w) ease-in-out var(--d) infinite alternate;
+.home--holiday .hero__wash::after {
+  inset: 28% 6% auto auto;
+  font-size: clamp(12px, 1.7vw, 24px);
 }
 
-.home--thanksgiving .tg-leaf--line {
-  fill-opacity: 0.12;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
+.home--holiday .hero__halo {
+  background: radial-gradient(closest-side, #fffaf0f5 0%, #fffaf0d6 52%, #fffaf000 100%);
 }
 
-@keyframes tgLeafFall {
-  0% {
-    transform: translateY(-8%);
-    opacity: 0;
-  }
-  8%,
-  85% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-@keyframes tgLeafSway {
-  from {
-    transform: translateX(-14px) rotate(var(--r));
-  }
-  to {
-    transform: translateX(14px) rotate(calc(var(--r) + 50deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home--thanksgiving .tg-leaves {
-    display: none;
-  }
-}
-
-@media (max-width: 767px) { /* bp:phone */
-  .home--thanksgiving .tg-leaf--wide {
-    display: none;
-  }
-
-  .home--thanksgiving .tg-leaf {
-    width: calc(var(--s) * 0.75);
-  }
+.home--holiday .cta {
+  background: radial-gradient(ellipse at 50% 100%, #532938, var(--ink) 72%);
 }
 
 /* --- archive ------------------------------------------------------------ */
