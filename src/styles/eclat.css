@@ -1287,35 +1287,111 @@ a:hover .cover--book {
 }
 
 .home--holiday .hero__wash {
-  background:
-    radial-gradient(circle at 9% 23%, #bc925b 0 2px, transparent 3px),
-    radial-gradient(circle at 15% 34%, #d4b68e 0 1px, transparent 2px),
-    radial-gradient(circle at 86% 26%, #d4b68e 0 2px, transparent 3px),
-    radial-gradient(circle at 93% 42%, #bc925b 0 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 14%, #fffcf5 0%, #f2e8d8 58%, #e7d4bd 100%);
+  background: radial-gradient(ellipse at 58% 24%, #57374e 0%, #382337 54%, #1e1524 100%);
 }
 
-.home--holiday .hero__wash::before,
-.home--holiday .hero__wash::after {
-  content: "❄" / "";
-  position: absolute;
-  color: #947146;
-  opacity: .48;
-  pointer-events: none;
+.home--holiday .hero__copy {
+  color: #fff4e6;
 }
 
-.home--holiday .hero__wash::before {
-  inset: 14% auto auto 6%;
-  font-size: clamp(14px, 2.4vw, 34px);
+.home--holiday .hero__flag {
+  color: #f2c98e;
 }
 
-.home--holiday .hero__wash::after {
-  inset: 28% 6% auto auto;
-  font-size: clamp(12px, 1.7vw, 24px);
+.home--holiday .hero__flag .dot {
+  background: currentColor;
+}
+
+.home--holiday .hero__lede,
+.home--holiday .hero__scroll {
+  color: #f3deca;
 }
 
 .home--holiday .hero__halo {
-  background: radial-gradient(closest-side, #fffaf0f5 0%, #fffaf0d6 52%, #fffaf000 100%);
+  background: radial-gradient(closest-side, #352132f5 0%, #352132d9 52%, #35213200 100%);
+}
+
+.home--holiday .hero__actions .btn {
+  background: #f3d7ac;
+  border-color: #f3d7ac;
+  color: #2e1d2c;
+}
+
+.home--holiday .hero__actions .hero__btn-complimentary {
+  background: #322033;
+  color: #fff4e6;
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snow__flake {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--snow-x);
+  height: 100%;
+  color: #ffdda8;
+  font-size: var(--snow-size);
+  line-height: 1;
+  animation: holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.holiday-snow__flake > span {
+  display: block;
+  animation: holidaySnowDrift 4s ease-in-out var(--snow-delay) infinite alternate;
+}
+
+.holiday-snow__flake:nth-child(even) > span {
+  animation-direction: alternate-reverse;
+}
+
+.holiday-snow[data-paused="true"] .holiday-snow__flake,
+.holiday-snow[data-paused="true"] .holiday-snow__flake > span {
+  animation-play-state: paused;
+}
+
+.holiday-snow-toggle {
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  z-index: 6;
+  padding: 6px 10px;
+  border: 1px solid #b4917b;
+  border-radius: 4px;
+  background: #291b2c;
+  color: #fff4e6;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.holiday-snow-toggle:focus-visible,
+.home--holiday .hero__actions .btn:focus-visible {
+  outline: 2px solid #fff4e6;
+  outline-offset: 4px;
+}
+
+@keyframes holidaySnowFall {
+  0% { transform: translateY(-5%); opacity: 0; }
+  9%, 88% { opacity: .75; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes holidaySnowDrift {
+  from { transform: translateX(-8px) rotate(-30deg); }
+  to { transform: translateX(11px) rotate(65deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow,
+  .holiday-snow-toggle {
+    display: none;
+  }
 }
 
 .home--holiday .cta {
