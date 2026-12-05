@@ -29,30 +29,8 @@ const FAN_FILL_ORDER = [2, 3, 1, 4, 0] // centre, then outward alternating right
 // missing img, just visually flagged as "not yet real" via the blur overlay.
 const COMING_SOON_TINT = 'oklch(0.4 0.01 80)'
 
-// Seasonal Home theme: set to false and redeploy to remove it. A build-time
-// constant, not a date check, because / is prerendered: a runtime clock check
-// would bake one state into the HTML and then flip on hydration.
-const THANKSGIVING = true
-
-// Fixed values, not random, because / is prerendered and hydrated; they ride in as CSS custom properties so the phone tier can hide or scale leaves with classes and calc.
-const TG_LEAVES = [
-  { shape: 'maple', line: true, hue: 'var(--accent)', x: '4%', s: '32px', t: '14s', d: '-2s', r: '-18deg', w: '3.2s', wide: false },
-  { shape: 'oak', line: false, hue: 'oklch(0.74 0.13 75)', x: '16%', s: '24px', t: '17s', d: '-9s', r: '24deg', w: '4s', wide: false },
-  { shape: 'maple', line: false, hue: 'oklch(0.46 0.14 18)', x: '28%', s: '16px', t: '12s', d: '-5s', r: '-40deg', w: '2.8s', wide: false },
-  { shape: 'oak', line: true, hue: 'var(--accent)', x: '40%', s: '32px', t: '15s', d: '-12s', r: '32deg', w: '3.6s', wide: false },
-  { shape: 'maple', line: false, hue: 'oklch(0.74 0.13 75)', x: '54%', s: '24px', t: '13s', d: '-1s', r: '-12deg', w: '3s', wide: false },
-  { shape: 'oak', line: false, hue: 'oklch(0.46 0.14 18)', x: '66%', s: '40px', t: '18s', d: '-7s', r: '48deg', w: '4.4s', wide: false },
-  { shape: 'maple', line: true, hue: 'oklch(0.46 0.14 18)', x: '80%', s: '24px', t: '16s', d: '-14s', r: '-28deg', w: '3.4s', wide: false },
-  { shape: 'oak', line: false, hue: 'var(--accent)', x: '92%', s: '32px', t: '14s', d: '-4s', r: '16deg', w: '3.8s', wide: false },
-  { shape: 'oak', line: true, hue: 'oklch(0.74 0.13 75)', x: '9%', s: '16px', t: '19s', d: '-11s', r: '36deg', w: '4.2s', wide: true },
-  { shape: 'maple', line: false, hue: 'var(--accent)', x: '22%', s: '40px', t: '15s', d: '-3s', r: '-24deg', w: '3.4s', wide: true },
-  { shape: 'oak', line: false, hue: 'oklch(0.46 0.14 18)', x: '34%', s: '24px', t: '13s', d: '-10s', r: '20deg', w: '3s', wide: true },
-  { shape: 'maple', line: true, hue: 'oklch(0.74 0.13 75)', x: '47%', s: '32px', t: '17s', d: '-6s', r: '-36deg', w: '4s', wide: true },
-  { shape: 'oak', line: false, hue: 'var(--accent)', x: '60%', s: '16px', t: '12s', d: '-8s', r: '44deg', w: '2.8s', wide: true },
-  { shape: 'maple', line: false, hue: 'oklch(0.46 0.14 18)', x: '73%', s: '32px', t: '16s', d: '-13s', r: '-8deg', w: '3.6s', wide: true },
-  { shape: 'oak', line: true, hue: 'oklch(0.46 0.14 18)', x: '86%', s: '24px', t: '14s', d: '-5s', r: '28deg', w: '3.2s', wide: true },
-  { shape: 'maple', line: false, hue: 'oklch(0.74 0.13 75)', x: '96%', s: '40px', t: '18s', d: '-15s', r: '-44deg', w: '4.4s', wide: true },
-]
+// Keep the seasonal switch fixed at build time so prerender and hydration agree.
+const HOLIDAY = true
 
 function buildFan(eds) {
   const slots = new Array(FAN_SLOTS.length).fill(null)
@@ -104,39 +82,9 @@ export default function Home() {
   }
 
   return (
-    <main id="main" className={THANKSGIVING ? 'home--thanksgiving' : undefined}>
+    <main id="main" className={HOLIDAY ? 'home--holiday' : undefined}>
       <section className="hero" data-hero="1">
         <div className="hero__wash" />
-
-        {THANKSGIVING && (
-          <div className="tg-leaves" aria-hidden="true">
-            <svg width="0" height="0" style={{ position: 'absolute' }}>
-              <symbol id="tg-maple" viewBox="0 0 64 64">
-                <path
-                  vectorEffect="non-scaling-stroke"
-                  d="M31 60L31 49L22 52L12 47L17 43L11 39L16 35L6 25L12 24L9 16L17 20L20 13L27 24L24 11L29 13L32 4L35 13L40 11L37 24L44 13L47 20L55 16L52 24L58 25L48 35L53 39L47 43L52 47L42 52L33 49L33 60Z"
-                />
-              </symbol>
-              <symbol id="tg-oak" viewBox="0 0 64 64">
-                <path
-                  vectorEffect="non-scaling-stroke"
-                  d="M31 60L31 52C20 54 16 43 28 41C14 44 11 33 25 32C12 34 11 23 25 23C15 24 16 15 28 15C24 3 40 3 36 15C48 15 49 24 39 23C53 23 52 34 39 32C53 33 50 44 36 41C48 43 44 54 33 52L33 60Z"
-                />
-              </symbol>
-            </svg>
-            {TG_LEAVES.map(({ shape, line, hue, x, s, t, d, r, w, wide }, i) => (
-              <span
-                key={i}
-                className={`tg-leaf${line ? ' tg-leaf--line' : ''}${wide ? ' tg-leaf--wide' : ''}`}
-                style={{ '--x': x, '--s': s, '--t': t, '--d': d, '--r': r, '--w': w, color: hue }}
-              >
-                <svg viewBox="0 0 64 64" focusable="false">
-                  <use href={`#tg-${shape}`} />
-                </svg>
-              </span>
-            ))}
-          </div>
-        )}
 
         <div className="fan-origin" data-fan-origin="1" aria-hidden="true">
           {fan.map((f) => {
@@ -256,16 +204,16 @@ export default function Home() {
           <div className="hero__halo" aria-hidden="true" />
           <p className="hero__flag" data-hero-copy="1">
             <span className="dot" aria-hidden="true" />
-            {THANKSGIVING
-              ? `HAPPY THANKSGIVING · ${newest.title.toUpperCase()}`
+            {HOLIDAY
+              ? `HAPPY HOLIDAYS · ${newest.title.toUpperCase()}`
               : `JUST LAUNCHED · ${newest.title.toUpperCase()} · ${newest.date.toUpperCase()}`}
           </p>
           <h1 data-hero-copy="1">
-            {THANKSGIVING ? 'A season of remarkable stories.' : 'Where remarkable stories come to light.'}
+            {HOLIDAY ? 'A season of remarkable stories.' : 'Where remarkable stories come to light.'}
           </h1>
           <p className="hero__lede" data-hero-copy="1">
-            {THANKSGIVING
-              ? 'Éclat gives thanks for the visionaries, leaders, creators, and changemakers whose stories we share.'
+            {HOLIDAY
+              ? 'This holiday season, discover The Legacy of Giving, our latest issue featuring Chris Ubosi.'
               : 'Éclat celebrates the visionaries, leaders, creators, and changemakers whose stories deserve to be told.'}
           </p>
           <div className="hero__actions" data-hero-copy="1">
@@ -484,7 +432,7 @@ export default function Home() {
         <div className="cta__weave" data-par="10" aria-hidden="true" />
         <div className="cta__inner">
           <div className="cta__scale" data-cta="1">
-            <p className="cta__eyebrow">{THANKSGIVING ? 'With gratitude' : 'One subscription'}</p>
+            <p className="cta__eyebrow">{HOLIDAY ? 'This holiday season' : 'One subscription'}</p>
             <h2 id="cta-h">
               Our stories, our voice, our Éclat.
               <br />
