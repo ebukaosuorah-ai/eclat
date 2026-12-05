@@ -43,6 +43,25 @@ const HOLIDAY_SNOW = [
   [97, 15, 19, -14],
 ]
 
+const CTA_SNOW = HOLIDAY_SNOW.filter(([left]) => left <= 21 || left >= 79)
+
+function HolidaySnow({ paused, flakes = HOLIDAY_SNOW }) {
+  return (
+    <div className="holiday-snow" data-paused={paused} aria-hidden="true">
+      {flakes.map(([left, size, duration, delay]) => (
+        <span className="holiday-snow__flake" key={left} style={{
+          '--snow-x': `${left}%`,
+          '--snow-size': `${size}px`,
+          '--snow-duration': `${duration}s`,
+          '--snow-delay': `${delay}s`,
+        }}>
+          <span>❄</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function buildFan(eds) {
   const slots = new Array(FAN_SLOTS.length).fill(null)
   eds.slice(0, FAN_SLOTS.length).forEach((ed, i) => {
@@ -97,20 +116,7 @@ export default function Home() {
     <main id="main" className={HOLIDAY ? 'home--holiday' : undefined}>
       <section className="hero" data-hero="1">
         <div className="hero__wash" aria-hidden="true" />
-        {HOLIDAY && (
-          <div className="holiday-snow" data-paused={snowPaused} aria-hidden="true">
-            {HOLIDAY_SNOW.map(([left, size, duration, delay]) => (
-              <span className="holiday-snow__flake" key={left} style={{
-                '--snow-x': `${left}%`,
-                '--snow-size': `${size}px`,
-                '--snow-duration': `${duration}s`,
-                '--snow-delay': `${delay}s`,
-              }}>
-                <span>❄</span>
-              </span>
-            ))}
-          </div>
-        )}
+        {HOLIDAY && <HolidaySnow paused={snowPaused} />}
 
         <div className="fan-origin" data-fan-origin="1" aria-hidden="true">
           {fan.map((f) => {
@@ -466,7 +472,8 @@ export default function Home() {
       {/* --- closing CTA --- */}
       <section className="cta" aria-labelledby="cta-h">
         <div className="cta__weave" data-par="10" aria-hidden="true" />
-        <div className="cta__inner">
+        {HOLIDAY && <HolidaySnow paused={snowPaused} flakes={CTA_SNOW} />}
+        <div className="cta__inner" style={HOLIDAY ? { zIndex: 2 } : undefined}>
           <div className="cta__scale" data-cta="1">
             <p className="cta__eyebrow">{HOLIDAY ? 'This holiday season' : 'One subscription'}</p>
             <h2 id="cta-h">
