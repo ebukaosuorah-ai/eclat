@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import SignupForm from '../components/SignupForm.jsx'
@@ -32,6 +33,16 @@ const COMING_SOON_TINT = 'oklch(0.4 0.01 80)'
 // Keep the seasonal switch fixed at build time so prerender and hydration agree.
 const HOLIDAY = true
 
+// Fixed positions and delays keep the prerendered and hydrated markup identical.
+const HOLIDAY_SNOW = [
+  [3, 17, 12, -3], [7, 12, 17, -12], [11, 21, 15, -10],
+  [16, 14, 13, -9], [21, 11, 18, -4], [26, 18, 16, -14],
+  [33, 10, 19, -5], [40, 13, 17, -15], [59, 12, 15, -3],
+  [66, 10, 18, -10], [73, 21, 14, -7], [79, 13, 17, -15],
+  [84, 16, 13, -2], [90, 20, 16, -11], [95, 11, 12, -6],
+  [97, 15, 19, -14],
+]
+
 function buildFan(eds) {
   const slots = new Array(FAN_SLOTS.length).fill(null)
   eds.slice(0, FAN_SLOTS.length).forEach((ed, i) => {
@@ -59,6 +70,7 @@ function buildFan(eds) {
 }
 
 export default function Home() {
+  const [snowPaused, setSnowPaused] = useState(false)
   const navigate = useNavigate()
   const { setFlipFrom } = useApp()
   const { label: onlinePriceLabel } = useOnlinePrice()
@@ -84,7 +96,21 @@ export default function Home() {
   return (
     <main id="main" className={HOLIDAY ? 'home--holiday' : undefined}>
       <section className="hero" data-hero="1">
-        <div className="hero__wash" />
+        <div className="hero__wash" aria-hidden="true" />
+        {HOLIDAY && (
+          <div className="holiday-snow" data-paused={snowPaused} aria-hidden="true">
+            {HOLIDAY_SNOW.map(([left, size, duration, delay]) => (
+              <span className="holiday-snow__flake" key={left} style={{
+                '--snow-x': `${left}%`,
+                '--snow-size': `${size}px`,
+                '--snow-duration': `${duration}s`,
+                '--snow-delay': `${delay}s`,
+              }}>
+                <span>❄</span>
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="fan-origin" data-fan-origin="1" aria-hidden="true">
           {fan.map((f) => {
@@ -231,6 +257,16 @@ export default function Home() {
             </a>
           </div>
         </div>
+
+        {HOLIDAY && (
+          <button
+            className="holiday-snow-toggle"
+            type="button"
+            onClick={() => setSnowPaused((paused) => !paused)}
+          >
+            {snowPaused ? 'Resume snow' : 'Pause snow'}
+          </button>
+        )}
 
         <p className="hero__scroll" data-hero-copy="1" aria-hidden="true">
           SCROLL
