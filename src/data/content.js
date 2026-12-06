@@ -509,12 +509,15 @@ export const icons = [
     h: 1402,
   },
   {
-    slug: 'elvis-presley',
-    name: 'Elvis Presley',
-    bio: '“The King of Rock ‘n’ Roll” (1935–1977), whose fusion of country, blues, and gospel reshaped American popular music.',
-    ratio: '1024/1536',
-    w: 1024,
-    h: 1536,
+    slug: 'kwame-nkrumah',
+    name: 'Osagyefo Dr. Kwame Nkrumah',
+    bio: 'Ghana’s first president and a leading Pan-Africanist who helped lead the country to independence in 1957 and championed African unity.',
+    // Abbie Rowe, John F. Kennedy Presidential Library and Museum (JFKWHP-AR6409-A).
+    // https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_(JFKWHP-AR6409-A).jpg
+    img: '/assets/images/icons/kwame-nkrumah.jpg',
+    ratio: '2/3',
+    w: 320,
+    h: 480,
   },
   {
     slug: 'muhammad-ali',
