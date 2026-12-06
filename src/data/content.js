@@ -501,12 +501,15 @@ export const articles = [
 // is titled "Cultural Icons" rather than "American Icons."
 export const icons = [
   {
-    slug: 'louis-armstrong',
-    name: 'Louis Armstrong',
-    bio: 'Pioneering jazz trumpeter and vocalist (1901–1971), one of the most influential figures in the genre’s history.',
-    ratio: '1122/1402',
-    w: 1122,
-    h: 1402,
+    slug: 'michael-jackson',
+    name: 'Michael Jackson',
+    bio: 'Known as the King of Pop, Jackson reshaped popular music through his choreography, signature vocals, and groundbreaking music videos, including “Thriller.”',
+    // White House Photo Office, May 14, 1984 (National Archives, 198548).
+    // https://commons.wikimedia.org/wiki/File:Michael_Jackson_1984.jpg
+    img: '/assets/images/icons/michael-jackson.jpg',
+    ratio: '2/3',
+    w: 760,
+    h: 1140,
   },
   {
     slug: 'kwame-nkrumah',
