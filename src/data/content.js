@@ -157,6 +157,19 @@ export const books = [
     h: 1800,
     amazonUrl: 'https://www.amazon.com/dp/B0HSQG8KLY',
   },
+  {
+    slug: 'the-seven-year-promise',
+    title: 'The Seven-Year Promise',
+    meta: 'A Novel · By Ebuka Osuorah',
+    dek: 'Young Obinna leaves home to apprentice under a trader in Nnewi. As his seventh year draws near, he wonders whether the promise that brought him there will be kept.',
+    tint: '#302019',
+    plateSuppressed: true,
+    ratio: '882/1332',
+    w: 882,
+    h: 1332,
+    hasFreeSpread: false,
+    amazonUrl: 'https://www.amazon.com/dp/B0HT87PJ9B',
+  },
 ].map((b) => ({ ...b, img: `/assets/images/books/${b.slug}.jpg` }))
 
 // A trilogy shown as one unit on /writings and cross-linked on each letter's

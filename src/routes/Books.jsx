@@ -22,7 +22,7 @@ export default function Books() {
           Books
         </h1>
         <p className="lede" style={{ margin: '24px 0 0' }}>
-          Picture books and cultural stories, read aloud in the subscriber library. First spread of each is free.
+          Discover picture books, novels, and cultural stories. Look for free previews and print editions.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ className="btn btn--sm hero__btn-complimentary"
 
             <div className="book-meta">
               <span>{b.meta}</span>
-              <span>First spread free</span>
+              {b.hasFreeSpread !== false && <span>First spread free</span>}
             </div>
             <p className="card__dek" style={{ marginTop: 12 }}>
               {b.dek}
