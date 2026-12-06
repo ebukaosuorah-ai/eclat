@@ -588,7 +588,18 @@ export const icons = [
     w: 1086,
     h: 1448,
   },
-].map((i) => ({ ...i, img: `/assets/images/icons/${i.slug}.png` }))
+  {
+    slug: 'barack-obama',
+    name: 'Barack Obama',
+    bio: 'The 44th president of the United States (2009–2017) and the first African American to hold the office.',
+    // Official White House portrait by Pete Souza, taken December 6, 2012.
+    // https://commons.wikimedia.org/wiki/File:President_Barack_Obama,_2012_portrait_crop.jpg
+    img: '/assets/images/icons/barack-obama.jpg',
+    ratio: '2/3',
+    w: 800,
+    h: 1200,
+  },
+].map((i) => ({ ...i, img: i.img || `/assets/images/icons/${i.slug}.png` }))
 
 // American culture, told through speeches and moments people actually lived
 // through — not a stock library. Each `youtubeId` is played inline via
