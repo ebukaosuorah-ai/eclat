@@ -1,0 +1,68 @@
+.eclat-edit-teaser {
+  display: grid;
+  grid-template-columns: minmax(120px, 230px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+}
+
+.eclat-edit-teaser .lede {
+  margin: 14px 0 20px;
+}
+
+.eclat-edit__header {
+  max-width: 68ch;
+  margin-bottom: clamp(24px, 5vw, 56px);
+}
+
+.eclat-edit__header .eyebrow {
+  margin-bottom: 14px;
+}
+
+.eclat-edit__body {
+  display: grid;
+  grid-template-columns: minmax(150px, 280px) minmax(0, 62ch);
+  align-items: start;
+  gap: clamp(24px, 6vw, 80px);
+}
+
+.eclat-edit__cover {
+  display: block;
+  margin: 0;
+  max-width: 280px;
+}
+
+.eclat-edit__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eclat-edit__cover figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.eclat-edit__picks article {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 26px;
+}
+
+.eclat-edit__picks .eyebrow {
+  margin: 0 0 10px;
+}
+
+.eclat-edit__picks article > p:not(.eyebrow) {
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .eclat-edit-teaser,
+  .eclat-edit__body {
+    grid-template-columns: 1fr;
+  }
+
+  .eclat-edit-teaser .eclat-edit__cover {
+    max-width: 190px;
+  }
+}
