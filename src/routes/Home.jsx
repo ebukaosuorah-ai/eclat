@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import SignupForm from '../components/SignupForm.jsx'
 import { articles, books, editions, icons } from '../data/content.js'
+import { iconFeatures } from '../data/cultural-icons.js'
 import { siteJsonLd, staticSeo } from '../data/seo.js'
 import { useSeo } from '../lib/useSeo.js'
 import { useReveal, useScrollFx, runFlip } from '../lib/motion.js'
@@ -467,11 +468,37 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ marginTop: 32 }}>
-          <Link to="/cultural-icons" className="link-quiet">
-            View all Cultural Icons →
-          </Link>
-        </p>
+        <section aria-labelledby="featured-icons-h" style={{ marginTop: 52 }}>
+          <h3 className="h2" id="featured-icons-h" style={{ marginBottom: 24 }}>
+            {iconFeatures[0].title}
+          </h3>
+          <div className="shelf">
+            {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
+              <article key={slug}>
+                <Cover
+                  tint="oklch(0.2 0.02 260)"
+                  img={img || `/assets/images/icons/${slug}.webp`}
+                  alt={`Portrait of ${name}`}
+                  ratio="2/3"
+                />
+                <p className="label" style={{ marginTop: 12 }}>
+                  <strong>{name}</strong> · {field}
+                </p>
+                {licenseUrl && (
+                  <p className="label" style={{ marginTop: 6 }}>
+                    <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(source)}`}>{credit}</a>
+                    {' · '}<a href={licenseUrl}>{license}</a> · Resized; displayed cropped
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: 32 }}>
+            <Link to="/cultural-icons" className="btn btn--sm">
+              Explore Cultural Icons →
+            </Link>
+          </p>
+        </section>
       </section>
 
       {/* --- closing CTA --- */}
