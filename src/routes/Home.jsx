@@ -467,6 +467,11 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <p style={{ marginTop: 32 }}>
+          <Link to="/cultural-icons" className="link-quiet">
+            View all Cultural Icons →
+          </Link>
+        </p>
       </section>
 
       {/* --- closing CTA --- */}

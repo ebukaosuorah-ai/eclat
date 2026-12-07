@@ -16,6 +16,11 @@ export const staticSeo = {
       'Two issues of Éclat so far, and everything that comes next. Covers are free to browse; full issues open with a subscription.',
     og: DEFAULT_OG,
   },
+  '/cultural-icons': {
+    title: 'Cultural Icons — Éclat',
+    description: 'Explore Éclat’s portraits of people who shaped literature, sport, visual art, film, fashion and music.',
+    og: DEFAULT_OG,
+  },
   '/books': {
     title: 'Books — Éclat',
     description:
