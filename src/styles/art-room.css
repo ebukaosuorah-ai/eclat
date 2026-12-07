@@ -1,0 +1,72 @@
+.art-room-teaser {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.art-room-teaser__image,
+.art-room-teaser img,
+.art-room__painting img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art-room-teaser .eyebrow,
+.art-room__header .eyebrow {
+  margin: 0 0 14px;
+}
+
+.art-room__artist {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.art-room-teaser .btn {
+  margin-top: 18px;
+}
+
+.art-room__header,
+.art-room__painting {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.art-room__painting {
+  margin-block: 32px;
+}
+
+.art-room__painting figcaption {
+  margin-top: 12px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.art-room__painting a,
+.art-room__essay a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.art-room__essay {
+  max-width: 65ch;
+  margin: clamp(32px, 5vw, 72px) auto 0;
+}
+
+.art-room__essay section + section {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 28px;
+}
+
+.art-room__essay p {
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .art-room-teaser {
+    grid-template-columns: 1fr;
+  }
+}

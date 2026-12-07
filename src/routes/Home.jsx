@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
+import ArtRoomTeaser from '../components/ArtRoomTeaser.jsx'
 import SignupForm from '../components/SignupForm.jsx'
 import { articles, books, editions } from '../data/content.js'
 import { iconFeatures } from '../data/cultural-icons.js'
@@ -463,6 +464,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ArtRoomTeaser />
 
       {/* --- closing CTA --- */}
       <section className="cta" aria-labelledby="cta-h">

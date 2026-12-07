@@ -21,6 +21,11 @@ export const staticSeo = {
     description: 'Explore Éclat’s portraits of people who shaped literature, sport, visual art, film, fashion and music.',
     og: DEFAULT_OG,
   },
+  '/art-room': {
+    title: 'The Art Room — Éclat',
+    description: 'Look closer at Henry Ossawa Tanner’s The Annunciation in the first Art Room feature from Éclat.',
+    og: '/assets/images/art-room/tanner-annunciation.webp',
+  },
   '/books': {
     title: 'Books — Éclat',
     description:

@@ -8,6 +8,7 @@ import Home from './routes/Home.jsx'
 import Archive from './routes/Archive.jsx'
 import Edition from './routes/Edition.jsx'
 import Books from './routes/Books.jsx'
+import ArtRoom from './routes/ArtRoom.jsx'
 import CulturalIcons from './routes/CulturalIcons.jsx'
 import Baobab from './routes/Baobab.jsx'
 import Writings from './routes/Writings.jsx'
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="/archive" element={<Archive />} />
         <Route path="/editions/:no" element={<Edition />} />
         <Route path="/books" element={<Books />} />
+        <Route path="/art-room" element={<ArtRoom />} />
         <Route path="/cultural-icons" element={<CulturalIcons />} />
         <Route path="/books/under-the-baobab" element={<Baobab />} />
         <Route path="/writings" element={<Writings />} />
