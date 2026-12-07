@@ -449,7 +449,7 @@ export default function Home() {
         <div className="icons-exhibition__portraits">
           {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
             <article key={slug}>
-              <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" />
+              <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" className="icon-portrait" />
               <h3>{name}</h3>
               <p>{field}</p>
               {licenseUrl && (
