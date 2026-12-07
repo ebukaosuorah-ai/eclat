@@ -114,6 +114,7 @@ export const books = [
   {
     slug: 'heir-to-the-obi',
     title: 'Heir to the Obi',
+    amazonUrl: 'https://www.amazon.com/dp/B0HV3Q4TCH',
     meta: 'Honour, Inheritance and the Weight of the First Son · By Ebuka Osuorah',
     dek: '“You are the head that was seen, so the cap was placed on you.” A timeless exploration of heritage, responsibility, and the ancestral weight carried by the first son.',
     tint: '#efe7d4',
