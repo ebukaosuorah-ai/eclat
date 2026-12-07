@@ -21,6 +21,12 @@ export const staticSeo = {
     description: 'Explore Éclat’s portraits of people who shaped literature, sport, visual art, film, fashion and music.',
     og: DEFAULT_OG,
   },
+  '/48-hours-in/lagos': {
+    title: '48 Hours in Lagos — Éclat',
+    description: 'An Éclat weekend guide to Lagos with Nigerian art, jollof on Victoria Island and a morning at Lekki Conservation Centre.',
+    og: '/assets/images/travel/lagos-victoria-island.jpg',
+    type: 'article',
+  },
   '/the-edit': {
     title: 'The ÉCLAT Edit',
     description: 'Three things worth discovering from ÉCLAT, beginning with a folding bicycle, an art gallery in Lagos and a book of African stories.',

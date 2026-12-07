@@ -1,0 +1,93 @@
+.weekend-guide-teaser {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(20px, 5vw, 64px);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.weekend-guide-photo {
+  margin: 0;
+}
+
+.weekend-guide-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.weekend-guide-photo figcaption {
+  margin-top: 10px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.weekend-guide-photo figcaption a,
+.weekend-guide__nav a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.weekend-guide__header,
+.weekend-guide__hero {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.weekend-guide__hero {
+  margin-block: 32px;
+}
+
+.weekend-guide__content {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.weekend-guide__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 12px 0;
+}
+
+.weekend-guide__day {
+  padding-top: 26px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.weekend-guide__day h2,
+.weekend-guide__highlight h2 {
+  scroll-margin-top: 100px;
+}
+
+.weekend-guide__stop {
+  margin: 24px 0;
+}
+
+.weekend-guide__stop h3 {
+  margin: 6px 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+.weekend-guide__stop p,
+.weekend-guide__highlight p {
+  line-height: 1.65;
+}
+
+.weekend-guide__highlight {
+  margin-top: 36px;
+  padding: clamp(18px, 4vw, 32px);
+  background: var(--band);
+}
+
+.weekend-guide-teaser .btn {
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .weekend-guide-teaser {
+    grid-template-columns: 1fr;
+  }
+}
