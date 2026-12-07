@@ -255,7 +255,7 @@ export default function Home() {
           </p>
           <div className="hero__actions" data-hero-copy="1">
             <Link to={`/editions/${newest.no}`} className="btn">
-              Read the Latest Edition
+              Start with the latest issue
             </Link>
             <a
               href="https://ladidier.com/read"
@@ -282,6 +282,26 @@ export default function Home() {
         <p className="hero__scroll" data-hero-copy="1" aria-hidden="true">
           SCROLL
         </p>
+      </section>
+
+      <section
+        className="section"
+        aria-labelledby="editor-note-heading"
+        style={{ paddingBlock: 'clamp(36px, 6vw, 80px)' }}
+      >
+        <div style={{ maxWidth: '65ch', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
+          <h2 className="h2" id="editor-note-heading">From the Editor</h2>
+          <p className="lede" style={{ marginTop: 16 }}>
+            I started ÉCLAT to share stories about people doing extraordinary things and places worth
+            getting to know. I wanted African stories to sit at the heart of a magazine that looks
+            out at the world with curiosity. In this issue, I’m especially pleased to share our
+            conversation with Chris Ubosi and take you through a weekend in Lagos.
+          </p>
+          <p style={{ marginTop: 20 }}>
+            <strong>Ebuka Osuorah</strong><br />
+            Publisher and Editor-in-Chief
+          </p>
+        </div>
       </section>
 
       {/* --- newest issue --- */}
