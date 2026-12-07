@@ -1,0 +1,83 @@
+.icons-exhibition__heading {
+  border-top: 2px solid var(--ink);
+  padding-top: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+
+.icons-exhibition__heading .label {
+  margin: 0 0 8px;
+}
+
+.icons-exhibition__portraits,
+.icons-exhibition__profiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.icons-exhibition__profiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 36px;
+}
+
+.icons-exhibition__profiles .cover {
+  max-width: 300px;
+  margin-bottom: 12px;
+}
+
+.icons-exhibition__portraits h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  line-height: 1.15;
+  margin: 12px 0 4px;
+}
+
+.icons-exhibition__portraits p,
+.icons-exhibition__credit {
+  margin: 0;
+  color: var(--muted);
+}
+
+.icons-exhibition__credit {
+  font-size: .75rem;
+  margin-top: 5px;
+}
+
+.icons-exhibition__credit summary {
+  cursor: pointer;
+}
+
+.icons-exhibition__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 24px;
+}
+
+.icons-exhibition__nav a,
+.icons-exhibition__credit a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.icons-exhibition h2[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 960px) {
+  .icons-exhibition__portraits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .icons-exhibition__portraits,
+  .icons-exhibition__profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

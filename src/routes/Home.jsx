@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import SignupForm from '../components/SignupForm.jsx'
-import { articles, books, editions, icons } from '../data/content.js'
+import { articles, books, editions } from '../data/content.js'
 import { iconFeatures } from '../data/cultural-icons.js'
 import { siteJsonLd, staticSeo } from '../data/seo.js'
 import { useSeo } from '../lib/useSeo.js'
 import { useReveal, useScrollFx, runFlip } from '../lib/motion.js'
 import { useApp } from '../store.jsx'
 import { useOnlinePrice } from '../lib/useOnlinePrice.js'
+import '../styles/cultural-icons.css'
 
 // Hero fan geometry, preserved from the prototype: five fixed slots the fan
 // opens into on scroll. Real editions and books fill them outward from the
@@ -437,68 +438,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- Cultural icons (decoration only — supplied tribute images, not
-          editorial content, not a claim any of these appeared in a real
-          Éclat issue. Titled "Cultural" rather than "American" since two of
-          the seven — Soyinka, Kuti — aren't American. Bios are short,
-          widely-documented public facts, not sourced from any particular
-          reference. */}
-      <section className="section" aria-labelledby="icons-h">
-        <div className="section-head reveal" data-rev="0" style={{ marginBottom: 52 }}>
-          <h2 className="h2" id="icons-h">
-            Cultural Icons
-          </h2>
-        </div>
-
-        <div className="shelf">
-          {icons.map((icon, i) => (
-            <div key={icon.slug} className="reveal" data-rev={i}>
-              <Cover
-                tint="oklch(0.2 0.02 260)"
-                img={icon.img}
-                alt={`Tribute image of ${icon.name}`}
-                ratio="2/3"
-                width={800}
-                height={1200}
-                className="cover--lift"
-              />
-              <p className="label" style={{ marginTop: 12 }}>
-                <strong>{icon.name}</strong> — {icon.bio}
-              </p>
-            </div>
+      <section className="section icons-exhibition" aria-labelledby="icons-h">
+        <header className="icons-exhibition__heading">
+          <div>
+            <p className="label">Cultural Icons</p>
+            <h2 className="h2" id="icons-h">{iconFeatures[0].title}</h2>
+          </div>
+          <Link to="/cultural-icons" className="btn btn--sm">Explore the exhibition →</Link>
+        </header>
+        <div className="icons-exhibition__portraits">
+          {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
+            <article key={slug}>
+              <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" />
+              <h3>{name}</h3>
+              <p>{field}</p>
+              {licenseUrl && (
+                <details className="icons-exhibition__credit">
+                  <summary>Photo credit</summary>
+                  <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(source)}`}>{credit}</a>
+                  {' · '}<a href={licenseUrl}>{license}</a> · Resized; displayed cropped
+                </details>
+              )}
+            </article>
           ))}
         </div>
-        <section aria-labelledby="featured-icons-h" style={{ marginTop: 52 }}>
-          <h3 className="h2" id="featured-icons-h" style={{ marginBottom: 24 }}>
-            {iconFeatures[0].title}
-          </h3>
-          <div className="shelf">
-            {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
-              <article key={slug}>
-                <Cover
-                  tint="oklch(0.2 0.02 260)"
-                  img={img || `/assets/images/icons/${slug}.webp`}
-                  alt={`Portrait of ${name}`}
-                  ratio="2/3"
-                />
-                <p className="label" style={{ marginTop: 12 }}>
-                  <strong>{name}</strong> · {field}
-                </p>
-                {licenseUrl && (
-                  <p className="label" style={{ marginTop: 6 }}>
-                    <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(source)}`}>{credit}</a>
-                    {' · '}<a href={licenseUrl}>{license}</a> · Resized; displayed cropped
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-          <p style={{ marginTop: 32 }}>
-            <Link to="/cultural-icons" className="btn btn--sm">
-              Explore Cultural Icons →
-            </Link>
-          </p>
-        </section>
       </section>
 
       {/* --- closing CTA --- */}
