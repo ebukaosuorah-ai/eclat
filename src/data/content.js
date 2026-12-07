@@ -532,12 +532,15 @@ export const icons = [
     h: 1200,
   },
   {
-    slug: 'marilyn-monroe',
-    name: 'Marilyn Monroe',
-    bio: 'Actress and cultural icon (1926–1962) whose image remains one of the most recognizable in American film history.',
-    ratio: '1122/1402',
-    w: 1122,
-    h: 1402,
+    slug: 'miriam-makeba',
+    name: 'Miriam Makeba',
+    bio: 'South African singer and anti-apartheid activist (1932–2008). Known as “Mama Africa,” she carried South African music around the world with songs such as “Pata Pata” and used her international stage to speak against apartheid.',
+    // Rob Mieremet / Anefo, Nationaal Archief, 1969.
+    // https://commons.wikimedia.org/wiki/File:Miriam_Makeba_(1969).jpg
+    img: '/assets/images/icons/miriam-makeba.jpg',
+    ratio: '1/1',
+    w: 660,
+    h: 660,
   },
   {
     slug: 'james-brown',
