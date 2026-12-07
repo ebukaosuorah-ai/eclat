@@ -63,12 +63,4 @@ export const iconFeatures = [
   },
 ]
 
-export const retiredIcons = [
-  {
-    slug: 'marilyn-monroe',
-    name: 'Marilyn Monroe',
-    field: 'Cinema',
-    bio: 'A defining presence in American film, Monroe brought comic timing and vulnerability to roles in Gentlemen Prefer Blondes and Some Like It Hot.',
-    img: '/assets/images/icons/marilyn-monroe.png',
-  },
-]
+export const retiredIcons = []

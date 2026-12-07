@@ -543,6 +543,13 @@ export const icons = [
     h: 660,
   },
   {
+    slug: 'marilyn-monroe',
+    name: 'Marilyn Monroe',
+    field: 'Cinema',
+    bio: 'A defining presence in American film, Monroe brought comic timing and vulnerability to roles in Gentlemen Prefer Blondes and Some Like It Hot.',
+    img: '/assets/images/icons/marilyn-monroe.png',
+  },
+  {
     slug: 'james-brown',
     name: 'James Brown',
     bio: '“The Godfather of Soul” (1933–2006), whose rhythmic innovations laid the groundwork for funk music.',

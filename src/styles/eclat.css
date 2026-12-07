@@ -1730,13 +1730,26 @@ a:hover .cover--book {
   border: 0;
   background: none;
   cursor: zoom-in;
+}
+
+.book-zoom,
+.icon-portrait {
   box-shadow: 0 10px 26px rgba(22, 19, 15, 0.14);
   transition: transform 0.6s var(--ease), box-shadow 0.6s;
 }
 
-.book-zoom:hover {
+.book-zoom:hover,
+.icon-portrait:hover {
   transform: translateY(-12px) rotate(2deg) scale(1.02);
   box-shadow: 0 34px 60px rgba(22, 19, 15, 0.26);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .icon-portrait,
+  .icon-portrait:hover {
+    transform: none;
+    transition: none;
+  }
 }
 
 .book-meta {

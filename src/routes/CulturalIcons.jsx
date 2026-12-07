@@ -14,6 +14,7 @@ function Portraits({ portraits }) {
             img={img || `/assets/images/icons/${slug}.webp`}
             alt={`Portrait of ${name}`}
             ratio="2/3"
+            className="icon-portrait"
           />
           {field && <p className="label" style={{ margin: '16px 0 6px' }}>{field}</p>}
           <h3 style={{ margin: '0 0 8px' }}>{name}</h3>
@@ -53,7 +54,7 @@ export default function CulturalIcons() {
       <nav className="icons-exhibition__nav" aria-label="On this page">
         <a href={`#${current.slug}`}>Current exhibition</a>
         <a href="#icon-collection">The collection</a>
-        <a href="#portrait-archive">Portrait archive</a>
+        {retiredIcons.length > 0 && <a href="#portrait-archive">Portrait archive</a>}
       </nav>
       <Feature feature={current} />
       {past.length > 0 && (
@@ -66,10 +67,12 @@ export default function CulturalIcons() {
         <h2 className="h2" id="icon-collection" style={{ marginBottom: 28 }}>The collection</h2>
         <Portraits portraits={icons} />
       </section>
-      <section aria-labelledby="portrait-archive" style={{ marginTop: 72 }}>
-        <h2 className="h2" id="portrait-archive" style={{ marginBottom: 28 }}>Portrait archive</h2>
-        <Portraits portraits={retiredIcons} />
-      </section>
+      {retiredIcons.length > 0 && (
+        <section aria-labelledby="portrait-archive" style={{ marginTop: 72 }}>
+          <h2 className="h2" id="portrait-archive" style={{ marginBottom: 28 }}>Portrait archive</h2>
+          <Portraits portraits={retiredIcons} />
+        </section>
+      )}
     </main>
   )
 }
