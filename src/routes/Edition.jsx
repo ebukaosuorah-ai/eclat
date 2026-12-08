@@ -161,6 +161,7 @@ export default function Edition() {
             <div className="strip" ref={stripRef}>
               {editionArticles.map((a) => (
                 <button
+                  id={a.slug}
                   key={a.slug}
                   type="button"
                   className="strip__item"

@@ -1,4 +1,5 @@
 import { SITE, editions, writings } from './content.js'
+import { editorialImage, editorialStories } from './editorial.js'
 
 const DEFAULT_OG = '/assets/images/og/eclat-default.webp'
 
@@ -104,6 +105,13 @@ export const writingSeo = (w) => ({
   type: 'article',
 })
 
+export const editorialSeo = (story) => ({
+  title: `${story.title} — ÉCLAT`,
+  description: story.dek,
+  og: editorialImage(story),
+  type: 'article',
+})
+
 /** Every prerenderable path, with its resolved metadata. */
 export function allRoutes() {
   const out = Object.entries(staticSeo).map(([path, meta]) => ({
@@ -115,6 +123,9 @@ export function allRoutes() {
   }
   for (const w of writings) {
     out.push({ path: `/writings/${w.slug}`, meta: writingSeo(w) })
+  }
+  for (const story of editorialStories) {
+    out.push({ path: story.path, meta: editorialSeo(story), publishAt: story.publishAt })
   }
   return out
 }

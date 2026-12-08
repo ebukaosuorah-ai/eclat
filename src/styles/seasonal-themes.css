@@ -1,0 +1,34 @@
+.home--winter { --seasonal-color: 206 35% 46%; }
+.home--spring { --seasonal-color: 130 24% 40%; }
+.home--summer { --seasonal-color: 34 73% 49%; }
+.home--autumn { --seasonal-color: 22 58% 45%; }
+.home--valentine { --seasonal-color: 339 55% 46%; }
+.home--easter { --seasonal-color: 270 38% 50%; }
+.home--mothers-day { --seasonal-color: 4 50% 48%; }
+
+[data-seasonal-theme]:not([data-seasonal-theme="holiday"]) .hero__wash {
+  background-image: radial-gradient(ellipse at 50% 33%, hsl(var(--seasonal-color) / 0.24), transparent 70%);
+}
+
+[data-seasonal-theme]:not([data-seasonal-theme="holiday"]) .monthly-editorial {
+  border-top: 2px solid hsl(var(--seasonal-color) / 0.55);
+}
+
+.home--valentine { --occasion-image: url('/assets/images/seasons/valentine.webp'); }
+.home--easter { --occasion-image: url('/assets/images/seasons/easter.webp'); }
+.home--mothers-day { --occasion-image: url('/assets/images/seasons/mothers-day.webp'); }
+
+:is(.home--valentine, .home--easter, .home--mothers-day) .hero__wash {
+  background-image: linear-gradient(to bottom, rgba(249, 245, 241, 0.22), rgba(249, 245, 241, 0.96)),
+    var(--occasion-image);
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+:is(.home--valentine, .home--easter, .home--mothers-day) .cta {
+  background-image: linear-gradient(110deg, rgba(27, 18, 28, 0.94), rgba(27, 18, 28, 0.74)),
+    var(--occasion-image);
+  background-position: center;
+  background-size: cover;
+}

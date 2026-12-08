@@ -5,6 +5,8 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Lightbox from './components/Lightbox.jsx'
 import Home from './routes/Home.jsx'
+import EditorialStory from './routes/EditorialStory.jsx'
+import { editorialStories } from './data/editorial.js'
 import Archive from './routes/Archive.jsx'
 import Edition from './routes/Edition.jsx'
 import Books from './routes/Books.jsx'
@@ -86,6 +88,9 @@ export default function App() {
         <Route path="/subscribe" element={<Subscribe />} />
         <Route path="/subscribe/success" element={<SubscribeSuccess />} />
         <Route path="/account" element={<Account />} />
+        {editorialStories.map(story => (
+          <Route key={story.path} path={story.path} element={<EditorialStory story={story} />} />
+        ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
