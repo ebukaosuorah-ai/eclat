@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run build; else npm run build:preview; fi",
+  "buildCommand": "export ECLAT_VERCEL_ROUTING=1 && if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run build; else npm run build:preview; fi",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/api/auth/logout", "destination": "/api/auth/session" }
   ],
   "headers": [

@@ -15,6 +15,7 @@ import { sitemap } from './src/data/sitemap.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const dist = resolve(here, 'dist')
+const vercelRouting = process.env.ECLAT_VERCEL_ROUTING === '1'
 
 const esc = (s) =>
   String(s ?? '')
@@ -74,21 +75,25 @@ const main = async () => {
         ? join(dist, 'index.html')
         : route.path === '/404'
           ? join(dist, '404.html')
-          : join(dist, route.path, 'index.html')
+          : vercelRouting && route.publishAt
+            ? join(dist, `${route.path}.html`)
+            : join(dist, route.path, 'index.html')
 
     await mkdir(dirname(out), { recursive: true })
     await writeFile(out, html, 'utf8')
     written++
   }
 
-  await writeFile(join(dist, 'sitemap.xml'), sitemap(routes, SITE, editorialTime), 'utf8')
+  if (!vercelRouting) {
+    await writeFile(join(dist, 'sitemap.xml'), sitemap(routes, SITE, editorialTime), 'utf8')
+    console.log('prerender: sitemap.xml written')
+  }
 
   // The SSR bundle is a build input, not something to deploy. Removing it leaves
   // dist/ as exactly the set of files that should go to the host.
   await rm(join(dist, 'server'), { recursive: true, force: true })
 
   console.log(`prerender: ${written} routes -> dist/`)
-  console.log('prerender: sitemap.xml written')
   console.log('prerender: removed dist/server (build artifact)')
 }
 
