@@ -12,6 +12,7 @@
  * include a Stripe price ID or any other identifier that could let a
  * client bypass the allowlist enforced by api/billing/checkout.js.
  */
+import { editorialResponse, isEditorialPath } from '../../lib/editorial-response.js'
 import { sitemapResponse } from '../../lib/sitemap-response.js'
 import { PRODUCTS } from '../../lib/products.js'
 
@@ -21,6 +22,10 @@ export default {
     const url = new URL(request.url)
     if (url.pathname === '/sitemap.xml' || url.searchParams.get('eclatResource') === 'sitemap') {
       return sitemapResponse(request)
+    }
+
+    if (isEditorialPath(url.pathname) || url.searchParams.get('eclatResource') === 'editorial') {
+      return editorialResponse(request, url.searchParams.get('story') || url.pathname)
     }
 
     if (request.method !== 'GET') {

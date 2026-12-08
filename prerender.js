@@ -60,14 +60,22 @@ const main = async () => {
 
   const routes = allRoutes()
   const editorialTime = Date.now()
+  const scheduledPages = {}
   let written = 0
 
   for (const route of routes) {
-    const appHtml = render(route.path === '/404' ? '/__not_found__' : route.path, editorialTime)
+    const renderTime = route.publishAt ? Math.max(editorialTime, Date.parse(route.publishAt)) : editorialTime
+    const appHtml = render(route.path === '/404' ? '/__not_found__' : route.path, renderTime)
 
     const html = template
       .replace('<!--app-head-->', headFor(route, SITE))
-      .replace('<div id="root"><!--app-html--></div>', `<div id="root" data-prerendered="true" data-editorial-time="${editorialTime}">${appHtml}</div>`)
+      .replace('<div id="root"><!--app-html--></div>', `<div id="root" data-prerendered="true" data-editorial-time="${renderTime}">${appHtml}</div>`)
+
+    if (vercelRouting && route.publishAt) {
+      scheduledPages[route.path] = html
+      written++
+      continue
+    }
 
     // '/' -> dist/index.html, '/404' -> dist/404.html, '/x' -> dist/x/index.html
     const out =
@@ -75,16 +83,16 @@ const main = async () => {
         ? join(dist, 'index.html')
         : route.path === '/404'
           ? join(dist, '404.html')
-          : vercelRouting && route.publishAt
-            ? join(dist, `${route.path}.html`)
-            : join(dist, route.path, 'index.html')
+          : join(dist, route.path, 'index.html')
 
     await mkdir(dirname(out), { recursive: true })
     await writeFile(out, html, 'utf8')
     written++
   }
 
-  if (!vercelRouting) {
+  if (vercelRouting) {
+    await writeFile(join(here, 'editorial-pages.local'), JSON.stringify(scheduledPages), 'utf8')
+  } else {
     await writeFile(join(dist, 'sitemap.xml'), sitemap(routes, SITE, editorialTime), 'utf8')
     console.log('prerender: sitemap.xml written')
   }
