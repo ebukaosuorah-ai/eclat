@@ -1,3 +1,4 @@
+import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import { featuredPainting as painting } from '../data/art-room.js'
 import { staticSeo } from '../data/seo.js'
 import { useSeo } from '../lib/useSeo.js'
@@ -37,6 +38,7 @@ export default function ArtRoom() {
           <p><a href={painting.museum}>Read the museum’s collection record</a></p>
         </section>
       </div>
+      <SeriesStories series="art" />
     </main>
   )
 }

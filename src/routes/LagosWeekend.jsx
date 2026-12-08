@@ -1,3 +1,4 @@
+import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import { Link } from 'react-router-dom'
 import { LagosPhotoCredit } from '../components/LagosWeekendTeaser.jsx'
 import { lagosWeekend as guide } from '../data/lagos-weekend.js'
@@ -45,6 +46,7 @@ export default function LagosWeekend() {
         <p>Check opening hours with each venue before you go, and leave time for traffic between neighborhoods.</p>
         <Link to="/editions/4" className="btn btn--sm">Explore the Lagos feature in Issue 4 →</Link>
       </div>
+      <SeriesStories series="travel" />
     </main>
   )
 }

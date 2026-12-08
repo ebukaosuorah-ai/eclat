@@ -1,3 +1,4 @@
+import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import { Link } from 'react-router-dom'
 import { currentEdit } from '../data/the-edit.js'
 import { staticSeo } from '../data/seo.js'
@@ -34,6 +35,7 @@ export default function EclatEdit() {
           ))}
         </div>
       </div>
+      <SeriesStories series="bikes" />
     </main>
   )
 }

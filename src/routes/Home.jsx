@@ -5,6 +5,10 @@ import ArtRoomTeaser from '../components/ArtRoomTeaser.jsx'
 import EclatEditTeaser from '../components/EclatEditTeaser.jsx'
 import LagosWeekendTeaser from '../components/LagosWeekendTeaser.jsx'
 import SignupForm from '../components/SignupForm.jsx'
+import MonthlyEditorial from '../components/MonthlyEditorial.jsx'
+import { seasonalTheme } from '../data/seasonal-themes.js'
+import { useEditorialTime } from '../lib/EditorialClock.jsx'
+import '../styles/seasonal-themes.css'
 import { articles, books, editions } from '../data/content.js'
 import { iconFeatures } from '../data/cultural-icons.js'
 import { siteJsonLd, staticSeo } from '../data/seo.js'
@@ -34,9 +38,6 @@ const FAN_FILL_ORDER = [2, 3, 1, 4, 0] // centre, then outward alternating right
 // — it's the same tint+stripe-texture fallback Cover already renders for a
 // missing img, just visually flagged as "not yet real" via the blur overlay.
 const COMING_SOON_TINT = 'oklch(0.4 0.01 80)'
-
-// Keep the seasonal switch fixed at build time so prerender and hydration agree.
-const HOLIDAY = true
 
 // Fixed positions and delays keep the prerendered and hydrated markup identical.
 const HOLIDAY_SNOW = [
@@ -95,6 +96,8 @@ function buildFan(eds) {
 
 export default function Home() {
   const [snowPaused, setSnowPaused] = useState(false)
+  const theme = seasonalTheme(useEditorialTime())
+  const holiday = theme === 'holiday'
   const navigate = useNavigate()
   const { setFlipFrom } = useApp()
   const { label: onlinePriceLabel } = useOnlinePrice()
@@ -118,10 +121,10 @@ export default function Home() {
   }
 
   return (
-    <main id="main" className={HOLIDAY ? 'home--holiday' : undefined}>
+    <main id="main" className={theme ? `home--${theme}` : undefined} data-seasonal-theme={theme}>
       <section className="hero" data-hero="1">
         <div className="hero__wash" aria-hidden="true" />
-        {HOLIDAY && <HolidaySnow paused={snowPaused} />}
+        {holiday && <HolidaySnow paused={snowPaused} />}
 
         <div className="fan-origin" data-fan-origin="1" aria-hidden="true">
           {fan.map((f) => {
@@ -241,16 +244,18 @@ export default function Home() {
           <div className="hero__halo" aria-hidden="true" />
           <p className="hero__flag" data-hero-copy="1">
             <span className="dot" aria-hidden="true" />
-            {HOLIDAY
+            {holiday
               ? `HAPPY HOLIDAYS · ${newest.title.toUpperCase()}`
               : `JUST LAUNCHED · ${newest.title.toUpperCase()} · ${newest.date.toUpperCase()}`}
           </p>
           <h1 data-hero-copy="1">
-            {HOLIDAY ? 'A season of remarkable stories.' : 'Where remarkable stories come to light.'}
+            {holiday ? 'A season of remarkable stories.' : 'Where remarkable stories come to light.'}
           </h1>
           <p className="hero__lede" data-hero-copy="1">
-            {HOLIDAY
-              ? 'This holiday season, discover The Legacy of Giving, our latest issue featuring Chris Ubosi.'
+            {holiday
+              ? newest.no === 4
+                ? 'This holiday season, discover The Legacy of Giving, our latest issue featuring Chris Ubosi.'
+                : `This holiday season, discover ${newest.title}, our latest issue.`
               : 'Éclat celebrates the visionaries, leaders, creators, and changemakers whose stories deserve to be told.'}
           </p>
           <div className="hero__actions" data-hero-copy="1">
@@ -269,7 +274,7 @@ export default function Home() {
           </div>
         </div>
 
-        {HOLIDAY && (
+        {holiday && (
           <button
             className="holiday-snow-toggle"
             type="button"
@@ -487,6 +492,7 @@ export default function Home() {
         </div>
       </section>
 
+      <MonthlyEditorial />
       <ArtRoomTeaser />
       <EclatEditTeaser />
       <LagosWeekendTeaser />
@@ -494,10 +500,10 @@ export default function Home() {
       {/* --- closing CTA --- */}
       <section className="cta" aria-labelledby="cta-h">
         <div className="cta__weave" data-par="10" aria-hidden="true" />
-        {HOLIDAY && <HolidaySnow paused={snowPaused} flakes={CTA_SNOW} />}
-        <div className="cta__inner" style={HOLIDAY ? { zIndex: 2 } : undefined}>
+        {holiday && <HolidaySnow paused={snowPaused} flakes={CTA_SNOW} />}
+        <div className="cta__inner" style={holiday ? { zIndex: 2 } : undefined}>
           <div className="cta__scale" data-cta="1">
-            <p className="cta__eyebrow">{HOLIDAY ? 'This holiday season' : 'One subscription'}</p>
+            <p className="cta__eyebrow">{holiday ? 'This holiday season' : 'One subscription'}</p>
             <h2 id="cta-h">
               Our stories, our voice, our Éclat.
               <br />

@@ -1,3 +1,4 @@
+import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import Cover from '../components/Cover.jsx'
 import { icons } from '../data/content.js'
 import { iconFeatures, retiredIcons } from '../data/cultural-icons.js'
@@ -56,6 +57,7 @@ export default function CulturalIcons() {
         <a href="#icon-collection">The collection</a>
         {retiredIcons.length > 0 && <a href="#portrait-archive">Portrait archive</a>}
       </nav>
+      <SeriesStories series="influence" />
       <Feature feature={current} />
       {past.length > 0 && (
         <section aria-labelledby="past-features" style={{ marginTop: 72 }}>

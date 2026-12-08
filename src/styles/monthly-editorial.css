@@ -1,0 +1,73 @@
+.monthly-editorial__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: clamp(22px, 4vw, 48px);
+  margin-top: 1.5rem;
+}
+
+.monthly-editorial__grid img,
+.editorial-story figure img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 2 / 1;
+}
+
+.monthly-editorial__grid .eyebrow {
+  margin-top: 1rem;
+}
+
+.monthly-editorial__grid h3 {
+  margin: 0.4rem 0;
+}
+
+.monthly-editorial__digest,
+.monthly-editorial__series {
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  margin-block: 3rem;
+}
+
+.monthly-editorial__series ul,
+.monthly-editorial__digest ul,
+.editorial-story__body ul {
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+
+.monthly-editorial__series li + li {
+  margin-top: 1rem;
+}
+
+.editorial-story > header,
+.editorial-story > figure {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+.editorial-story > header {
+  text-align: center;
+}
+
+.editorial-story > header .lede {
+  margin: 1rem auto;
+}
+
+.editorial-story figure figcaption {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.editorial-story__body {
+  max-width: 66ch;
+  margin: 0 auto 3rem;
+}
+
+.editorial-story__body section + section {
+  margin-top: 2rem;
+}
+
+.editorial-story__body p {
+  line-height: 1.7;
+  margin-top: 1rem;
+}
