@@ -106,9 +106,10 @@ export const writingSeo = (w) => ({
 })
 
 export const editorialSeo = (story) => ({
-  title: `${story.title} — ÉCLAT`,
-  description: story.dek,
-  og: editorialImage(story),
+  title: `${story.seo?.title || story.title} — ÉCLAT`,
+  description: story.seo?.description || story.dek,
+  og: story.seo?.image || editorialImage(story),
+  robots: story.seo?.noindex ? 'noindex,follow' : undefined,
   type: 'article',
 })
 

@@ -1,5 +1,7 @@
 // Publish times are ISO 8601 with the applicable Chicago offset.
 // Give each release a permanent path so older stories remain readable.
+// Optional seo fields: title (without the ÉCLAT suffix), description,
+// image (a site-relative path), and noindex (true to exclude from search).
 const january = [
   {
     series: 'art',

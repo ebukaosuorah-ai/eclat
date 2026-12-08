@@ -5,4 +5,4 @@ Allow: /
 Disallow: /account
 Disallow: /subscribe
 
-Sitemap: https://eclat.example/sitemap.xml
+Sitemap: https://eclat.lifestyle/sitemap.xml
