@@ -4,7 +4,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": { "api/billing/prices.js": { "includeFiles": "editorial-pages.local" } },
   "rewrites": [
+    { "source": "/:series(art-room|cultural-icons|the-edit)/:slug", "destination": "/api/billing/prices?eclatResource=editorial&story=/:series/:slug" },
+    { "source": "/48-hours-in/:slug((?!lagos$)[^/]+)", "destination": "/api/billing/prices?eclatResource=editorial&story=/48-hours-in/:slug" },
     { "source": "/sitemap.xml", "destination": "/api/billing/prices?eclatResource=sitemap" },
     { "source": "/api/auth/logout", "destination": "/api/auth/session" }
   ],

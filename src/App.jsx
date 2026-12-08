@@ -6,7 +6,8 @@ import Footer from './components/Footer.jsx'
 import Lightbox from './components/Lightbox.jsx'
 import Home from './routes/Home.jsx'
 import EditorialStory from './routes/EditorialStory.jsx'
-import { editorialStories } from './data/editorial.js'
+import { useEditorialTime } from './lib/EditorialClock.jsx'
+import { editorialStories, isPublished } from './data/editorial.js'
 import Archive from './routes/Archive.jsx'
 import Edition from './routes/Edition.jsx'
 import Books from './routes/Books.jsx'
@@ -34,6 +35,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const editorialTime = useEditorialTime()
   const [authError, setAuthError] = useState(false)
   const { pathname } = useLocation()
 
@@ -89,7 +91,7 @@ export default function App() {
         <Route path="/subscribe/success" element={<SubscribeSuccess />} />
         <Route path="/account" element={<Account />} />
         {editorialStories.map(story => (
-          <Route key={story.path} path={story.path} element={<EditorialStory story={story} />} />
+          <Route key={story.path} path={story.path} element={isPublished(story, editorialTime) ? <EditorialStory story={story} /> : <NotFound />} />
         ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
