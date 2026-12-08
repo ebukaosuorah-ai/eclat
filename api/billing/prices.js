@@ -12,15 +12,22 @@
  * include a Stripe price ID or any other identifier that could let a
  * client bypass the allowlist enforced by api/billing/checkout.js.
  */
+import { sitemapResponse } from '../../lib/sitemap-response.js'
 import { PRODUCTS } from '../../lib/products.js'
-import { checkoutProductFor, stripeForProductId } from '../../lib/stripe.js'
 
 export default {
   async fetch(request) {
+    // Share a public function to stay within Vercel’s deployment limit.
+    const url = new URL(request.url)
+    if (url.pathname === '/sitemap.xml' || url.searchParams.get('eclatResource') === 'sitemap') {
+      return sitemapResponse(request)
+    }
+
     if (request.method !== 'GET') {
       return new Response('Not found', { status: 404 })
     }
 
+    const { checkoutProductFor, stripeForProductId } = await import('../../lib/stripe.js')
     const products = {}
     for (const key of Object.keys(PRODUCTS)) {
       try {
