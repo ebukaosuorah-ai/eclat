@@ -148,3 +148,40 @@
     transition: none;
   }
 }
+
+/* Permanent homepage Art of Influence exhibition, independent of seasonal themes. */
+#main > .influence-showcase {
+  --influence-gold: #dfc18c;
+  background: radial-gradient(ellipse at 15% 0%, #302720, transparent 48%), #111112;
+  color: #f7f2e9;
+  padding: clamp(36px, 6vw, 76px) clamp(20px, 5vw, 64px);
+  margin-block: 24px;
+}
+.influence-showcase__mast { text-align: center; margin-bottom: clamp(30px, 5vw, 56px); }
+.influence-showcase__eyebrow { color: var(--influence-gold); text-transform: uppercase; font-size: .72rem; letter-spacing: .2em; font-weight: 600; }
+.influence-showcase__mast h2 { font: 400 clamp(2.5rem, 6vw, 5.5rem)/1.06 var(--serif); margin: 12px 0; color: #fff8eb; }
+.influence-showcase__motto, .influence-showcase__closing { font: italic 400 clamp(1.2rem, 2.4vw, 1.8rem)/1.45 var(--serif); color: var(--influence-gold); }
+.influence-showcase__feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); border-block: 1px solid #776044; padding-block: clamp(24px, 4vw, 44px); }
+.influence-showcase__lead { max-width: 430px; width: 100%; margin-inline: auto; }
+.influence-showcase .icon-portrait { overflow: hidden; filter: grayscale(100%); transition: filter .65s ease; }
+.influence-showcase :is(a:hover, a:focus-visible, .influence-showcase__lead:hover) .icon-portrait { filter: grayscale(0); }
+.influence-showcase__copy h3 { font: 400 clamp(2rem, 4.6vw, 4rem)/1.08 var(--serif); color: #fff8eb; margin: 12px 0 20px; }
+.influence-showcase__copy > p:not(.influence-showcase__eyebrow) { color: #ded6c9; line-height: 1.75; max-width: 44ch; }
+.influence-showcase__link { display: inline-flex; align-items: center; gap: 16px; color: var(--influence-gold); border-bottom: 1px solid currentColor; padding: 14px 0 8px; margin-top: 14px; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
+.influence-showcase__link span { transition: transform .3s ease; }
+.influence-showcase__link:is(:hover,:focus-visible) span { transform: translateX(5px); }
+.influence-showcase .icons-exhibition__portraits { margin-top: clamp(28px, 5vw, 54px); }
+.influence-showcase .icons-exhibition__portraits article > a { display: block; color: #fff8eb; }
+.influence-showcase .icons-exhibition__portraits p, .influence-showcase .icons-exhibition__credit { color: #cfc2ad; }
+.influence-showcase .icons-exhibition__credit a { color: var(--influence-gold); }
+.influence-showcase__closing { text-align: center; margin: 42px 0 4px; }
+.influence-showcase__all { display: table; margin-inline: auto; }
+.influence-showcase a:focus-visible { outline: 2px solid var(--influence-gold); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .influence-showcase__feature { grid-template-columns: 1fr; }
+  .influence-showcase__copy { text-align: center; }
+  .influence-showcase__copy > p { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .influence-showcase .icon-portrait, .influence-showcase__link span { transition: none; }
+}

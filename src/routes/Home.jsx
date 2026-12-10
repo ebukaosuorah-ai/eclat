@@ -466,20 +466,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section icons-exhibition" aria-labelledby="icons-h">
-        <header className="icons-exhibition__heading">
-          <div>
-            <p className="label">Cultural Icons</p>
-            <h2 className="h2" id="icons-h">{iconFeatures[0].title}</h2>
-          </div>
-          <Link to="/cultural-icons" className="btn btn--sm">Explore the exhibition →</Link>
+      <section className="section icons-exhibition influence-showcase" aria-labelledby="icons-h">
+        <header className="influence-showcase__mast">
+          <p className="influence-showcase__eyebrow">ÉCLAT · Perspectives</p>
+          <h2 id="icons-h">{iconFeatures[0].title}</h2>
+          <p className="influence-showcase__motto">Some follow the world. Others shape it.</p>
         </header>
+        <div className="influence-showcase__feature">
+          <div className="influence-showcase__lead">
+            <Cover img={iconFeatures[0].portraits[0].img || '/assets/images/icons/toni-morrison.webp'} alt="Portrait of Toni Morrison" ratio="4/5" className="icon-portrait" />
+          </div>
+          <div className="influence-showcase__copy">
+            <p className="influence-showcase__eyebrow">The legacy makers · Literature</p>
+            <h3>Beyond power.<br />Beyond prestige.</h3>
+            <p>What does it take to change the way the world sees itself? Begin with Toni Morrison, then meet five more cultural icons whose work continues to resonate.</p>
+            <Link to="/cultural-icons" className="influence-showcase__link">Enter their world <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
         <div className="icons-exhibition__portraits">
           {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
             <article key={slug}>
-              <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" className="icon-portrait" />
-              <h3>{name}</h3>
-              <p>{field}</p>
+              <Link to="/cultural-icons" aria-label={`Explore ${name} in The Art of Influence`}>
+                <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" className="icon-portrait" />
+                <h3>{name}</h3>
+                <p>{field}</p>
+              </Link>
               {licenseUrl && (
                 <details className="icons-exhibition__credit">
                   <summary>Photo credit</summary>
@@ -490,6 +501,8 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <p className="influence-showcase__closing">Influence is not measured by visibility, but by impact.</p>
+        <Link to="/cultural-icons" className="influence-showcase__link influence-showcase__all">Explore the exhibition <span aria-hidden="true">→</span></Link>
       </section>
 
       <MonthlyEditorial />
