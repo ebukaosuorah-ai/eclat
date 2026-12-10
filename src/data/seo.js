@@ -34,8 +34,8 @@ export const staticSeo = {
     og: '/assets/images/features/cracked-open-chef-efi.jpg',
   },
   '/the-edit': {
-    title: 'The ÉCLAT Edit',
-    description: 'Three things worth discovering from ÉCLAT, beginning with a folding bicycle, an art gallery in Lagos and a book of African stories.',
+    title: 'The ÉCLAT Edit — The Art of Living Well',
+    description: 'Explore watchmaking, couture, bespoke tailoring, vineyards, coffee, cars, interiors and bicycles through ÉCLAT’s lifestyle stories.',
     og: DEFAULT_OG,
   },
   '/art-room': {
