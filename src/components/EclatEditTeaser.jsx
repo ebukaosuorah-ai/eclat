@@ -11,7 +11,7 @@ export default function EclatEditTeaser() {
       <div>
         <h2 className="h2" id="edit-heading">The ÉCLAT Edit</h2>
         <p className="lede">{currentEdit.description}</p>
-        <Link to="/the-edit" className="btn btn--sm">Read the edit →</Link>
+        <Link to="/the-edit" className="btn btn--sm editorial-neon" aria-label="Click to explore The ÉCLAT Edit">Click to explore <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   )

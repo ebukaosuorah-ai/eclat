@@ -24,7 +24,7 @@ export default function LagosWeekendTeaser() {
         <p className="eyebrow">Travel</p>
         <h2 className="h2" id="lagos-weekend-heading">{guide.title}</h2>
         <p className="lede">{guide.intro}</p>
-        <Link to={guide.path} className="btn btn--sm">Spend 48 hours in Lagos →</Link>
+        <Link to={guide.path} className="btn btn--sm editorial-neon" aria-label="Click to explore 48 Hours in Lagos">Click to explore <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   )

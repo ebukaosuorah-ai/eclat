@@ -185,3 +185,36 @@
 @media (prefers-reduced-motion: reduce) {
   .influence-showcase .icon-portrait, .influence-showcase__link span { transition: none; }
 }
+
+/* Four editorial invitations: visible neon on touchscreens as well as desktop. */
+#main .editorial-neon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 26px;
+  border: 1px solid #d7a4ff;
+  border-radius: 4px;
+  background: linear-gradient(110deg, #17101f, #0d0b13);
+  color: #f6e6ff;
+  text-shadow: 0 0 6px #d7a4ff, 0 0 13px #bc69f2;
+  box-shadow: inset 0 0 10px #aa63df40, 0 0 7px #c88aff90, 0 0 20px #9a48d34d;
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: box-shadow .35s ease, color .35s ease;
+}
+#main .editorial-neon::after { display: none; }
+#main .editorial-neon:is(:hover, :focus-visible) {
+  color: #fff;
+  border-color: #f0ccff;
+  box-shadow: inset 0 0 14px #c88aff55, 0 0 12px #d7a4ff, 0 0 26px #b765e866;
+}
+#main .editorial-neon:focus-visible { outline: 2px solid #f6e6ff; outline-offset: 4px; }
+@media (max-width: 720px) { #main .editorial-neon { width: 100%; padding-inline: 14px; } }
+@media (prefers-reduced-motion: reduce) { #main .editorial-neon { transition: none; } }

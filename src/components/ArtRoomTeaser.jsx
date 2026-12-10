@@ -13,7 +13,7 @@ export default function ArtRoomTeaser() {
         <h2 className="h2" id="art-room-heading">{painting.title}</h2>
         <p className="art-room__artist">{painting.artist} · {painting.year}</p>
         <p className="lede">{painting.teaser}</p>
-        <Link to="/art-room" className="btn btn--sm">Look closer →</Link>
+        <Link to="/art-room" className="btn btn--sm editorial-neon" aria-label="Click to explore The Annunciation">Click to explore <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   )

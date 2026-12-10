@@ -480,7 +480,7 @@ export default function Home() {
             <p className="influence-showcase__eyebrow">The legacy makers · Literature</p>
             <h3>Beyond power.<br />Beyond prestige.</h3>
             <p>What does it take to change the way the world sees itself? Begin with Toni Morrison, then meet five more cultural icons whose work continues to resonate.</p>
-            <Link to="/cultural-icons" className="influence-showcase__link">Enter their world <span aria-hidden="true">→</span></Link>
+            <Link to="/cultural-icons" className="influence-showcase__link editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <div className="icons-exhibition__portraits">
@@ -502,7 +502,7 @@ export default function Home() {
           ))}
         </div>
         <p className="influence-showcase__closing">Influence is not measured by visibility, but by impact.</p>
-        <Link to="/cultural-icons" className="influence-showcase__link influence-showcase__all">Explore the exhibition <span aria-hidden="true">→</span></Link>
+        <Link to="/cultural-icons" className="influence-showcase__link influence-showcase__all editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
       </section>
 
       <MonthlyEditorial />
