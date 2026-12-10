@@ -4,6 +4,7 @@ import Cover from '../components/Cover.jsx'
 import ArtRoomTeaser from '../components/ArtRoomTeaser.jsx'
 import EclatEditTeaser from '../components/EclatEditTeaser.jsx'
 import LagosWeekendTeaser from '../components/LagosWeekendTeaser.jsx'
+import EclatTableTeaser from '../components/EclatTableTeaser.jsx'
 import SignupForm from '../components/SignupForm.jsx'
 import MonthlyEditorial from '../components/MonthlyEditorial.jsx'
 import { seasonalTheme } from '../data/seasonal-themes.js'
@@ -509,6 +510,7 @@ export default function Home() {
       <ArtRoomTeaser />
       <EclatEditTeaser />
       <LagosWeekendTeaser />
+      <EclatTableTeaser />
 
       {/* --- closing CTA --- */}
       <section className="cta" aria-labelledby="cta-h">
