@@ -112,6 +112,19 @@ export const editions = [
 
 export const books = [
   {
+    slug: 'make-it-sell-it',
+    title: 'Make It, Sell It',
+    amazonUrl: 'https://www.amazon.com/dp/B0HV2T3C28',
+    meta: 'Make It, Sell It · By Ebuka Osuorah · Paperback $12.99',
+    dek: 'What can you make at home on a small budget and sell for a profit? Explore 37 everyday products with easy recipes and real prices.',
+    tint: '#ddc6a5',
+    plateSuppressed: true,
+    hasFreeSpread: false,
+    ratio: '1447/2048',
+    w: 1447,
+    h: 2048,
+  },
+  {
     slug: 'heir-to-the-obi',
     title: 'Heir to the Obi',
     amazonUrl: 'https://www.amazon.com/dp/B0HV3Q4TCH',
