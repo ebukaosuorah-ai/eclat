@@ -28,8 +28,12 @@ import './styles/eclat.css'
 
 /** Reset scroll on route change, but not when only the query string moves. */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    if (pathname === '/the-edit' && hash) {
+      const story = document.getElementById(hash.slice(1))
+      if (story) return story.scrollIntoView()
+    }
     window.scrollTo(0, 0)
   }, [pathname])
   return null
