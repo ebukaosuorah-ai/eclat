@@ -358,7 +358,7 @@ export default function Home() {
             <p className="pull">{newest.blurb}</p>
             <p className="body-copy">{newest.excerpt[1]}</p>
             <div className="btn-row">
-              <Link to={`/editions/${newest.no}`} className="btn">
+              <Link to={`/editions/${newest.no}`} className="btn editorial-neon" style={{ borderRadius: 999 }}>
               Explore this issue &amp; order in print
               </Link>
               <Link to="/subscribe" className="btn btn--ghost">
