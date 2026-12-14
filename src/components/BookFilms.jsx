@@ -5,6 +5,7 @@ import './BookFilms.css'
 
 const slugs = ["african-folklores","under-the-baobab","we-come-from-kings","the-seven-year-promise","make-it-sell-it"]
 const films = slugs.map(slug => books.find(book => book.slug === slug))
+const featured = films.find(book => book.slug === 'the-seven-year-promise')
 const name = book => book.slug === 'african-folklores' ? 'African Folklores as Told by My Grandmother' : book.title
 
 function Order({book}) {
@@ -21,12 +22,12 @@ export function Spotlight({open}) {
   return <section className="book-film" aria-label="Beyond the Pages">
     <div>
       <p>Beyond the Pages</p>
-      <h2>African Folklores <em>as Told by My Grandmother</em></h2>
-      <div className="film-actions"><Watch book={films[0]} open={open}/><Order book={films[0]}/></div>
+      <h2>{name(featured)} <em>Seven years to learn a trade. One carton missing.</em></h2>
+      <div className="film-actions"><Watch book={featured} open={open}/><Order book={featured}/></div>
     </div>
-    <button type="button" onClick={()=>open(films[0])} aria-label="Play African Folklores trailer">
-      <img loading="lazy" src="/assets/trailers/grandmother.jpg" width="960" height="540" alt="Grandmother telling stories to the children at dusk"/>
-      <span>▶  0:24</span>
+    <button type="button" onClick={()=>open(featured)} aria-label="Play The Seven-Year Promise trailer">
+      <img loading="lazy" src="/assets/trailers/the-seven-year-promise-film.jpg" width="960" height="540" alt="Obinna looking back through the bus window on his way to Nnewi"/>
+      <span>▶  1:19</span>
     </button>
   </section>
 }
@@ -43,8 +44,8 @@ export function useBookFilms() {
     <div>
       <header>Beyond the Pages<button type="button" onClick={()=>ref.current.close()} aria-label="Close trailer">Close ×</button></header>
       {book && <>
-        <video key={book.slug} controls autoPlay playsInline preload="none" aria-label={name(book)} src={'/assets/trailers/'+book.slug+'.mp4'}>
-          <track kind="captions" srcLang="en" label="English" src="/assets/trailers/outro.vtt"/>
+        <video key={book.slug} controls autoPlay playsInline preload="none" aria-label={name(book)} src={'/assets/trailers/'+book.slug+(book.slug === featured.slug ? '-film' : '')+'.mp4'}>
+          <track kind="captions" srcLang="en" label="English" src={book.slug === featured.slug ? '/assets/trailers/the-seven-year-promise-film.vtt' : '/assets/trailers/outro.vtt'}/>
         </video>
         <h2 aria-live="polite">{name(book)}</h2>
         <div className="film-actions"><Order book={book}/>
