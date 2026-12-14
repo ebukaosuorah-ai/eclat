@@ -1,37 +1,26 @@
 import { Link } from 'react-router-dom'
-
-export default function Footer() {
-  const year = 2026 // Build-time constant; bump on rebuild rather than drifting per-visitor.
-  return (
-    <footer className="footer">
-      <div className="footer__inner">
-        <div>
-          <div className="footer__mark">ÉCLAT</div>
-        </div>
-
-        <nav className="footer__nav" aria-label="Footer">
-          <Link to="/archive" className="link-quiet">
-            Archive
-          </Link>
-          <Link to="/books" className="link-quiet">
-            Books
-          </Link>
-          <Link to="/writings" className="link-quiet">
-            Writings
-          </Link>
-          <Link to="/subscribe" className="link-quiet">
-            Subscribe
-          </Link>
-          <Link to="/account" className="link-quiet">
-            Account
-          </Link>
-        </nav>
-
-        <div className="footer__fine">
-          <span className="footer__copy">&copy; {year} Éclat</span>
-          <span className="footer__publisher">Published by Éclat lifestyle LLC, Minnesota, USA</span>
-        </div>
-      </div>
-    </footer>
-  )
+import { rooms } from '../data/journal.js'
+export default function Footer(){
+  return <footer className="footer">
+    <div className="press-footer">
+      <div><Link to="/" className="footer__mark">ÉCLAT</Link><p>Published by ÉCLAT Lifestyle LLC<br/>Minnesota, USA · © 2026</p></div>
+      <nav aria-label="Magazine"><h2>Magazine</h2>
+        <Link to="/editors-letter">Editor’s Letter</Link><Link to="/archive">Archive</Link>
+        <Link to="/books">Books</Link><Link to="/writings">Writings</Link><Link to="/videos">Videos</Link>
+        <Link to="/subscribe">Subscribe</Link><Link to="/account">Account</Link>
+      </nav>
+      <nav aria-label="Departments"><h2>Departments</h2>
+        <Link to="/passport">The ÉCLAT Passport</Link><Link to="/list">The ÉCLAT List</Link>
+        <Link to="/interviews">The ÉCLAT Interview</Link>
+        {rooms.map(r=><Link key={r.path} to={r.path}>{r.title}</Link>)}
+        <Link to="/the-table">The ÉCLAT Table</Link><Link to="/art-room">The Art Room</Link>
+      </nav>
+      <nav aria-label="Reader services"><h2>Connect</h2>
+        <Link to="/saved">Saved for later</Link><Link to="/search">Search</Link>
+        <a href="mailto:hello@eclat.lifestyle?subject=Editorial%20pitch">Pitch a story ↗</a>
+        <a href="mailto:hello@eclat.lifestyle?subject=Advertising%20inquiry">Advertise with us ↗</a>
+        <a href="mailto:hello@eclat.lifestyle">hello@eclat.lifestyle</a>
+      </nav>
+    </div>
+  </footer>
 }

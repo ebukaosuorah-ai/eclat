@@ -36,7 +36,7 @@ export const lifestyleStories = [
     "image": "/assets/images/lifestyle/gold1.webp",
     "caption": "ÉCLAT illustration · See the green-dial reference below",
     "paragraphs": [
-      "On the platinum Patek Philippe 5270P-014, two small windows just below twelve o’clock tell you the day and month. Look down to six and a hand points to the date. Almost hidden among these familiar readings is the clue to what makes this watch unusual. A tiny aperture keeps track of the leap-year cycle.",
+      "The photograph shows an earlier member of the 5270 family. On the platinum Patek Philippe 5270P-014, two small windows just below twelve o’clock tell you the day and month. Look down to six and a hand points to the date. Almost hidden among these familiar readings is the clue to what makes this watch unusual. A tiny aperture keeps track of the leap-year cycle.",
       "Imagine setting a stopwatch running just before midnight on the last day of February. As you count the seconds, a second mechanism has a decision to make. Does tomorrow belong to February or March? The perpetual calendar accounts for the varying lengths of months, including the extra day every four years, while the chronograph measures the interval you chose.",
       "This is where some of the cost lies. Two different ways of measuring time must share the same hand-wound movement. Then comes the designer’s problem. How do you make all that information easy to read? On the actual watch, the green lacquer darkens towards the edge, setting off the white-gold hands and hour markers. Try finding the date first. It takes less time than describing where it is."
     ],
@@ -120,7 +120,7 @@ export const lifestyleStories = [
     "image": "/assets/images/lifestyle/gold3.webp",
     "caption": "ÉCLAT tea service concept · Digital illustration",
     "paragraphs": [
-      "Our gold tea service belongs to the theatre of a formal visit. For the first cup of the morning, we would choose something quieter. Royal Copenhagen’s Blue Fluted Plain puts a hand-painted blue floral pattern against white porcelain.",
+      "The gold tea service in our homepage illustration belongs to the theatre of a formal visit. The Half Lace bowls pictured here show how blue pigment follows the contours of white porcelain. For the first cup of the morning, we would choose something quieter. Royal Copenhagen’s Blue Fluted Plain puts a hand-painted blue floral pattern against white porcelain.",
       "The design dates to 1775, when it became the house’s first pattern. Set two saucers beside each other and follow one painted stem from the centre towards the rim. Look for the point where the brush widens into a leaf and narrows again. The pleasure of a matching service is discovering the little differences.",
       "For coffee after dinner, try setting a single painted cup on a plain linen cloth. Leave the sugar bowl and milk jug white. With so little competing for attention, even the shadow in the fluting becomes part of the design."
     ],

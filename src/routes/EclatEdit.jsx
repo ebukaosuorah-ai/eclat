@@ -1,7 +1,8 @@
-import { featureById } from '../data/discovery.js'
+import { Credit } from '../components/Reading.jsx'
+import { featureById, features as lifestyleStories } from '../data/discovery.js'
 import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import { Link } from 'react-router-dom'
-import { currentEdit, lifestyleStories } from '../data/the-edit.js'
+import { currentEdit } from '../data/the-edit.js'
 import { staticSeo } from '../data/seo.js'
 import { useSeo } from '../lib/useSeo.js'
 import '../styles/the-edit.css'
@@ -15,7 +16,7 @@ export default function EclatEdit() {
         <p className="edit-kicker">{s.category}</p>
         <h2><Link to={featureById(s.id).path}>{s.title}</Link></h2>
         {s.image && <img width="362" height="306" src={s.image} alt={s.alt || s.category+' illustration'} loading="lazy" />}
-        {s.caption && <small>{s.caption}</small>}
+        <Credit id={s.photo}/>{s.caption && <small>{s.caption}</small>}
       </header>
       <div>
         <p>{s.paragraphs[0]}</p>

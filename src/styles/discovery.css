@@ -33,7 +33,7 @@
 .edit-features h2 a:hover{color:#efbf68}
 .edit-page.edit-lifestyle{padding-top:calc(var(--nav-h) + 44px)}
 @media(min-width:901px) and (max-width:1160px){.header .nav{gap:14px;font-size:11px;letter-spacing:.04em}}
-@media(max-width:780px){.discover-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.discover-result{grid-template-columns:1fr auto}.discover-result span{grid-column:1/-1}.discover-controls{grid-template-columns:1fr}.discover-next .discover-cards a:last-child{grid-column:1/-1}}
+@media(max-width:780px){.discover-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.discover-result{grid-template-columns:1fr auto}.discover-result span{grid-column:1/-1}.discover-controls{grid-template-columns:1fr}.discover-next .discover-cards article:last-child{grid-column:1/-1}}
 @media(max-width:450px){.discover-cards{grid-template-columns:1fr}.discover-cards h3{font-size:1.65rem}.discover-topics a{font-size:.68rem}.discover input{font-size:16px}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.discover-cards img{transition:transform .45s ease}.discover-cards a:hover img{transform:scale(1.035)}}
 

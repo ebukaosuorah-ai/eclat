@@ -1,3 +1,6 @@
+import Journal from './routes/Journal.jsx'
+import { Saved } from './components/Reading.jsx'
+import { journal } from './data/journal.js'
 import { features } from './data/discovery.js'
 import { Explore, Feature, ReadNext } from './components/Discovery.jsx'
 import { useEffect, useState } from 'react'
@@ -82,6 +85,8 @@ export default function App() {
       )}
 
       <Routes>
+        <Route path="/saved" element={<Saved/>}/>
+        {journal.map(s=><Route key={s.path} path={s.path} element={<Journal key={s.path} item={s}/>}/>)}
         <Route path="/explore" element={<Explore />} />
         <Route path="/search" element={<Explore search />} />
         {features.map(story=><Route key={story.path} path={story.path} element={<Feature story={story} />} />)}

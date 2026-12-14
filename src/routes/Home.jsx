@@ -300,15 +300,13 @@ export default function Home() {
         <div style={{ maxWidth: '65ch', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
           <h2 className="h2" id="editor-note-heading">From the Editor</h2>
           <p className="lede" style={{ marginTop: 16 }}>
-            I started ÉCLAT to share stories about people doing extraordinary things and places worth
-            getting to know. I wanted African stories to sit at the heart of a magazine that looks
-            out at the world with curiosity. In this issue, I’m especially pleased to share our
-            conversation with Chris Ubosi and take you through a weekend in Lagos.
+            I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know.
           </p>
           <p style={{ marginTop: 20 }}>
             <strong>Ebuka Osuorah</strong><br />
             Publisher and Editor-in-Chief
           </p>
+          <Link className="link-quiet" to="/editors-letter">Read the letter →</Link>
         </div>
       </section>
 

@@ -1,3 +1,5 @@
+import { journal, pageAt } from './journal.js'
+import { photographs } from './photographs.js'
 import { lifestyleStories } from './the-edit.js'
 import { SITE, articles, books, editions, writings } from './content.js'
 import { publishedStories, editorialImage } from './editorial.js'
@@ -5,6 +7,7 @@ import { lagosWeekend } from './lagos-weekend.js'
 import { featuredPainting } from './art-room.js'
 import { iconFeatures } from './cultural-icons.js'
 
+const pictureIds={time:18,tailoring:9,vine:15,coffee:17,motor:11,space:19,bikes:22}
 const routes = {
   time: ['Watches', '/watches/patek-philippe-5270p'],
   couture: ['Style', '/style/gold-couture'],
@@ -17,7 +20,9 @@ const routes = {
 }
 export const topics = ['People','Style','Travel','Culture','Living','Dining','Motoring','Watches','Magazine']
 export const minutes = text => Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 220))
-export const features = lifestyleStories.map(s => {
+export const features = lifestyleStories.map(original => {
+  const photo=pictureIds[original.id]
+  const s=photo==null?original:{...original,photo,image:photographs[photo].image,alt:photographs[photo].alt,caption:null}
   const [topic,path] = routes[s.id]
   const body = s.paragraphs.join(' ')
   const date = '2026-12-13'
@@ -67,15 +72,14 @@ export function todaysPicks(time) {
   const reserved = [...departments, ...['time','couture','coffee','motor'].map(featureById),
     ...monthly, ...archive.filter(a=>a.label==='Issue '+editions[0].no || a.path.endsWith('#cracked-open-chef-efi'))]
   const selected = ['vine','tailoring','space','bikes'].map(featureById)
-  const fromArchive = slug => archive.find(a=>a.path.endsWith('#'+slug))
-  return distinct([selected[0],fromArchive('kigali-after-dark-before-dawn'),selected[1],
-    selected[2],fromArchive('the-legacy-ola-brown'),selected[3], ...archive].filter(Boolean), reserved).slice(0,6)
+  return distinct([selected[0],pageAt('/travel/cape-town'),selected[1],
+    selected[2],pageAt('/list/african-hotels'),selected[3], ...archive].filter(Boolean), reserved).slice(0,6)
 }
 
 export function catalogue(time) {
   return distinct([
     ...publishedStories(time).map(s=>({...s,topic:({art:'Culture',travel:'Travel',influence:'People',bikes:'Living'})[s.series],body:s.dek+' '+s.sections.flat(2).join(' '),image:editorialImage(s)})),
-    ...features,...departments,...archive,
+    ...features,...departments,...journal,...archive,
     ...editions.map(e=>({topic:'Magazine',path:'/editions/'+e.no,title:'Issue '+e.no+' · '+e.title,body:e.blurb})),
     ...writings.map(w=>({topic:'Writings',title:w.title,path:'/writings/'+w.slug,body:w.dek})),
     ...books.map(b=>({topic:'Books',title:b.title,path:b.slug==='under-the-baobab'?'/books/under-the-baobab':'/books#'+b.slug,body:b.meta+' '+b.dek})),

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { Directory } from '../routes/Journal.jsx'
+import { Credit, Save, Share } from './Reading.jsx'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { SITE, writings } from '../data/content.js'
+import { writings } from '../data/content.js'
 import { distinct, todaysPicks, features, departments, topics, catalogue, matches, minutes, featureById } from '../data/discovery.js'
 import { useEditorialTime } from '../lib/EditorialClock.jsx'
 import { useSeo } from '../lib/useSeo.js'
@@ -15,10 +16,10 @@ function Topics() {
   </nav>
 }
 function Cards({items}) {
-  return <div className="discover-cards">{items.map(s=><Link key={s.path} to={s.path}>
+  return <div className="discover-cards">{items.map(s=><article key={s.path}><Link to={s.path}>
     <div><img src={s.image} loading="lazy" alt="" /></div>
     <span>{s.topic}{s.label ? " · From "+s.label : ""}</span><h3>{s.title}</h3>
-  </Link>)}</div>
+  </Link><Credit id={s.photo}/></article>)}</div>
 }
 export function Today() {
   const time = useEditorialTime()
@@ -47,6 +48,7 @@ export function Explore({search=false}) {
   return <main className="page discover discovery-list" id="main">
     <p className="discover-label">ÉCLAT Lifestyle Magazine</p>
     <h1>{search?'Search ÉCLAT':topic || 'Explore ÉCLAT'}</h1>
+    {!search && !topic && !query && <Directory/>}
     <div className="discover-controls" role="search">
       <input type="search" aria-label="Search ÉCLAT" placeholder="Try Lagos, couture or watches" value={query} onChange={e=>change('q',e.target.value)} />
       <select value={topic} aria-label="Filter by subject" onChange={e=>change('topic',e.target.value)}>
@@ -61,24 +63,6 @@ export function Explore({search=false}) {
     </Link>)}
   </main>
 }
-function Share({title,path}) {
-  const [message,setMessage]=useState('')
-  const url=SITE.url+path
-  const encoded=encodeURIComponent(url)
-  async function share() {
-    try {
-      if(navigator.share) await navigator.share({title,url})
-      else { await navigator.clipboard.writeText(url); setMessage('Link copied') }
-    } catch (e) { if(e.name!=='AbortError') setMessage(url) }
-  }
-  return <div className="discover-share">
-    <button onClick={share}>Share or copy link</button>
-    <a href={'https://www.linkedin.com/sharing/share-offsite/?url='+encoded} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href={'https://wa.me/?text='+encodeURIComponent(title+' '+url)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a href={'mailto:?subject='+encodeURIComponent(title)+'&body='+encoded}>Email</a>
-    <span role="status">{message}</span>
-  </div>
-}
 export function Feature({story:s}) {
   useSeo({...s.meta,path:s.path})
   return <main id="main" className="page discover discover-story">
@@ -86,7 +70,8 @@ export function Feature({story:s}) {
       <Link className="discover-label" to="/the-edit">The ÉCLAT Edit / {s.category}</Link>
       <h1>{s.title}</h1>
       <p className="discover-by">ÉCLAT Editors · <time dateTime={s.date}>December 13, 2026</time> · {minutes(s.body)} min read</p>
-      <figure><img src={s.image} alt={s.alt || s.category+' — ÉCLAT illustration'} /><figcaption>{s.caption}</figcaption></figure>
+      <Save path={s.path}/>
+      <figure><img src={s.image} alt={s.alt || s.category+' — ÉCLAT illustration'} /><figcaption>{s.photo!=null?<Credit id={s.photo}/>:s.caption}</figcaption></figure>
       {s.paragraphs.map(p=><p key={p}>{p}</p>)}
       {s.detail && <blockquote>{s.detail}</blockquote>}
       {s.refs?.map(r=><a className="discover-source" key={r.url} href={r.url}>{r.label} ↗</a>)}
@@ -101,6 +86,7 @@ export function ReadNext() {
   if(!story || ![...features,...departments].includes(story) && !story.publishAt && !writings.some(w=>pathname==='/writings/'+w.slug)) return null
   const picks=related[story.id]?.map(featureById) || [departments[0],departments[1],featureById('vine'),featureById('couture'),featureById('tailoring')].filter(s=>s.path!==pathname).slice(0,3)
   return <aside className="discover discover-next" aria-label="Share and keep reading">
+    {!story.meta && <Save path={pathname}/>}
     <Share key={pathname} path={pathname} title={story.title}/>
     <h2>You May Also Enjoy</h2><Cards items={distinct(picks,[story])} />
     <Topics />
