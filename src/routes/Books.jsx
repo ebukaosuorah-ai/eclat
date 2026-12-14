@@ -1,3 +1,4 @@
+import { Watch, useBookFilms } from '../components/BookFilms.jsx'
 import { Link } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import { books } from '../data/content.js'
@@ -7,6 +8,7 @@ import { useReveal } from '../lib/motion.js'
 import { useApp } from '../store.jsx'
 
 export default function Books() {
+  const films = useBookFilms()
   const { openLightbox } = useApp()
 
   useSeo({ ...staticSeo['/books'], path: '/books' })
@@ -39,6 +41,8 @@ className="btn btn--sm hero__btn-complimentary"
         DOWNLOAD UNDER THE BAOBAB FOR FREE →
       </Link>
 
+      {films.player}
+      <h2 className="h2" style={{marginBottom:24}}>Beyond the Pages</h2>
       <div className="books-grid">
         {books.map((b, i) => (
           <div id={b.slug} key={b.slug} className="reveal" data-rev={i}>
@@ -75,6 +79,8 @@ className="btn btn--sm hero__btn-complimentary"
             <p className="card__dek" style={{ marginTop: 12 }}>
               {b.dek}
             </p>
+            <Watch book={b} open={films.open}/>
+            {b.slug === 'under-the-baobab' && <Link className="book-buy-link" to="/books/under-the-baobab">Get the free book →</Link>}
             {b.amazonUrl && (
               <a
                 href={b.amazonUrl}

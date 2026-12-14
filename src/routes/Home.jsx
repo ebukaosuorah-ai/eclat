@@ -1,3 +1,4 @@
+import { Spotlight, useBookFilms } from '../components/BookFilms.jsx'
 import TripLink from '../components/TripLink.jsx'
 import { Credit } from '../components/Reading.jsx'
 import { photographs } from '../data/photographs.js'
@@ -100,6 +101,7 @@ function buildFan(eds) {
 }
 
 export default function Home() {
+  const films = useBookFilms()
   const [snowPaused, setSnowPaused] = useState(false)
   const theme = seasonalTheme(useEditorialTime())
   const holiday = theme === 'holiday'
@@ -446,6 +448,8 @@ export default function Home() {
             </div>
           </div>
 
+          <Spotlight open={films.open}/>
+          {films.player}
           <div className="shelf">
             {homeBooks.map((b, i) => (
               <div key={b.slug} className="reveal" data-rev={i}>
