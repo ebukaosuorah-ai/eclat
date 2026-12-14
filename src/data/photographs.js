@@ -150,5 +150,37 @@ export const photographs = [
     "license": "by-sa/4.0",
     "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Patek_Philippe_crono_calendario_perpetuo_ref._5270%2C_risalente_al_2015_circa.jpg/500px-Patek_Philippe_crono_calendario_perpetuo_ref._5270%2C_risalente_al_2015_circa.jpg",
     "image": "/assets/photos/18.jpg"
+  },
+  {
+    "author": "Stephen Di Donato",
+    "alt": "A furnished living room in Old Montreal",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFurnished_living_room._%28Unsplash%29.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Furnished_living_room._%28Unsplash%29.jpg/500px-Furnished_living_room._%28Unsplash%29.jpg",
+    "image": "/assets/photos/19.jpg"
+  },
+  {
+    "author": "Haimed mohamed",
+    "alt": "Jardin Majorelle in Marrakech",
+    "license": "by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AThe_Jardin_Majorelle_marrakech.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Jardin_Majorelle_marrakech.jpg/960px-The_Jardin_Majorelle_marrakech.jpg",
+    "image": "/assets/photos/20.jpg"
+  },
+  {
+    "author": "Celestinesucess",
+    "alt": "Independence Arch, Accra",
+    "license": "by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AIndependence_Arch%2C_Accra.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Independence_Arch%2C_Accra.jpg/500px-Independence_Arch%2C_Accra.jpg",
+    "image": "/assets/photos/21.jpg"
+  },
+  {
+    "author": "Glory Cycles",
+    "alt": "Pinarello Dogma F12",
+    "license": "by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3APinarello_Dogma_F12_BOB.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pinarello_Dogma_F12_BOB.jpg/960px-Pinarello_Dogma_F12_BOB.jpg",
+    "image": "/assets/photos/22.jpg"
   }
 ]

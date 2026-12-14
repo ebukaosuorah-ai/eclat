@@ -16,4 +16,4 @@ async function download({original,image}) {
     } catch(e){console.warn('Photo',image,e.message,e.cause?.code)}
   }
 }
-for(let i=0;i<photographs.length;i+=3) await Promise.all(photographs.slice(i,i+3).map(download))
+for(let i=19;i<photographs.length;i+=3) await Promise.all(photographs.slice(i,i+3).map(download))
