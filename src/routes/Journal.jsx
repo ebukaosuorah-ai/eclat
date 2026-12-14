@@ -69,6 +69,10 @@ function CityRow({p}){
     {open && <CityNotes row={p.row}/>}
   </details>
 }
+function TripLink(){
+  return <p><a className="discover-more" href="https://www.justrippin.net/" target="_blank" rel="noopener noreferrer" aria-label="Plan your trip with Justrippin (opens in a new tab)">Plan your trip with Justrippin ↗</a></p>
+}
+
 function Passport({initialTerm}){
   const navigate=useNavigate()
   const [pending,setPending]=useState('')
@@ -130,6 +134,7 @@ function Passport({initialTerm}){
       </select>
     </form>
     <p role="status">{results.length?results.length+(results.length===1?' ÉCLAT guide':' ÉCLAT guides'):key?'Worldwide search':'No guides in this region yet. Search for a city above.'} {term||region?<button onClick={()=>{setRegion('');setTerm('')}}>Clear filters</button>:null}</p>
+    <TripLink/>
     {results.length>0&&<Shelf items={results.map(s=>({...s,body:''}))}/>}
     {key && <section className="world-results" aria-label="Worldwide results">
       <h2>City directory</h2>
@@ -189,6 +194,7 @@ export default function Journal({item:s}) {
       <h2>Further reading</h2><Shelf items={more}/></>:chapters && <Entries entries={chapters}/>}
     {s.city && !cape && <a className="discover-more" href={s.url}>{s.label} ↗</a>}
     {cape && <><p>Check opening times and reservations with each venue before visiting.</p><Link className="discover-more" to="/wine/klein-constantia">Inside the harvest at Klein Constantia →</Link></>}
+    {s.city && <TripLink/>}
     {s.city && <Link className="discover-more" to="/passport">Choose another city →</Link>}
     {s.path.startsWith('/list/') && <Link className="discover-more" to="/list">More from The ÉCLAT List →</Link>}
     {!index && <Share title={s.title} path={s.path}/>}
