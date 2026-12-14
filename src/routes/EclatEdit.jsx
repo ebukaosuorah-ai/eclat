@@ -13,7 +13,7 @@ export default function EclatEdit() {
       <header>
         <p className="edit-kicker">{s.category}</p>
         <h2>{s.title}</h2>
-        {s.image && s.refs && <img width="362" height="306" src={s.image} alt={s.category+' illustration'} loading="lazy" />}
+        {s.image && <img width="362" height="306" src={s.image} alt={s.alt || s.category+' illustration'} loading="lazy" />}
         {s.caption && <small>{s.caption}</small>}
       </header>
       <div>

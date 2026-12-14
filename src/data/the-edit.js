@@ -74,8 +74,8 @@ export const lifestyleStories = [
     "id": "tailoring",
     "category": "The Bespoke Gentleman",
     "title": "The single button that shapes a Huntsman suit",
-    "image": null,
-    "caption": "Savile Row · London",
+    "image": "/assets/images/lifestyle/edit-tailoring.webp",
+    "caption": "ÉCLAT illustration",
     "paragraphs": [
       "Picture a charcoal wool suit with a white shirt and a dark knitted tie. Now move the jacket button an inch higher. The triangle of shirt shortens, the lapels meet sooner and the waist seems to rise. A tailor can change the proportions of a man’s entire silhouette with a mark of chalk.",
       "At Huntsman on Savile Row, the house cut fastens with one button at the waist. A firm shoulder and a high armhole frame the chest. The jacket draws in gently before opening into a slightly longer, flared lower section. Head cutter Colin Hammick helped define the shape the house is known for today.",
@@ -86,14 +86,15 @@ export const lifestyleStories = [
         "label": "See the Huntsman house cut",
         "url": "https://www.huntsmansavilerow.com/pages/house-style"
       }
-    ]
+    ],
+    "alt": "Charcoal one-button suit with a white shirt and black tie"
   },
   {
     "id": "vine",
     "category": "Beyond the Vine",
     "title": "Why Klein Constantia picked its grapes in stages",
-    "image": null,
-    "caption": "Constantia · South Africa",
+    "image": "/assets/images/lifestyle/edit-vine.webp",
+    "caption": "ÉCLAT illustration",
     "paragraphs": [
       "On the upper slopes of the Constantiaberg, the vineyards of Klein Constantia look towards False Bay. The estate’s Vin de Constance begins with one grape, Muscat de Frontignan. For the 2014 vintage, the interesting question was how many times to go back for it.",
       "A long, wet winter delayed the harvest. By late March and early April, some berries had shrivelled on the vine. As water escaped, the sugar became more concentrated. Pick only those raisins and you would miss what the earlier, juicier fruit brought to the wine.",
@@ -109,7 +110,8 @@ export const lifestyleStories = [
         "label": "Read the 2014 harvest notes (PDF)",
         "url": "https://www.kleinconstantia.com/wp-content/uploads/2020/11/Klein-Constantia-Vin-de-Constance-2014.pdf#page=1"
       }
-    ]
+    ],
+    "alt": "Sunlit grapes on the vine above rows of vines"
   },
   {
     "id": "coffee",
@@ -156,7 +158,9 @@ export const lifestyleStories = [
       "Natural wood, stone, textiles and handmade objects can bring warmth and individuality. Craftsmanship becomes visible in joinery, the alignment of surfaces and the way materials age. Beautiful living does not require an extravagant budget."
     ],
     "detail": "Notice what the designer chose to leave out.",
-    "image": "/assets/images/lifestyle/space.svg"
+    "image": "/assets/images/lifestyle/edit-space.webp",
+    "alt": "A linen sofa and walnut table beside a stone fireplace",
+    "caption": "ÉCLAT illustration"
   },
   {
     "id": "bikes",
@@ -167,6 +171,8 @@ export const lifestyleStories = [
       "A premium bicycle may use complex carbon layups or carefully welded metal tubing, precision components and aerodynamic development. But the right bicycle is the one that suits the rider and the terrain. A folding commuter and a racing bike solve very different problems."
     ],
     "detail": "Look for thoughtful engineering rather than price alone.",
-    "image": "/assets/images/lifestyle/bikes.svg"
+    "image": "/assets/images/lifestyle/edit-bikes.webp",
+    "alt": "Bronze road bicycle with drop handlebars",
+    "caption": "ÉCLAT illustration"
   }
 ]
