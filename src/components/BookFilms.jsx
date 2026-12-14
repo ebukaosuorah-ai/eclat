@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useEditorialTime } from '../lib/EditorialClock.jsx'
+import { rotation, weeklyFilm } from '../lib/bookRotation.js'
 import { books } from '../data/content.js'
 import './BookFilms.css'
 
-const slugs = ["african-folklores","under-the-baobab","we-come-from-kings","the-seven-year-promise","heir-to-the-obi","make-it-sell-it"]
+const slugs = rotation.map(item => item.slug)
 const films = slugs.map(slug => books.find(book => book.slug === slug))
-const featured = films.find(book => book.slug === 'the-seven-year-promise')
 const name = book => book.slug === 'african-folklores' ? 'African Folklores as Told by My Grandmother' : book.title
 
 function Order({book}) {
@@ -19,15 +20,18 @@ export function Watch({book,open}) {
 }
 
 export function Spotlight({open}) {
+  const selection = weeklyFilm(useEditorialTime())
+  const featured = films.find(b => b.slug === selection.slug)
+  const poster = selection.poster || selection.file || selection.slug
   return <section className="book-film" aria-label="Beyond the Pages">
     <div>
       <p>Beyond the Pages</p>
-      <h2>{name(featured)} <em>Seven years to learn a trade. One carton missing.</em></h2>
+      <h2>{name(featured)} <em>{selection.line}</em></h2>
       <div className="film-actions"><Watch book={featured} open={open}/><Order book={featured}/></div>
     </div>
-    <button type="button" onClick={()=>open(featured)} aria-label="Play The Seven-Year Promise trailer">
-      <img loading="lazy" src="/assets/trailers/the-seven-year-promise-film.jpg" width="960" height="540" alt="Obinna looking back through the bus window on his way to Nnewi"/>
-      <span>▶  1:19</span>
+    <button type="button" onClick={()=>open(featured)} aria-label={'Play '+name(featured)+' trailer'}>
+      <img loading="lazy" src={'/assets/trailers/'+poster+'.jpg'} width="960" height="540" alt={selection.alt}/>
+      <span>▶  {selection.duration}</span>
     </button>
   </section>
 }
@@ -35,6 +39,8 @@ export function Spotlight({open}) {
 export function useBookFilms() {
   const ref = useRef(null)
   const [book,setBook] = useState(null)
+  const active = book && rotation.find(item => item.slug === book.slug)
+  const video = active && (active.file || active.slug)
   function open(item) {
     setBook(item)
     if (!ref.current.open) ref.current.showModal()
@@ -44,8 +50,8 @@ export function useBookFilms() {
     <div>
       <header>Beyond the Pages<button type="button" onClick={()=>ref.current.close()} aria-label="Close trailer">Close ×</button></header>
       {book && <>
-        <video key={book.slug} controls autoPlay playsInline preload="none" aria-label={name(book)} src={'/assets/trailers/'+book.slug+(book.slug === featured.slug ? '-film' : '')+'.mp4'}>
-          <track kind="captions" srcLang="en" label="English" src={book.slug === featured.slug ? '/assets/trailers/the-seven-year-promise-film.vtt' : book.slug === 'heir-to-the-obi' ? '/assets/trailers/heir-to-the-obi.vtt' : '/assets/trailers/outro.vtt'}/>
+        <video key={book.slug} controls autoPlay playsInline preload="none" aria-label={name(book)} src={'/assets/trailers/'+video+'.mp4'}>
+          <track kind="captions" srcLang="en" label="English" src={'/assets/trailers/'+(active.captions || video)+'.vtt'}/>
         </video>
         <h2 aria-live="polite">{name(book)}</h2>
         <div className="film-actions"><Order book={book}/>
