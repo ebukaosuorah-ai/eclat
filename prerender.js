@@ -101,6 +101,7 @@ const main = async () => {
   // dist/ as exactly the set of files that should go to the host.
   await rm(join(dist, 'server'), { recursive: true, force: true })
 
+  await import('./scripts/places.mjs')
   console.log(`prerender: ${written} routes -> dist/`)
   console.log('prerender: removed dist/server (build artifact)')
 }
@@ -109,8 +110,3 @@ main().catch((err) => {
   console.error('prerender failed:', err)
   process.exit(1)
 })
-
-if(process.env.VERCEL_ENV==='preview'){
-const r=await fetch('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Manhattan_Skyline_from_Brooklyn_Bridge_Park.jpg/960px-Manhattan_Skyline_from_Brooklyn_Bridge_Park.jpg',{headers:{'User-Agent':'ECLAT Magazine (hello@eclat.lifestyle)'}})
-if(r.ok)await writeFile(join(dist,'ny-photo.txt'),Buffer.from(await r.arrayBuffer()).toString('base64'))
-}
