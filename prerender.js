@@ -101,6 +101,7 @@ const main = async () => {
   // dist/ as exactly the set of files that should go to the host.
   await rm(join(dist, 'server'), { recursive: true, force: true })
 
+  await import('./scripts/places.mjs')
   console.log(`prerender: ${written} routes -> dist/`)
   console.log('prerender: removed dist/server (build artifact)')
 }

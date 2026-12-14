@@ -128,9 +128,9 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="header__inner">
-        <Link to="/" className="wordmark" aria-label="Éclat — home">
+        <div className="brand-home"><Link to="/" className="wordmark" aria-label="Éclat — home">
           ÉCLAT
-        </Link>
+        </Link><Link to="/" className="home-link">Home</Link></div>
 
         <button
           ref={toggleRef}

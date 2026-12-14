@@ -138,5 +138,6 @@ export const photographs = {
     "license": "by-sa/4.0",
     "alt": "Victoria Island, Lagos",
     "image": "/assets/images/travel/lagos-victoria-island.jpg"
-  }
+  },
+  "24":{"author":"Arribas91","source":"https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_from_Brooklyn_Bridge_Park.jpg","license":"by-sa/3.0","alt":"Manhattan at dusk from Brooklyn Bridge Park","image":"/assets/photos/new-york.jpg"}
 }

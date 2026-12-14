@@ -90,6 +90,7 @@ export function catalogue(time) {
 }
 export const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 export function matches(item, query) {
-  const haystack = normalize([item.title,item.category,item.topic,item.body,item.label,item.path].join(' '))
+  const haystack = normalize([item.title,item.category,item.topic,item.body,item.label,item.path,...(item.aliases||[])].join(' '))
+  if(item.city && [item.city,...(item.aliases||[])].some(n=>normalize(n).replace(/\s/g,'')===normalize(query).replace(/\s/g,'')))return true
   return normalize(query).trim().split(/\s+/).every(word=>haystack.includes(word))
 }

@@ -4,7 +4,7 @@ export default function Footer(){
   return <footer className="footer">
     <div className="press-footer">
       <div><Link to="/" className="footer__mark">ÉCLAT</Link><p>Published by ÉCLAT Lifestyle LLC<br/>Minnesota, USA · © 2026</p></div>
-      <nav aria-label="Magazine"><h2>Magazine</h2>
+      <nav aria-label="Magazine"><h2>Magazine</h2><Link to="/">Home</Link>
         <Link to="/editors-letter">Editor’s Letter</Link><Link to="/archive">Archive</Link>
         <Link to="/books">Books</Link><Link to="/writings">Writings</Link><Link to="/videos">Videos</Link>
         <Link to="/subscribe">Subscribe</Link><Link to="/account">Account</Link>

@@ -100,6 +100,18 @@ export const cities = [
     "label": "Nairobi National Museum",
     "photo": 8,
     "path": "/passport/nairobi"
+  },
+  {
+    "city":"New York",
+    "aliases":["New York City","NYC","New York NY","New York USA","Manhattan","Brooklyn"],
+    "country":"United States","region":"North America","photo":24,"path":"/passport/new-york",
+    "body":"For a first evening in New York, start on the Brooklyn side of the East River. Give yourself two hours before sunset to walk from Jane’s Carousel to Pier 1, with the Manhattan skyline in view.",
+    "label":"Brooklyn Bridge Park","url":"https://brooklynbridgepark.org/places-to-see/granite-prospect/",
+    "entries":[
+      {"title":"Start in DUMBO","body":"Take a turn on Jane’s Carousel or watch its painted horses through the glass. Look up from the waterfront for a view framed by the two bridges. This is a good first stop for families and anyone travelling with a camera.","url":"https://brooklynbridgepark.org/places-to-see/janes-carousel/"},
+      {"title":"Stay for the lights","body":"Follow the waterfront towards Pier 1. Find a seat on the steps at Granite Prospect and watch the windows in Lower Manhattan begin to glow. Bring a layer for the breeze off the water."},
+      {"title":"Make an evening of it","body":"For a relaxed dinner, head back into DUMBO for a slice of New York pizza. If the skyline is what brought you here, check the ferry schedule and finish the evening on the water.","url":"https://www.ferry.nyc/"}
+    ]
   }
 ]
 export const lists = [
@@ -293,7 +305,7 @@ export const rooms = [
 ]
 export const letter = 'I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know. I wanted African stories to sit at the heart of a magazine that looks out at the world with curiosity. In this issue, I’m especially pleased to share our conversation with Chris Ubosi and take you through a weekend in Lagos.'
 export const journal = [
-  {path:'/passport',title:'The ÉCLAT Passport',topic:'Travel',intro:'Choose a city, country or region to discover a place to begin.',photo:0},
+  {path:'/passport',title:'The ÉCLAT Passport',topic:'Travel',intro:'Where would you like to go? Search a city for local highlights and trip planning, or browse our editors’ guides by country or region.',photo:0},
   {path:'/list',title:'The ÉCLAT List',topic:'Culture',intro:'Four collections chosen by our editors. Each selection starts with a detail worth a closer look.',photo:12},
   {path:'/interviews',title:'The ÉCLAT Interview',topic:'People',intro:'Conversations from the magazine. Select an interview to find it in the original edition.',image:interviews[0].image},
   {path:'/editors-letter',title:'Letter from the Editor',topic:'Magazine',intro:'Ebuka Osuorah on the people and places behind The Legacy of Giving.',image:editions.find(e=>e.no===4).img},
