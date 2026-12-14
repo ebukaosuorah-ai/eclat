@@ -1,3 +1,4 @@
+import TripLink from '../components/TripLink.jsx'
 import { Credit } from '../components/Reading.jsx'
 import { photographs } from '../data/photographs.js'
 import { Today } from '../components/Discovery.jsx'
@@ -302,6 +303,7 @@ export default function Home() {
             <input type="search" name="q" aria-label="Search a city or country" placeholder="Search a city or country…" />
             <button type="submit" className="editorial-neon">Explore the world <span aria-hidden="true">→</span></button>
           </form>
+          <TripLink />
           <Credit id={3}/>
         </div>
       </section>

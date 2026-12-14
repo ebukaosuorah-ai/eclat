@@ -1,3 +1,4 @@
+import TripLink from '../components/TripLink.jsx'
 import { alias, cityKey, bucket, regionNames } from '../data/cityKeys.js'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -68,9 +69,6 @@ function CityRow({p}){
     <summary>{[...new Set([p.name,p.state,p.country].filter(Boolean))].join(', ')}<span>{open?'Close −':'Explore +'}</span></summary>
     {open && <CityNotes row={p.row}/>}
   </details>
-}
-function TripLink(){
-  return <p><a className="discover-more" href="https://www.justrippin.net/" target="_blank" rel="noopener noreferrer" aria-label="Plan your trip with Justrippin (opens in a new tab)">Plan your trip with Justrippin ↗</a></p>
 }
 
 function Passport({initialTerm}){
