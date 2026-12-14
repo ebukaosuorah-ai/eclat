@@ -2,7 +2,14 @@ import { inflateRawSync } from 'node:zlib'
 import { mkdir,writeFile } from 'node:fs/promises'
 import { cityKey,bucket } from '../src/data/cityKeys.js'
 async function get(name){
-  const r=await fetch('https://download.geonames.org/export/dump/'+name,{signal:AbortSignal.timeout(40000)})
+  let r
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      r=await fetch('https://download.geonames.org/export/dump/'+name,{signal:AbortSignal.timeout(40000)})
+      if(r.ok)break
+    }catch(e){if(attempt===2)throw e}
+    await new Promise(resolve=>setTimeout(resolve,1500*(attempt+1)))
+  }
   if(!r.ok)throw Error(name+' '+r.status)
   if(!name.endsWith('.zip')) return r.text()
   const buf=Buffer.from(await r.arrayBuffer())

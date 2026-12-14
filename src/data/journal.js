@@ -108,9 +108,9 @@ export const cities = [
     "body":"For a first evening in New York, start on the Brooklyn side of the East River. Give yourself two hours before sunset to walk from Jane’s Carousel to Pier 1, with the Manhattan skyline in view.",
     "label":"Brooklyn Bridge Park","url":"https://brooklynbridgepark.org/places-to-see/granite-prospect/",
     "entries":[
-      {"title":"Start in DUMBO","body":"Take a turn on Jane’s Carousel or watch its painted horses through the glass. Look up from the waterfront for a view framed by the two bridges. This is a good first stop for families and anyone travelling with a camera.","url":"https://brooklynbridgepark.org/places-to-see/janes-carousel/"},
+      {"title":"Start in DUMBO","linkLabel":"Visit Jane’s Carousel","body":"Take a turn on Jane’s Carousel or watch its painted horses through the glass. Look up from the waterfront for a view framed by the two bridges. This is a good first stop for families and anyone travelling with a camera.","url":"https://brooklynbridgepark.org/places-to-see/janes-carousel/"},
       {"title":"Stay for the lights","body":"Follow the waterfront towards Pier 1. Find a seat on the steps at Granite Prospect and watch the windows in Lower Manhattan begin to glow. Bring a layer for the breeze off the water."},
-      {"title":"Make an evening of it","body":"For a relaxed dinner, head back into DUMBO for a slice of New York pizza. If the skyline is what brought you here, check the ferry schedule and finish the evening on the water.","url":"https://www.ferry.nyc/"}
+      {"title":"Make an evening of it","linkLabel":"Check NYC Ferry schedules","body":"For a relaxed dinner, head back into DUMBO for a slice of New York pizza. If the skyline is what brought you here, check the ferry schedule and finish the evening on the water.","url":"https://www.ferry.nyc/"}
     ]
   }
 ]

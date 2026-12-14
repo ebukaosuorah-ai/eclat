@@ -71,6 +71,7 @@ function CityRow({p}){
 }
 function Passport(){
   const navigate=useNavigate()
+  const [pending,setPending]=useState('')
   const [term,setTerm]=useState('')
   const [region,setRegion]=useState('')
   const [page,setPage]=useState(null)
@@ -109,20 +110,26 @@ function Passport(){
     }
     places.sort((a,b)=>Number(b.exact)-Number(a.exact))
   }
+  useEffect(()=>{
+    if(!pending||pending!==key||loading)return
+    setPending('')
+    const first=document.querySelector('.world-results details')
+    if(first){first.open=true;first.scrollIntoView({block:'center'})}
+  },[pending,key,loading])
   const map='https://www.openstreetmap.org/search?query='+encodeURIComponent(term.trim())
   return <>
     <form className="discover-controls" role="search" onSubmit={e=>{
       e.preventDefault()
       if(key&&results.length===1&&cityKey(results[0].city)===key)navigate(results[0].path)
-      else if(places.length) {const first=document.querySelector('.world-results details'); if(first){first.open=true;first.scrollIntoView({block:'center'})}}
+      else setPending(key)
     }}>
-      <input type="search" aria-label="City or country" placeholder="Search cities worldwide or browse guides by country" value={term} onChange={e=>setTerm(e.target.value)}/>
+      <input type="search" aria-label="City or country" placeholder="Search cities worldwide or browse guides by country" value={term} onChange={e=>{setTerm(e.target.value);setPending('')}}/>
       <select aria-label="Region" value={region} onChange={e=>setRegion(e.target.value)}>
         <option value="">All regions</option>
         {Object.values(regionNames).map(r=><option key={r}>{r}</option>)}
       </select>
     </form>
-    <p role="status">{results.length?results.length+(results.length===1?' ÉCLAT guide':' ÉCLAT guides'):key?'No ÉCLAT guide matches these filters.':'No guides in this region yet. Search for a city above.'} {term||region?<button onClick={()=>{setRegion('');setTerm('')}}>Clear filters</button>:null}</p>
+    <p role="status">{results.length?results.length+(results.length===1?' ÉCLAT guide':' ÉCLAT guides'):key?'Worldwide search':'No guides in this region yet. Search for a city above.'} {term||region?<button onClick={()=>{setRegion('');setTerm('')}}>Clear filters</button>:null}</p>
     {results.length>0&&<Shelf items={results.map(s=>({...s,body:''}))}/>}
     {key && <section className="world-results" aria-label="Worldwide results">
       <h2>City directory</h2>
@@ -137,7 +144,7 @@ function Passport(){
 function Entries({entries}){
   return <ol className="journal-entries">{entries.map(e=><li key={e.title}>
     <h2>{e.title}</h2><p>{e.body}</p>
-    {e.url && <a href={e.url}>Explore {e.title.split(' · ')[0]} ↗</a>}
+    {e.url && <a href={e.url}>{e.linkLabel || 'Explore '+e.title.split(' · ')[0]} ↗</a>}
     {e.path && <Link to={e.path}>Open the guide →</Link>}
   </li>)}</ol>
 }
