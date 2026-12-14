@@ -38,7 +38,7 @@ const archivedTopics = {
   'the-ride-home':'Living','cracked-open-chef-efi':'Dining','the-power-of-vision':'People'
 }
 const archive = articles.map(a=>({
-  title:a.title, topic:archivedTopics[a.slug] || 'Culture', body:a.dek,
+  image:a.img, title:a.title, topic:archivedTopics[a.slug] || 'Culture', body:a.dek,
   path:'/editions/'+a.editionNo+'#'+a.slug, label:'Issue '+a.editionNo
 }))
 export const departments = [
@@ -47,17 +47,42 @@ export const departments = [
   {topic:'Dining',title:'The ÉCLAT Table',body:'Chef Efi, lobster and lunch in Lagos',image:articles.find(a=>a.slug==='cracked-open-chef-efi')?.img,path:'/the-table'},
   {topic:'People',title:iconFeatures[0].title,body:iconFeatures.flatMap(f=>f.portraits.map(p=>p.name+' '+p.bio)).join(' '),path:'/cultural-icons'},
 ]
+// Preserve the first editorial placement and omit repeat links or headlines.
+export function distinct(items, reserved = []) {
+  const links = new Set(), names = new Set()
+  const add = item => {
+    const name = normalize(item.title).replace(/[^a-z0-9]+/g,' ')
+    if (links.has(item.path) || names.has(name)) return false
+    links.add(item.path)
+    names.add(name)
+    return true
+  }
+  reserved.forEach(add)
+  return items.filter(add)
+}
+
+export function todaysPicks(time) {
+  const news = publishedStories(time)
+  const monthly = news.filter((s,i)=>news.findIndex(t=>t.series===s.series)===i)
+  const reserved = [...departments, ...['time','couture','coffee','motor'].map(featureById),
+    ...monthly, ...archive.filter(a=>a.label==='Issue '+editions[0].no || a.path.endsWith('#cracked-open-chef-efi'))]
+  const selected = ['vine','tailoring','space','bikes'].map(featureById)
+  const fromArchive = slug => archive.find(a=>a.path.endsWith('#'+slug))
+  return distinct([selected[0],fromArchive('kigali-after-dark-before-dawn'),selected[1],
+    selected[2],fromArchive('the-legacy-ola-brown'),selected[3], ...archive].filter(Boolean), reserved).slice(0,6)
+}
+
 export function catalogue(time) {
-  return [
+  return distinct([
     ...publishedStories(time).map(s=>({...s,topic:({art:'Culture',travel:'Travel',influence:'People',bikes:'Living'})[s.series],body:s.dek+' '+s.sections.flat(2).join(' '),image:editorialImage(s)})),
     ...features,...departments,...archive,
     ...editions.map(e=>({topic:'Magazine',path:'/editions/'+e.no,title:'Issue '+e.no+' · '+e.title,body:e.blurb})),
     ...writings.map(w=>({topic:'Writings',title:w.title,path:'/writings/'+w.slug,body:w.dek})),
-    ...books.map(b=>({topic:'Books',title:b.title,path:b.slug==='under-the-baobab'?'/books/under-the-baobab':'/books',body:b.meta+' '+b.dek})),
+    ...books.map(b=>({topic:'Books',title:b.title,path:b.slug==='under-the-baobab'?'/books/under-the-baobab':'/books#'+b.slug,body:b.meta+' '+b.dek})),
     {topic:'Videos',title:'ÉCLAT Videos',path:'/videos'},
     {topic:'Magazine',title:'The magazine archive',path:'/archive'},
     {topic:'Living',title:'The ÉCLAT Edit',path:'/the-edit'}
-  ]
+  ])
 }
 export const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 export function matches(item, query) {

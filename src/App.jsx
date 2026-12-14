@@ -32,7 +32,7 @@ import './styles/eclat.css'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if ((pathname === '/the-edit' || pathname.startsWith('/editions/')) && hash) {
+    if ((pathname === '/books' || pathname === '/the-edit' || pathname.startsWith('/editions/')) && hash) {
       const story = document.getElementById(hash.slice(1))
       if (story) return story.scrollIntoView()
     }

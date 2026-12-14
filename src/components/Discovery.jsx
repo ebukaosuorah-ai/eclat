@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { SITE, writings } from '../data/content.js'
-import { features, departments, topics, catalogue, matches, minutes, featureById } from '../data/discovery.js'
+import { distinct, todaysPicks, features, departments, topics, catalogue, matches, minutes, featureById } from '../data/discovery.js'
 import { useEditorialTime } from '../lib/EditorialClock.jsx'
 import { useSeo } from '../lib/useSeo.js'
 import { staticSeo } from '../data/seo.js'
@@ -17,18 +17,17 @@ function Topics() {
 function Cards({items}) {
   return <div className="discover-cards">{items.map(s=><Link key={s.path} to={s.path}>
     <div><img src={s.image} loading="lazy" alt="" /></div>
-    <span>{s.topic}</span><h3>{s.title}</h3>
+    <span>{s.topic}{s.label ? " · From "+s.label : ""}</span><h3>{s.title}</h3>
   </Link>)}</div>
 }
 export function Today() {
   const time = useEditorialTime()
-  const latest = catalogue(time).filter(s=>s.publishAt).slice(0,2)
-  const picks = [departments[0],featureById('couture'),featureById('vine'),departments[1],featureById('motor'),featureById('time')]
+  const picks = todaysPicks(time)
   return <section className="discover today" aria-labelledby="today-title">
     <Topics />
     <p className="discover-label">Editor’s Picks</p>
     <h2 id="today-title">Today at ÉCLAT</h2>
-    <Cards items={[...latest,...picks].slice(0,6)} />
+    <Cards items={picks} />
     <Link className="discover-more" to="/explore">Explore all stories →</Link>
   </section>
 }
@@ -103,7 +102,7 @@ export function ReadNext() {
   const picks=related[story.id]?.map(featureById) || [departments[0],departments[1],featureById('vine'),featureById('couture'),featureById('tailoring')].filter(s=>s.path!==pathname).slice(0,3)
   return <aside className="discover discover-next" aria-label="Share and keep reading">
     <Share key={pathname} path={pathname} title={story.title}/>
-    <h2>You May Also Enjoy</h2><Cards items={picks} />
+    <h2>You May Also Enjoy</h2><Cards items={distinct(picks,[story])} />
     <Topics />
     {story.meta && <SignupForm />}
   </aside>

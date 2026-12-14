@@ -41,7 +41,7 @@ className="btn btn--sm hero__btn-complimentary"
 
       <div className="books-grid">
         {books.map((b, i) => (
-          <div key={b.slug} className="reveal" data-rev={i}>
+          <div id={b.slug} key={b.slug} className="reveal" data-rev={i}>
             <button
               type="button"
               className="book-zoom"

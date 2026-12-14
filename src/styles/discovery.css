@@ -36,3 +36,5 @@
 @media(max-width:780px){.discover-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.discover-result{grid-template-columns:1fr auto}.discover-result span{grid-column:1/-1}.discover-controls{grid-template-columns:1fr}.discover-next .discover-cards a:last-child{grid-column:1/-1}}
 @media(max-width:450px){.discover-cards{grid-template-columns:1fr}.discover-cards h3{font-size:1.65rem}.discover-topics a{font-size:.68rem}.discover input{font-size:16px}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.discover-cards img{transition:transform .45s ease}.discover-cards a:hover img{transform:scale(1.035)}}
+
+.books-grid [id],.strip__item[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
