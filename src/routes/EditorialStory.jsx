@@ -1,3 +1,4 @@
+import { minutes } from '../data/discovery.js'
 import { Link } from 'react-router-dom'
 import { editorialImage, seriesNames } from '../data/editorial.js'
 import { editorialSeo } from '../data/seo.js'
@@ -22,7 +23,7 @@ export default function EditorialStory({ story }) {
         <p className="eyebrow">{seriesNames[story.series]}</p>
         <h1 className="display">{story.title}</h1>
         <p className="lede">{story.dek}</p>
-        <time dateTime={story.publishAt}>{displayDate.format(new Date(story.publishAt))}</time>
+        <time dateTime={story.publishAt}>{displayDate.format(new Date(story.publishAt))}</time> · {minutes(story.sections.flat(2).join(' '))} min read
       </header>
       <figure>
         <img src={editorialImage(story)} alt={story.alt} />

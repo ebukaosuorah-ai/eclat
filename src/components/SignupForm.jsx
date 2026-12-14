@@ -54,9 +54,9 @@ export default function SignupForm({ gift } = {}) {
   return (
     <section className="signup" aria-labelledby="signup-h">
       <h2 className="h2" id="signup-h">
-        {gift ? 'Get your free copy' : 'Stories in your inbox'}
+        {gift ? 'Get your free copy' : 'The Sunday ÉCLAT'}
       </h2>
-      <p className="lede">{gift ? 'Join the Éclat email list to download the illustrated PDF.' : 'Join the Éclat email list for new editions and stories.'}</p>
+      <p className="lede">{gift ? 'Join the Éclat email list to download the illustrated PDF.' : 'Join our email list for a Sunday selection of extraordinary people, places and design, plus news of each new edition.'}</p>
       <form className="signup__form" method="post" onSubmit={onSubmit}>
         <label className="field">
           Email

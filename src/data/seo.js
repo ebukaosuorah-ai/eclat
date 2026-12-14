@@ -1,3 +1,4 @@
+import { features } from './discovery.js'
 import { SITE, editions, writings } from './content.js'
 import { editorialImage, editorialStories } from './editorial.js'
 
@@ -5,10 +6,12 @@ const DEFAULT_OG = '/assets/images/og/eclat-default.webp'
 
 /** Per-route <head> metadata. Consumed at runtime by useSeo() and at build time by prerender.js. */
 export const staticSeo = {
+  '/explore': {title:'Explore ÉCLAT — People, Style, Travel and Culture',description:'Browse the ÉCLAT collection by subject, from architecture and fine dining to watchmaking, fashion and travel.',og:DEFAULT_OG},
+  '/search': {title:'Search ÉCLAT',description:'Find ÉCLAT stories, books, editions and essays.',robots:'noindex,follow'},
   '/': {
-    title: 'Discover EcLat',
+    title: 'ÉCLAT Lifestyle Magazine — People, Style, Travel & Culture',
     description:
-      'The complete library of Éclat by LaDidiér, books and every essay — one subscription, every edition, from No. 1 to whatever comes next.',
+      'Discover extraordinary people, unforgettable places and the art of living well. Explore African and international style, food, design and culture with ÉCLAT.',
     og: DEFAULT_OG,
   },
   '/archive': {
@@ -133,6 +136,7 @@ export function allRoutes() {
   for (const story of editorialStories) {
     out.push({ path: story.path, meta: editorialSeo(story), publishAt: story.publishAt })
   }
+  for (const {path,meta} of features) out.push({path,meta})
   return out
 }
 

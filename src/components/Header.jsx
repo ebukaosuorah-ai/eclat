@@ -5,6 +5,8 @@ import { useSession } from '../lib/useSession.js'
 import { QUERIES } from '../lib/breakpoints.js'
 
 const LINKS = [
+  { to: '/explore', label: 'Explore' },
+  { to: '/search', label: 'Search' },
   { to: '/archive', label: 'Archive' },
   { to: '/books', label: 'Books' },
   { to: '/writings', label: 'Writings' },

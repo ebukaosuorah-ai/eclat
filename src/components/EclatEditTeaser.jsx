@@ -1,3 +1,4 @@
+import { featureById } from '../data/discovery.js'
 import { Link } from 'react-router-dom'
 import '../styles/the-edit.css'
 export default function EclatEditTeaser() {
@@ -10,7 +11,7 @@ export default function EclatEditTeaser() {
   return <section className="section edit-lifestyle gold-edit" aria-labelledby="edit-heading">
     <img className="gold-portrait" src="/assets/images/lifestyle/gold0.webp" alt="" loading="lazy"/>
     <nav aria-label="The ÉCLAT Edit stories">
-      {windows.map(([id,title,note],i)=><Link key={id} to={'/the-edit#'+id}>
+      {windows.map(([id,title,note],i)=><Link key={id} to={featureById(id).path}>
         <img src={'/assets/images/lifestyle/gold'+(i+1)+'.webp'} alt="" loading="lazy"/>
         <span>{title}</span><em>{note}</em>
       </Link>)}

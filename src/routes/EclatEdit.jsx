@@ -1,3 +1,4 @@
+import { featureById } from '../data/discovery.js'
 import { SeriesStories } from '../components/MonthlyEditorial.jsx'
 import { Link } from 'react-router-dom'
 import { currentEdit, lifestyleStories } from '../data/the-edit.js'
@@ -12,14 +13,15 @@ export default function EclatEdit() {
     <div className="edit-features">{lifestyleStories.map(s=><article key={s.id} id={s.id}>
       <header>
         <p className="edit-kicker">{s.category}</p>
-        <h2>{s.title}</h2>
+        <h2><Link to={featureById(s.id).path}>{s.title}</Link></h2>
         {s.image && <img width="362" height="306" src={s.image} alt={s.alt || s.category+' illustration'} loading="lazy" />}
         {s.caption && <small>{s.caption}</small>}
       </header>
       <div>
-        {s.paragraphs.map(t=><p key={t}>{t}</p>)}
-        {s.detail && <p className="edit-motto">{s.detail}</p>}
-        {s.refs?.map(r=><a key={r.url} href={r.url}>{r.label} ↗</a>)}
+        <p>{s.paragraphs[0]}</p>
+        <Link to={featureById(s.id).path}>Read the full story →</Link>
+        
+        
         <a className="edit-index-link" href="#edit-index">Back to the Edit index ↑</a>
       </div>
     </article>)}</div>

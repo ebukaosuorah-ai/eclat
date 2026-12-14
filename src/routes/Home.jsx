@@ -1,3 +1,4 @@
+import { Today } from '../components/Discovery.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
@@ -289,6 +290,7 @@ export default function Home() {
           SCROLL
         </p>
       </section>
+      <Today />
 
       <section
         className="section"

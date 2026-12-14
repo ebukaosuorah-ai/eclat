@@ -1,3 +1,5 @@
+import { features } from './data/discovery.js'
+import { Explore, Feature, ReadNext } from './components/Discovery.jsx'
 import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
@@ -30,12 +32,12 @@ import './styles/eclat.css'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (pathname === '/the-edit' && hash) {
+    if ((pathname === '/the-edit' || pathname.startsWith('/editions/')) && hash) {
       const story = document.getElementById(hash.slice(1))
       if (story) return story.scrollIntoView()
     }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 
@@ -80,6 +82,9 @@ export default function App() {
       )}
 
       <Routes>
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/search" element={<Explore search />} />
+        {features.map(story=><Route key={story.path} path={story.path} element={<Feature story={story} />} />)}
         <Route path="/" element={<Home />} />
         <Route path="/archive" element={<Archive />} />
         <Route path="/editions/:no" element={<Edition />} />
@@ -102,6 +107,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
+      <ReadNext />
       <Footer />
       <Lightbox />
       <Analytics />
