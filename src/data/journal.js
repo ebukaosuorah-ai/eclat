@@ -1,325 +1,568 @@
-import { articles, editions, SITE } from './content.js'
-import { photographs } from './photographs.js'
-export const cities = [
-  {
-    "city": "Lagos",
-    "country": "Nigeria",
-    "region": "Africa",
-    "body": "Spend Saturday with contemporary Nigerian art at Nike Art Gallery in Lekki. Pick a painting before lunch and see whether you would take the same one home at the end of the day.",
-    "url": "https://nikeartfoundation.com/",
-    "label": "Nike Art Gallery",
-    "photo": 23,
-    "path": "/48-hours-in/lagos"
-  },
-  {
-    "city": "Cape Town",
-    "country": "South Africa",
-    "region": "Africa",
-    "body": "Follow a grain silo from the harbour to its second life as an art museum. The next morning, trade its concrete curves for the tree canopy at Kirstenbosch.",
-    "url": "https://zeitzmocaa.museum/plan-your-visit/",
-    "label": "Zeitz MOCAA",
-    "photo": 0,
-    "path": "/travel/cape-town"
-  },
-  {
-    "city": "Marrakech",
-    "country": "Morocco",
-    "region": "Africa",
-    "body": "Let a colour set the itinerary. Begin with the blue walls of Jardin Majorelle and watch the way a palm frond breaks the colour into light and shade. Reserve a timed visit before setting out.",
-    "url": "https://www.jardinmajorelle.com/en/",
-    "label": "Jardin Majorelle",
-    "photo": 20,
-    "path": "/passport/marrakech"
-  },
-  {
-    "city": "Paris",
-    "country": "France",
-    "region": "Europe",
-    "body": "Begin on the Left Bank at the Musée d’Orsay. Choose a single painting of Paris, then head down to the Seine and look for the same quality of light on the water.",
-    "url": "https://www.musee-orsay.fr/en/visit",
-    "label": "Musée d’Orsay",
-    "photo": 2,
-    "path": "/passport/paris"
-  },
-  {
-    "city": "London",
-    "country": "United Kingdom",
-    "region": "Europe",
-    "body": "Follow the V&A’s contemporary fashion trail in South Kensington. A stage costume and a pair of trainers offer two very different answers to the same question. How do you dress a body in motion?",
-    "url": "https://www.vam.ac.uk/articles/va-trail-fashion",
-    "label": "V&A fashion trail",
-    "photo": 3,
-    "path": "/passport/london"
-  },
-  {
-    "city": "Dubai",
-    "country": "United Arab Emirates",
-    "region": "Asia",
-    "body": "Start in the lanes of Al Fahidi, where wind towers rise above the roofs. Walk towards Dubai Creek and watch the abras cross before boarding one for the view back to the bank.",
-    "url": "https://www.visitdubai.com/en/explore-dubai/dubai-neighbourhoods/bur-dubai",
-    "label": "Bur Dubai guide",
-    "photo": 4,
-    "path": "/passport/dubai"
-  },
-  {
-    "city": "Minneapolis",
-    "country": "United States",
-    "region": "North America",
-    "body": "Read the city from the Mississippi. Mill City Museum sits inside the ruins of a flour mill. After the exhibits, look back from the riverfront to see how closely the mills followed the falls.",
-    "url": "https://www.mnhs.org/millcity",
-    "label": "Mill City Museum",
-    "photo": 5,
-    "path": "/passport/minneapolis"
-  },
-  {
-    "city": "Accra",
-    "country": "Ghana",
-    "region": "Africa",
-    "body": "Give the Kwame Nkrumah Memorial Park a quiet morning. Begin with the museum and the story of independence, then walk out to the mausoleum and consider the scale of the monument.",
-    "url": "https://visitghana.com/kwame-nkrumah-memorial-park-2/",
-    "label": "Kwame Nkrumah Memorial Park",
-    "photo": 21,
-    "path": "/passport/accra"
-  },
-  {
-    "city": "Kigali",
-    "country": "Rwanda",
-    "region": "Africa",
-    "body": "Spend an afternoon at the Rwanda Art Museum. The setting, a former presidential residence, makes a striking frame for the contemporary work on display.",
-    "url": "https://visitrwanda.com/interests/rwanda-art-museum/",
-    "label": "Rwanda Art Museum",
-    "photo": 7,
-    "path": "/passport/kigali"
-  },
-  {
-    "city": "Nairobi",
-    "country": "Kenya",
-    "region": "Africa",
-    "body": "At Nairobi National Museum, make time for the natural history collections and the galleries devoted to Kenyan culture. Finish with a walk through the grounds.",
-    "url": "https://museums.or.ke/nairobi-national-museum/",
-    "label": "Nairobi National Museum",
-    "photo": 8,
-    "path": "/passport/nairobi"
-  },
-  {
-    "city":"New York",
-    "aliases":["New York City","NYC","New York NY","New York USA","Manhattan","Brooklyn"],
-    "country":"United States","region":"North America","photo":24,"path":"/passport/new-york",
-    "body":"For a first evening in New York, start on the Brooklyn side of the East River. Give yourself two hours before sunset to walk from Jane’s Carousel to Pier 1, with the Manhattan skyline in view.",
-    "label":"Brooklyn Bridge Park","url":"https://brooklynbridgepark.org/places-to-see/granite-prospect/",
-    "entries":[
-      {"title":"Start in DUMBO","linkLabel":"Visit Jane’s Carousel","body":"Take a turn on Jane’s Carousel or watch its painted horses through the glass. Look up from the waterfront for a view framed by the two bridges. This is a good first stop for families and anyone travelling with a camera.","url":"https://brooklynbridgepark.org/places-to-see/janes-carousel/"},
-      {"title":"Stay for the lights","body":"Follow the waterfront towards Pier 1. Find a seat on the steps at Granite Prospect and watch the windows in Lower Manhattan begin to glow. Bring a layer for the breeze off the water."},
-      {"title":"Make an evening of it","linkLabel":"Check NYC Ferry schedules","body":"For a relaxed dinner, head back into DUMBO for a slice of New York pizza. If the skyline is what brought you here, check the ferry schedule and finish the evening on the water.","url":"https://www.ferry.nyc/"}
-    ]
-  }
+import { Credit } from '../components/Reading.jsx'
+import { photographs } from '../data/photographs.js'
+import { Today } from '../components/Discovery.jsx'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import Cover from '../components/Cover.jsx'
+import ArtRoomTeaser from '../components/ArtRoomTeaser.jsx'
+import EclatEditTeaser from '../components/EclatEditTeaser.jsx'
+import LagosWeekendTeaser from '../components/LagosWeekendTeaser.jsx'
+import EclatTableTeaser from '../components/EclatTableTeaser.jsx'
+import SignupForm from '../components/SignupForm.jsx'
+import MonthlyEditorial from '../components/MonthlyEditorial.jsx'
+import { seasonalTheme } from '../data/seasonal-themes.js'
+import { useEditorialTime } from '../lib/EditorialClock.jsx'
+import '../styles/seasonal-themes.css'
+import { articles, books, editions } from '../data/content.js'
+import { iconFeatures } from '../data/cultural-icons.js'
+import { siteJsonLd, staticSeo } from '../data/seo.js'
+import { useSeo } from '../lib/useSeo.js'
+import { useReveal, useScrollFx, runFlip } from '../lib/motion.js'
+import { useApp } from '../store.jsx'
+import { useOnlinePrice } from '../lib/useOnlinePrice.js'
+import '../styles/cultural-icons.css'
+
+// Hero fan geometry, preserved from the prototype: five fixed slots the fan
+// opens into on scroll. Real editions and books fill them outward from the
+// centre — newest edition in the lead slot, then the rest of the real
+// covers alternating mid/far left and right — so the fan scales cleanly
+// from one cover up to a full five-card spread as more are added, instead
+// of being pinned to specific issue numbers that may not exist yet.
+const FAN_SLOTS = [
+  { fx: -420, fy: 34, fr: -15, cls: '' },
+  { fx: -215, fy: 6, fr: -8, cls: 'fan-card--mid' },
+  { fx: 0, fy: -14, fr: 0, cls: 'fan-card--lead', lead: true },
+  { fx: 215, fy: 6, fr: 8, cls: 'fan-card--mid', mirror: true },
+  { fx: 420, fy: 34, fr: 15, cls: '', mirror: true },
 ]
-export const lists = [
-  {
-    "title": "Ten extraordinary stays in Africa",
-    "topic": "Travel",
-    "path": "/list/african-hotels",
-    "photo": 12,
-    "intro": "A room with a view is easy to promise. These ten hotels and lodges earned a place here because a garden, a stretch of water or a piece of architecture changes how we would spend the day.",
-    "entries": [
-      {
-        "title": "The Silo Hotel · Cape Town",
-        "body": "Ask for a table near the pillowed windows. Each pane turns a different part of Table Bay into a picture.",
-        "url": "https://www.theroyalportfolio.com/the-silo-hotel/experiences/dining/"
-      },
-      {
-        "title": "La Mamounia · Marrakech",
-        "body": "Leave an hour between breakfast and the city. The gardens and fountains are reason enough to linger.",
-        "url": "https://mamounia.com/en"
-      },
-      {
-        "title": "Giraffe Manor · Nairobi",
-        "body": "The resident giraffes draw visitors to the manor. Read the property’s animal welfare guidance before planning an encounter.",
-        "url": "https://www.thesafaricollection.com/properties/giraffe-manor/"
-      },
-      {
-        "title": "The Victoria Falls Hotel · Zimbabwe",
-        "body": "Book afternoon tea on Stanley’s Terrace for a view of the bridge across the gorge. Allow time to sit after the tea has cooled.",
-        "url": "https://www.victoriafallshotel.com/stanleys-terrace"
-      },
-      {
-        "title": "Marriott Mena House · Giza",
-        "body": "Choose a meal with a view of the pyramids. Seeing them beyond a garden gives the familiar outline an unexpected foreground.",
-        "url": "https://www.marriott.com/en-us/hotels/caimn-marriott-mena-house-cairo/dining/"
-      },
-      {
-        "title": "Park Hyatt Zanzibar · Stone Town",
-        "body": "Spend the morning exploring the lanes of Stone Town, then return to the seafront as the light changes.",
-        "url": "https://www.hyatt.com/park-hyatt/en-US/znzph-park-hyatt-zanzibar"
-      },
-      {
-        "title": "Four Seasons Hotel The Westcliff · Johannesburg",
-        "body": "The appeal of this hillside hotel is the view across the city’s canopy. Save a little daylight for your arrival.",
-        "url": "https://www.fourseasons.com/johannesburg/"
-      },
-      {
-        "title": "Singita Kwitonda Lodge · Rwanda",
-        "body": "For a journey centred on Volcanoes National Park, give the landscape a day of its own between excursions.",
-        "url": "https://singita.com/rates/singita-kwitonda-lodge/"
-      },
-      {
-        "title": "Eagle Island Lodge · Botswana",
-        "body": "In the Okavango Delta, ask how the season’s water levels will shape the activities available during your stay.",
-        "url": "https://www.belmond.com/en/lodges/africa/botswana/eagle-island-lodge-okavango-delta"
-      },
-      {
-        "title": "One&Only Le Saint Géran · Mauritius",
-        "body": "A peninsula gives you a choice of shorelines. Walk both before choosing where to spend the afternoon.",
-        "url": "https://www.oneandonlyresorts.com/le-saint-geran"
+const FAN_FILL_ORDER = [2, 3, 1, 4, 0] // centre, then outward alternating right/left
+
+// Muted, deliberately un-editorial tint so a "coming soon" placeholder never
+// reads as a real, uncovered edition (those use rich per-issue oklch tints)
+// — it's the same tint+stripe-texture fallback Cover already renders for a
+// missing img, just visually flagged as "not yet real" via the blur overlay.
+const COMING_SOON_TINT = 'oklch(0.4 0.01 80)'
+
+// Fixed positions and delays keep the prerendered and hydrated markup identical.
+const HOLIDAY_SNOW = [
+  [3, 17, 12, -3], [7, 12, 17, -12], [11, 21, 15, -10],
+  [16, 14, 13, -9], [21, 11, 18, -4], [26, 18, 16, -14],
+  [33, 10, 19, -5], [40, 13, 17, -15], [59, 12, 15, -3],
+  [66, 10, 18, -10], [73, 21, 14, -7], [79, 13, 17, -15],
+  [84, 16, 13, -2], [90, 20, 16, -11], [95, 11, 12, -6],
+  [97, 15, 19, -14],
+]
+
+const CTA_SNOW = HOLIDAY_SNOW.filter(([left]) => left <= 21 || left >= 79)
+
+function HolidaySnow({ paused, flakes = HOLIDAY_SNOW }) {
+  return (
+    <div className="holiday-snow" data-paused={paused} aria-hidden="true">
+      {flakes.map(([left, size, duration, delay]) => (
+        <span className="holiday-snow__flake" key={left} style={{
+          '--snow-x': `${left}%`,
+          '--snow-size': `${size}px`,
+          '--snow-duration': `${duration}s`,
+          '--snow-delay': `${delay}s`,
+        }}>
+          <span>❄</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function buildFan(eds) {
+  const slots = new Array(FAN_SLOTS.length).fill(null)
+  eds.slice(0, FAN_SLOTS.length).forEach((ed, i) => {
+    slots[FAN_FILL_ORDER[i]] = { ed, comingSoon: false }
+  })
+  // The fan is always 5 slots wide by design (see comment above), but only
+  // ever has as many real editions as exist so far. Rather than leave the
+  // remaining slots empty — sparse and asymmetric with just 1-2 editions —
+  // fill them with blurred "Coming Soon" placeholders so the spread stays
+  // visually balanced while there are still only a couple of real issues.
+  slots.forEach((slot, i) => {
+    if (!slot) {
+      // `variant` picks one of 4 drawn sample-cover looks (see
+      // .fan-card__sample--0..3 in eclat.css) — fixed by slot position, not
+      // Math.random(), so server and client render identically (a real
+      // random pick per render would hydration-mismatch).
+      slots[i] = {
+        ed: { no: `soon-${i}`, tint: COMING_SOON_TINT },
+        comingSoon: true,
+        variant: i % 4,
       }
-    ]
-  },
-  {
-    "title": "Seven African fashion labels to know",
-    "topic": "Style",
-    "path": "/list/african-fashion",
-    "photo": 10,
-    "intro": "A field guide to looking closely. We chose seven labels for what they can teach the eye about a different element of dress, from the weight of an embellishment to the shape of a sleeve.",
-    "entries": [
-      {
-        "title": "Lisa Folawiyo",
-        "body": "Start with the beadwork. Follow a single hand-finished line across the printed fabric and see where the two patterns part company.",
-        "url": "https://www.lisafolawiyo.com/archive-edit"
-      },
-      {
-        "title": "Thebe Magugu",
-        "body": "Read the collection notes before looking at the clothes. Consider how the South African stories that inform a collection change your reading of a print.",
-        "url": "https://thebemagugu.com/pages/about"
-      },
-      {
-        "title": "MAXHOSA AFRICA",
-        "body": "Study the repeat in a knitted sweater, then find the point at which it meets the cuff. An edge can be as deliberate as a centrepiece.",
-        "url": "https://maxhosa.africa/collections/sweaters"
-      },
-      {
-        "title": "Christie Brown",
-        "body": "Look at the balance of a silhouette from shoulder to waist. The Accra house rewards a second look at the way tailoring frames the body.",
-        "url": "https://christiebrownonline.com/en-gh/pages/about-us"
-      },
-      {
-        "title": "Studio 189",
-        "body": "The hand-batik process begins long before a garment is cut. Look for the traces of the maker where wax has held the dye at bay.",
-        "url": "https://studiooneeightynine.com/pages/craftsmanship-hand-batiking"
-      },
-      {
-        "title": "Lanre Da Silva Ajayi",
-        "body": "Compare a velvet column with a tulle gown. Imagine walking through a door in each and watching what happens to the hem.",
-        "url": "https://lanredasilvaajayi.com/"
-      },
-      {
-        "title": "Orange Culture",
-        "body": "Go back through the lookbooks. Notice how a change in the volume of a shirt alters the apparent width of the trousers below it.",
-        "url": "https://orangeculture.com.ng/collections"
-      }
-    ]
-  },
-  {
-    "title": "Five watches, five feats of craft",
-    "topic": "Watches",
-    "path": "/list/watchmaking",
-    "photo": 13,
-    "intro": "A watch can solve a problem with a hinge, a bezel or an almost imperceptible movement. Here are five details worth looking for at the counter.",
-    "entries": [
-      {
-        "title": "Patek Philippe 5270P-014",
-        "body": "A perpetual calendar shares the dial with a chronograph. Try finding the leap-year indication without losing sight of the time.",
-        "url": "https://www.patek.com/en/collection/grand-complications/5270p-014"
-      },
-      {
-        "title": "Jaeger-LeCoultre Reverso",
-        "body": "Turn the case in its cradle. The pleasure of the Reverso lies as much in that small mechanical gesture as in the face it protects.",
-        "url": "https://press.jaeger-lecoultre.com/reverso/"
-      },
-      {
-        "title": "Rolex Submariner",
-        "body": "Line the rotating bezel up with the minute hand. An interval of time becomes something you can see at a glance.",
-        "url": "https://www.rolex.com/en-us/watches/submariner"
-      },
-      {
-        "title": "Cartier Tank",
-        "body": "Trace the parallel sides of the case into the strap. Those two lines make the silhouette recognisable from across a table.",
-        "url": "https://int.cartier.com/en/collections/watches/all-watches/tank-de-cartier-watches.html"
-      },
-      {
-        "title": "Grand Seiko Spring Drive",
-        "body": "Watch the seconds hand travel across the dial. The continuous glide gives a familiar minute a very different rhythm.",
-        "url": "https://www.grand-seiko.com/us-en/collections/movement/springdrive"
-      }
-    ]
+    }
+  })
+  return slots.map((slot, i) => ({ ...FAN_SLOTS[i], ...slot }))
+}
+
+export default function Home() {
+  const [snowPaused, setSnowPaused] = useState(false)
+  const theme = seasonalTheme(useEditorialTime())
+  const holiday = theme === 'holiday'
+  const navigate = useNavigate()
+  const { setFlipFrom } = useApp()
+  const { label: onlinePriceLabel } = useOnlinePrice()
+  const newest = editions[0]
+  const highlights = articles.filter((a) => a.editionNo === newest.no)
+  const homeBooks = books.slice(0, 5)
+  // Hero fan is strictly magazine covers — children's books get their own
+  // "Books & writings" band below, so a browsing visitor doesn't see the two
+  // formats interleaved in the same rotating spread.
+  const fan = buildFan(editions)
+
+  useSeo({ ...staticSeo['/'], path: '/', jsonLd: siteJsonLd() })
+  useReveal('home')
+  useScrollFx('home')
+
+  // Capture the cover's rect so the edition page can FLIP from it.
+  const openEdition = (no, e) => {
+    const card = e.currentTarget.querySelector('[data-cover]') || e.currentTarget
+    setFlipFrom(card.getBoundingClientRect())
+    navigate(`/editions/${no}`)
   }
-]
-export const weekend = [
-  {
-    "title": "Saturday morning · District Six",
-    "body": "Reserve your visit to the District Six Museum before the weekend. Begin with the street names. The story of forced removals is told through the neighbourhood its residents remember. Give the photographs and personal accounts time before you look for the streets on a present-day map.",
-    "url": "https://www.districtsix.co.za/museum-information/"
-  },
-  {
-    "title": "Saturday afternoon · The waterfront",
-    "body": "Head to the old power station at the V&A Waterfront for lunch at Time Out Market. If you are travelling together, order from different kitchens and share the table. Then walk to Silo Square.",
-    "url": "https://www.waterfront.co.za/eat-and-drink/time-out-market-cape-town"
-  },
-  {
-    "title": "Saturday evening · Silo Square",
-    "body": "Leave most of the afternoon for Zeitz MOCAA. The grain silo has become a home for contemporary African art. Choose one gallery to return to before closing. Finish the day upstairs at The Silo Hotel, where the curved panes make a mosaic of the harbour. Reserve separately and check museum hours before you set out.",
-    "url": "https://zeitzmocaa.museum/plan-your-visit/"
-  },
-  {
-    "title": "Sunday morning · Above the trees",
-    "body": "At Kirstenbosch, take the steel and timber walkway through the arboretum. Stop once among the branches and again as the view opens towards the mountains. Notice how quickly the sound of the garden changes with the height of the path.",
-    "url": "https://www.sanbi.org/gardens/kirstenboch/history/kirstenbosch-nbg-arboretum/"
-  },
-  {
-    "title": "Sunday afternoon · Constantia",
-    "body": "Book a late lunch at the Bistro at Klein Constantia. Ask what is in season and how the kitchen uses it. If you plan to taste the wines, arrange a driver in advance. Our last stop is the estate’s story of Vin de Constance, a wine whose character owes much to the decision to pick the fruit in stages.",
-    "url": "https://www.kleinconstantia.com/experiences/"
-  }
-]
-export const interviews = ['the-frequency-of-success','the-legacy-ola-brown'].map((slug,i)=>{
-  const a=articles.find(x=>x.slug===slug)
-  return {title:['Chris Ubosi','Dr. Ola Brown'][i],body:a.dek, path:'/editions/'+a.editionNo+'#'+slug,image:a.img,alt:a.alt,topic:'Issue '+a.editionNo}
-})
-export const rooms = [
-  {path:'/gentleman',title:'The Gentleman’s Room',topic:'Style',photo:9,intro:'A field guide to getting dressed, from the first fitting to the last small detail.',entries:[
-    ['The fitting','Take the shirt and shoes you plan to wear with the suit. A centimetre of cuff is easier to judge when you can see it against your own wrist. Sit down as well as standing in front of the mirror.'],
-    ['The shoe','Put the leather beside the trouser cloth in daylight. A dark brown that looks almost black indoors can bring out unexpected warmth in grey flannel. Check the break of the trouser over the shoe before the tailor pins the hem.'],
-    ['A personal finish','Try a fragrance on an ordinary day before wearing it to a celebration. Revisit it after lunch. The scent you still enjoy then is the one worth remembering.']
-  ],links:['/style/huntsman-savile-row','/list/watchmaking']},
-  {path:'/couture',title:'The Couture Room',topic:'Style',photo:10,intro:'A view from the Lagos runway, with an eye on what happens between the first sketch and the final turn.',entries:[
-    ['The first look','At a show, try following one hemline all the way down the runway. Some fabrics float ahead of the foot. Others hold their shape until the model turns. That fraction of a second tells you something a still portrait cannot.'],
-    ['The second look','Now follow a seam. When a large print crosses it, does the motif continue, reverse or abruptly change scale? A cutter can use any of those choices to redirect the eye.']
-  ],links:['/list/african-fashion','/style/gold-couture']},
-  {path:'/spaces',title:'Extraordinary Spaces',topic:'Living',photo:19,intro:'Our first study begins in a living room in Old Montreal. The question is where a guest would choose to sit.',entries:[
-    ['Walk the room','Trace the route from the entrance to the most inviting seat. A small shift of the coffee table can turn a tight squeeze into an easy approach without moving the sofa.'],
-    ['After dark','At dusk, turn off the overhead lights and switch on one reading lamp. Sit in each chair. If the lamp catches your eye before it lights the page, try moving it a little behind your shoulder.']
-  ],links:['/living/rooms-that-invite-you-to-linger','/list/african-hotels']},
-  {path:'/garage',title:'The ÉCLAT Garage',topic:'Motoring',photo:11,intro:'An exterior study of the Rolls-Royce Phantom VIII and a look inside one very personal commission.',entries:[
-    ['A view from above','Look at the width of the bonnet beside the glasshouse. From above, the long stretch between the grille and the windscreen gives the car much of its formality. Trace the line from the front wing to the rear door.'],
-    ['A different vantage point','Take the passenger’s seat and the proportions change. The width that dominates the street becomes a long horizontal space for art. In one Phantom, South African artist Esther Mahlangu made that space her own.']
-  ],links:['/motoring/esther-mahlangu-phantom','/living/road-bicycle-design']}
-]
-export const letter = 'I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know. I wanted African stories to sit at the heart of a magazine that looks out at the world with curiosity. In this issue, I’m especially pleased to share our conversation with Chris Ubosi and take you through a weekend in Lagos.'
-export const journal = [
-  {path:'/passport',title:'The ÉCLAT Passport',topic:'Travel',intro:'Where would you like to go? Search a city for local highlights and trip planning, or browse our editors’ guides by country or region.',photo:0},
-  {path:'/list',title:'The ÉCLAT List',topic:'Culture',intro:'Four collections chosen by our editors. Each selection starts with a detail worth a closer look.',photo:12},
-  {path:'/interviews',title:'The ÉCLAT Interview',topic:'People',intro:'Conversations from the magazine. Select an interview to find it in the original edition.',image:interviews[0].image},
-  {path:'/editors-letter',title:'Letter from the Editor',topic:'Magazine',intro:'Ebuka Osuorah on the people and places behind The Legacy of Giving.',image:editions.find(e=>e.no===4).img},
-  ...rooms,...lists,
-  {path:'/list/cities',title:'Ten cities worth a journey',topic:'Travel',photo:3,intro:'We chose these cities for a single experience worth building a day around. Follow the links to plan a visit.'},
-  ...cities.slice(1).map(c=>({...c,title:c.city==='Cape Town'?'48 Hours in Cape Town':c.city+' · '+c.country,topic:'Travel',intro:c.body})),
-].map(item=>{
-  const image=photographs[item.photo]?.image || item.image
-  const body=[item.intro,item.country,item.region,...(item.entries||[]).flatMap(e=>Array.isArray(e)?e:[e.title,e.body]),item.path==='/travel/cape-town'?weekend.map(e=>e.body).join(' '):''].join(' ')
-  const meta={title:item.title+' — ÉCLAT',og:image,description:item.intro}
-  if(item.city || item.entries || item.path==='/list/cities') {
-    meta.type='article'
-    meta.jsonLd={'@context':'https://schema.org','@type':'Article',headline:item.title,image:SITE.url+image,mainEntityOfPage:SITE.url+item.path,author:{'@type':'Organization',name:'ÉCLAT Lifestyle Magazine'}}
-  }
-  return {...item,body,image,meta}
-})
-export const pageAt = path=>journal.find(s=>s.path===path)
+
+  return (
+    <main id="main" className={theme ? `home--${theme}` : undefined} data-seasonal-theme={theme}>
+      <section className="hero" data-hero="1">
+        <div className="hero__wash" aria-hidden="true" />
+        {holiday && <HolidaySnow paused={snowPaused} />}
+
+        <div className="fan-origin" data-fan-origin="1" aria-hidden="true">
+          {fan.map((f) => {
+            const ed = f.ed
+            if (f.comingSoon) {
+              return (
+                <Cover
+                  key={ed.no}
+                  tint={ed.tint}
+                  alt=""
+                  ratio={null}
+                  className={`fan-card ${f.cls}`}
+                  data-fan="1"
+                  data-fx={f.fx}
+                  data-fy={f.fy}
+                  data-fr={f.fr}
+                  style={{
+                    transform: `translate(${f.fx}px,${f.fy}px) rotate(${f.fr}deg)`,
+                    aspectRatio: 'auto',
+                  }}
+                >
+                  {/* A drawn (not photographed) sample cover layout — no
+                      real photo, no real publication, just generic
+                      placeholder blocks standing in for a masthead/cover
+                      line/image well. `--{variant}` (0-3, fixed per slot
+                      position) gives each placeholder a different color and
+                      layout order so the 3 empty slots don't look like
+                      identical clones. A frosted-glass overlay (light,
+                      translucent, blurred, bordered) sits on top, blurring
+                      this layout without blurring the "Coming Soon" label
+                      itself. */}
+                  <div
+                    className={`fan-card__sample fan-card__sample--${f.variant}`}
+                    aria-hidden="true"
+                  >
+                    <span className="fan-card__sample-mast">MAGAZINE</span>
+                    <div className="fan-card__sample-well" />
+                    <span className="fan-card__sample-line" />
+                    <span className="fan-card__sample-line" style={{ width: '70%' }} />
+                    <span className="fan-card__sample-line" style={{ width: '45%' }} />
+                  </div>
+                  <div className="fan-card__soon fan-card__soon--glass">
+                    <span className="fan-card__soon-label">Coming Soon</span>
+                  </div>
+                </Cover>
+              )
+            }
+            return (
+              <Cover
+                key={ed.no ?? ed.slug}
+                tint={ed.tint}
+                img={ed.img}
+                alt=""
+                ratio={null}
+                eager={f.lead}
+                className={`fan-card ${f.cls}`}
+                data-fan="1"
+                data-fx={f.fx}
+                data-fy={f.fy}
+                data-fr={f.fr}
+                style={{
+                  transform: `translate(${f.fx}px,${f.fy}px) rotate(${f.fr}deg)`,
+                  aspectRatio: 'auto',
+                }}
+              >
+                {!ed.plateSuppressed && (
+                  <div
+                    className="cover__plate"
+                    style={
+                      f.mirror ? { alignItems: 'flex-end', textAlign: 'right' } : undefined
+                    }
+                  >
+                    {f.lead ? (
+                      <>
+                        <div className="cover__top">
+                          <span className="cover__mark" style={{ fontSize: 16 }}>
+                            ÉcLAT
+                          </span>
+                          <span className="cover__no">NO. {ed.no}</span>
+                        </div>
+                        <div>
+                          <div className="cover__title" style={{ fontSize: 34, lineHeight: 0.98 }}>
+                            {ed.title}
+                          </div>
+                          <div
+                            className="cover__no"
+                            style={{ marginTop: 10, opacity: 0.8, letterSpacing: '0.16em' }}
+                          >
+                            {ed.date.toUpperCase()}
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <span className="cover__mark" style={{ fontSize: 15 }}>
+                          ÉcLAT
+                        </span>
+                        {/* Veiled at rest — useScrollFx fades these in as the fan
+                            opens, so a neighbouring card never cuts them mid-word. */}
+                        <span
+                          className="cover__title fan-card__veil"
+                          data-fan-title="1"
+                          style={{ fontSize: 26, lineHeight: 1.05 }}
+                        >
+                          {ed.title}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                )}
+              </Cover>
+            )
+          })}
+        </div>
+
+        <div className="hero__copy" data-copy-block="1">
+          <div className="hero__halo" aria-hidden="true" />
+          <p className="hero__flag" data-hero-copy="1">
+            <span className="dot" aria-hidden="true" />
+            {holiday
+              ? `HAPPY HOLIDAYS · ${newest.title.toUpperCase()}`
+              : `JUST LAUNCHED · ${newest.title.toUpperCase()} · ${newest.date.toUpperCase()}`}
+          </p>
+          <h1 data-hero-copy="1">
+            {holiday ? 'A season of remarkable stories.' : 'Where remarkable stories come to light.'}
+          </h1>
+          <p className="hero__lede" data-hero-copy="1">
+            {holiday
+              ? newest.no === 4
+                ? 'This holiday season, discover The Legacy of Giving, our latest issue featuring Chris Ubosi.'
+                : `This holiday season, discover ${newest.title}, our latest issue.`
+              : 'Éclat celebrates the visionaries, leaders, creators, and changemakers whose stories deserve to be told.'}
+          </p>
+          <div className="hero__actions" data-hero-copy="1">
+            <Link to={`/editions/${newest.no}`} className="btn">
+              Start with the latest issue
+            </Link>
+            <a
+              href="https://ladidier.com/read"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--sm hero__btn-complimentary"
+            >
+              Complimentary Copy Available Here
+              <span className="hero__btn-complimentary-arrow" aria-hidden="true"> &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        {holiday && (
+          <button
+            className="holiday-snow-toggle"
+            type="button"
+            onClick={() => setSnowPaused((paused) => !paused)}
+          >
+            {snowPaused ? 'Resume snow' : 'Pause snow'}
+          </button>
+        )}
+
+        <p className="hero__scroll" data-hero-copy="1" aria-hidden="true">
+          SCROLL
+        </p>
+      </section>
+      <Today />
+      <section className="passport-band" aria-labelledby="passport-title">
+        <img src={photographs[3].image} alt="" loading="lazy" />
+        <div>
+          <h2 id="passport-title"><Link to="/passport">The ÉCLAT Passport</Link></h2>
+          <p>Where will curiosity take you?</p>
+          <form role="search" aria-label="Find a destination" action="/passport" method="get">
+            <input type="search" name="q" aria-label="Search a city or country" placeholder="Search a city or country…" />
+            <button type="submit" className="editorial-neon">Explore the world <span aria-hidden="true">→</span></button>
+          </form>
+          <Credit id={3}/>
+        </div>
+      </section>
+
+      <section
+        className="section"
+        aria-labelledby="editor-note-heading"
+        style={{ paddingBlock: 'clamp(36px, 6vw, 80px)' }}
+      >
+        <div style={{ maxWidth: '65ch', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
+          <h2 className="h2" id="editor-note-heading">From the Editor</h2>
+          <p className="lede" style={{ marginTop: 16 }}>
+            I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know.
+          </p>
+          <p style={{ marginTop: 20 }}>
+            <strong>Ebuka Osuorah</strong><br />
+            Publisher and Editor-in-Chief
+          </p>
+          <Link className="link-quiet" to="/editors-letter">Read the letter →</Link>
+        </div>
+      </section>
+
+      {/* --- newest issue --- */}
+      <section className="newest" aria-labelledby="newest-h">
+        <div className="section-head reveal" data-rev="0">
+          <h2 className="h2" id="newest-h">
+            Just released
+          </h2>
+          <p className="section-head__meta">
+            <span className="cover__badge" style={{ position: 'static', marginRight: 10 }}>NEW</span>
+            No. {newest.no} · {newest.date}
+          </p>
+        </div>
+
+        <div className="newest__grid">
+          <div className="reveal newest__cover" data-rev="1">
+            <div style={{ overflow: 'hidden' }}>
+              <Cover
+                tint={newest.tint}
+                img={newest.img}
+                alt={`Cover of Éclat No. ${newest.no} — ${newest.title}`}
+                ratio={newest.ratio || '3/4'}
+                eager
+                width={newest.w || 1200}
+                height={newest.h || 1600}
+                data-par="6"
+                style={{ willChange: 'transform' }}
+              >
+                {!newest.plateSuppressed && (
+                  <div className="cover__plate">
+                    <div className="cover__top">
+                      <span className="cover__mark">ÉcLAT</span>
+                      <span className="cover__no">NO. {newest.no}</span>
+                    </div>
+                    <div>
+                      <div className="cover__title">{newest.title}</div>
+                      <div className="cover__foot">
+                        {newest.date.toUpperCase()} · {newest.pages} PAGES
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </Cover>
+            </div>
+          </div>
+
+          <div className="reveal" data-rev="2">
+            <p className="pull">{newest.blurb}</p>
+            <p className="body-copy">{newest.excerpt[1]}</p>
+            <div className="btn-row">
+              <Link to={`/editions/${newest.no}`} className="btn editorial-neon" style={{ borderRadius: 999 }}>
+              Explore this issue &amp; order in print
+              </Link>
+              <Link to="/subscribe" className="btn btn--ghost">
+                {onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- featured articles --- */}
+      <section className="section" aria-labelledby="features-h">
+        <div className="section-head reveal" data-rev="0" style={{ marginBottom: 52 }}>
+          <h2 className="h2" id="features-h">
+            Inside {newest.title}
+          </h2>
+          <Link to="/archive" className="section-head__meta">
+            All issues →
+          </Link>
+        </div>
+
+        <div className="cards">
+          {highlights.map((a, i) => (
+            <Link
+              key={a.slug}
+              to={`/editions/${a.editionNo}`}
+              className="card reveal"
+              data-rev={i}
+              onClick={(e) => {
+                e.preventDefault()
+                openEdition(a.editionNo, e)
+              }}
+            >
+              <div style={{ overflow: 'hidden', position: 'relative' }}>
+                <Cover
+                  tint={a.tint}
+                  img={a.img}
+                  alt={a.alt}
+                  ratio="4/3"
+                  width={1600}
+                  height={1200}
+                  data-cover="1"
+                  data-par="4"
+                  style={{ willChange: 'transform', transition: 'transform .7s var(--ease)' }}
+                />
+              </div>
+              <p className="card__kicker">{a.kicker}</p>
+              <h3 className="card__title">{a.title}</h3>
+              <p className="card__dek">{a.dek}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* --- books & writings --- */}
+      <section className="band" aria-labelledby="band-h">
+        <div className="band__inner">
+          <div className="section-head reveal" data-rev="0" style={{ marginBottom: 52 }}>
+            <h2 className="h2" id="band-h">
+              Books &amp; writings
+            </h2>
+            <div style={{ display: 'flex', gap: 22, paddingBottom: 8, flexWrap: 'wrap' }}>
+              <Link to="/books" className="link-quiet">
+                Books →
+              </Link>
+              <Link to="/writings" className="link-quiet">
+                Writings →
+              </Link>
+            </div>
+          </div>
+
+          <div className="shelf">
+            {homeBooks.map((b, i) => (
+              <div key={b.slug} className="reveal" data-rev={i}>
+                <Link to="/books" style={{ display: 'block' }}>
+                  <Cover
+                    tint={b.tint}
+                    img={b.img}
+                    alt={`Cover of ${b.title}`}
+                    ratio={b.ratio}
+                    width={b.w}
+                    height={b.h}
+                    className="cover--lift cover--book"
+                  >
+                    {!b.plateSuppressed && <span className="shelf__title">{b.title}</span>}
+                  </Cover>
+                </Link>
+                <p className="label" style={{ marginTop: 12 }}>
+                  {b.meta}
+                </p>
+                {b.amazonUrl && (
+                  <div>
+                    <a
+                      href={b.amazonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="book-buy-link"
+                    >
+                      Available on Amazon &rarr;
+                    </a>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section icons-exhibition influence-showcase" aria-labelledby="icons-h">
+        <header className="influence-showcase__mast">
+          <p className="influence-showcase__eyebrow">ÉCLAT · Perspectives</p>
+          <h2 id="icons-h">{iconFeatures[0].title}</h2>
+          <p className="influence-showcase__motto">Some follow the world. Others shape it.</p>
+        </header>
+        <div className="influence-showcase__feature">
+          <div className="influence-showcase__lead">
+            <Cover img={iconFeatures[0].portraits[0].img || '/assets/images/icons/toni-morrison.webp'} alt="Portrait of Toni Morrison" ratio="4/5" className="icon-portrait" />
+          </div>
+          <div className="influence-showcase__copy">
+            <p className="influence-showcase__eyebrow">The legacy makers · Literature</p>
+            <h3>Beyond power.<br />Beyond prestige.</h3>
+            <p>What does it take to change the way the world sees itself? Begin with Toni Morrison, then meet five more cultural icons whose work continues to resonate.</p>
+            <Link to="/cultural-icons" className="influence-showcase__link editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <div className="icons-exhibition__portraits">
+          {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
+            <article key={slug}>
+              <Link to="/cultural-icons" aria-label={`Explore ${name} in The Art of Influence`}>
+                <Cover img={img || `/assets/images/icons/${slug}.webp`} alt={`Portrait of ${name}`} ratio="2/3" className="icon-portrait" />
+                <h3>{name}</h3>
+                <p>{field}</p>
+              </Link>
+              {licenseUrl && (
+                <details className="icons-exhibition__credit">
+                  <summary>Photo credit</summary>
+                  <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(source)}`}>{credit}</a>
+                  {' · '}<a href={licenseUrl}>{license}</a> · Resized; displayed cropped
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+        <p className="influence-showcase__closing">Influence is not measured by visibility, but by impact.</p>
+        <Link to="/cultural-icons" className="influence-showcase__link influence-showcase__all editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
+      </section>
+
+      <MonthlyEditorial />
+      <ArtRoomTeaser />
+      <EclatEditTeaser />
+      <LagosWeekendTeaser />
+      <EclatTableTeaser />
+
+      {/* --- closing CTA --- */}
+      <section className="cta" aria-labelledby="cta-h">
+        <div className="cta__weave" data-par="10" aria-hidden="true" />
+        {holiday && <HolidaySnow paused={snowPaused} flakes={CTA_SNOW} />}
+        <div className="cta__inner" style={holiday ? { zIndex: 2 } : undefined}>
+          <div className="cta__scale" data-cta="1">
+            <p className="cta__eyebrow">{holiday ? 'This holiday season' : 'One subscription'}</p>
+            <h2 id="cta-h">
+              Our stories, our voice, our Éclat.
+              <br />
+              <em style={{ fontStyle: 'italic' }}>Come belong.</em>
+            </h2>
+            <div className="cta__complimentary">
+              <a
+                href="https://ladidier.com/#read"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta__complimentary-link"
+              >
+                <span className="cta__complimentary-row">
+                  Complimentary copy available to read at LaDidier.com
+                  <span className="cta__complimentary-arrow" aria-hidden="true"> &rarr;</span>
+                </span>
+                <span className="cta__complimentary-tap">Tap here</span>
+              </a>
+            </div>
+            <p className="cta__lede">
+              New Edition Bimonthly
+            </p>
+            <Link to="/subscribe" className="btn btn--light btn--lg">
+              Subscribe
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <SignupForm />
+    </main>
+  )
+}

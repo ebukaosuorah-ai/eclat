@@ -1,194 +1,273 @@
-import { alias, cityKey, bucket, regionNames } from '../data/cityKeys.js'
-import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { cities, lists, rooms, letter, interviews, pageAt, weekend } from '../data/journal.js'
-import { photographs } from '../data/photographs.js'
-import { features, minutes } from '../data/discovery.js'
-import { Photo, Credit, Save, Share } from '../components/Reading.jsx'
-import { useSeo } from '../lib/useSeo.js'
-import '../styles/journal.css'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useScrolled } from '../lib/motion.js'
+import { useSession } from '../lib/useSession.js'
+import { QUERIES } from '../lib/breakpoints.js'
 
-export function Shelf({items}){
-  return <div className="press-grid">{items.map(s=>{
-    const photo=photographs[s.photo]
-    return <article key={s.path}>
-      <Link to={s.path}>
-        <img src={photo?.image||s.image} alt={photo?.alt||s.alt||''} loading="lazy"/>
-        <span className="discover-label">{s.country||s.topic}</span>
-        <h3>{s.city||s.title}</h3>
-      </Link>
-      <Credit id={s.photo}/>
-      {s.body && !s.meta && <p>{s.body}</p>}
-    </article>
-  })}</div>
-}
-export function Directory(){
-  return <nav className="journal-links" aria-label="Editorial departments">
-    {['/passport','/list','/interviews',...rooms.map(s=>s.path),'/editors-letter'].map(path=><Link key={path} to={path}>{pageAt(path).title}</Link>)}
-    <Link to="/saved">Saved for later</Link>
-  </nav>
-}
-function CityNotes({row}){
-  const [name,state,country,code,lat,lon,pop,names,iso,area,zone,currency]=row
-  const [notes,setNotes]=useState(null)
-  const [now,setNow]=useState(()=>new Date())
-  const city=[...new Set([name,state,country].filter(Boolean))].join(', ')
+const LINKS = [
+  { to: '/explore', label: 'Explore' },
+  { to: '/passport', label: 'Passport' },
+  { to: '/search', label: 'Search' },
+  { to: '/archive', label: 'Archive' },
+  { to: '/books', label: 'Books' },
+  { to: '/writings', label: 'Writings' },
+  { to: '/videos', label: 'Videos' },
+]
 
-  let clock
-  try{if(zone)clock=now.toLocaleString('en-US',{timeZone:zone,weekday:'short',hour:'numeric',minute:'2-digit'})}catch{}
-  useEffect(()=>{
-    const timer=setInterval(()=>setNow(new Date()),30000)
-    const controller=new AbortController()
-    const timeout=setTimeout(()=>controller.abort(),8500)
-    const params=new URLSearchParams({origin:'*',action:'query',format:'json',formatversion:'2',generator:'geosearch',ggscoord:lat+'|'+lon,ggsradius:'10000',ggslimit:'40',prop:'description|coordinates',ggsnamespace:'0'})
-    fetch('https://en.wikipedia.org/w/api.php?'+params,{signal:controller.signal,referrerPolicy:'no-referrer'})
-      .then(r=>r.json()).then(data=>{
-        const pages=data.query?.pages||[]
-        const places=pages.filter(p=>/museum|cathedral|castle|gallery|palace|landmark|temple|garden|historic|park\b|theat(re|er)|beach|market|monument|waterfall|mosque|basilica|plaza|public square|heritage site/i.test(p.title+' '+(p.description||''))&&!/parking|massacre|disaster|defunct|demolished|former |destroyed|battle of/i.test(p.title+' '+p.description))
-        setNotes(places.slice(0,5))
-      }).catch(()=>setNotes([]))
-    return ()=>{clearTimeout(timeout);clearInterval(timer);controller.abort()}
-  },[lat,lon])
-  return <div className="city-notes">
-    <dl>{[[clock,'Local time'],[currency,'Currency'],[pop>0?pop.toLocaleString('en-US'):null,'Population estimate'],[regionNames[code],'Region']].map(([value,label])=>value?<div key={label}><dt>{label}</dt><dd>{value}</dd></div>:null)}</dl>
-    <h3>What to explore</h3>
-    {notes===null?<p role="status">Finding nearby places…</p>:notes.length>0?<><p>Within 10 km of the city centre · via Wikipedia</p>
-      <ul>{notes.map(p=><li key={p.pageid}><a href={'https://en.wikipedia.org/?curid='+p.pageid} target="_blank" rel="noopener noreferrer">{p.title} ↗</a>{p.description && ' — '+p.description}</li>)}</ul>
-    </>:<p>Explore the area using the local searches below.</p>}
-    <nav aria-label={'Plan a visit to '+city}>
-      {['Things to do','Local restaurants','Hotels','Museums','Parks'].map(t=><a key={t} href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t+' in '+city)} target="_blank" rel="noopener noreferrer">{t} ↗</a>)}
-      <a href={'https://en.wikivoyage.org/wiki/Special:Search?search='+encodeURIComponent(name+' '+country)} target="_blank" rel="noopener noreferrer">Travel guides ↗</a>
-      <a href={'https://www.openstreetmap.org/#map=12/'+lat+'/'+lon} target="_blank" rel="noopener noreferrer">City map ↗</a>
-    </nav>
-  </div>
+/** Truncates a display name to 18 characters with an ellipsis, falling back
+ * to "Account" if the name claim is empty (Copywriting Contract). */
+function truncateName(name) {
+  const trimmed = (name || '').trim()
+  if (!trimmed) return 'Account'
+  return trimmed.length > 18 ? `${trimmed.slice(0, 18)}…` : trimmed
 }
-function CityRow({p}){
-  const [open,setOpen]=useState(false)
-  return <details onToggle={e=>setOpen(e.currentTarget.open)}>
-    <summary>{[...new Set([p.name,p.state,p.country].filter(Boolean))].join(', ')}<span>{open?'Close −':'Explore +'}</span></summary>
-    {open && <CityNotes row={p.row}/>}
-  </details>
-}
-function Passport(){
-  const navigate=useNavigate()
-  const [pending,setPending]=useState('')
-  const [term,setTerm]=useState('')
-  const [region,setRegion]=useState('')
-  const [page,setPage]=useState(null)
-  const key=alias(cityKey(term))
-  const file=key.length>=2 ? bucket(key) : ''
-  useEffect(()=>{
-    if(!file)return
-    const controller=new AbortController()
-    const timer=setTimeout(async()=>{
-      try{
-        const res=await fetch('/places/'+file,{signal:controller.signal})
-        if(!res.ok)throw Error()
-        const rows=await res.json()
-        if(!controller.signal.aborted)setPage({file,rows})
-      }catch{if(!controller.signal.aborted)setPage({file,error:true})}
-    },180)
-    return ()=>{clearTimeout(timer);controller.abort()}
-  },[file])
-  const results=cities.filter(c=>(!region||region===c.region)&&[c.city,c.country,c.city+' '+c.country,...(c.aliases||[])].some(n=>cityKey(n).includes(key)))
-  const loading=file&&file!==page?.file
-  const failed=file&&!loading&&page?.error
-  const places=[]
-  if(file&&!loading&&!failed){
-    const seen=new Set()
-    for(const row of page.rows){
-      const [name,state,country,code,lat,lon,pop,names,iso,area]=row
-      if(region && regionNames[code]!==region)continue
-      const exact=names.includes(key)
-      if(!exact&&!names.some(n=>n.startsWith(key)||key===n+cityKey(state)||key===n+cityKey(country)||key===n+cityKey(iso)||key===n+cityKey(area)))continue
-      const id=[name,state,country].join('|')
-      if(seen.has(id))continue
-      seen.add(id)
-      const guide=results.find(c=>cityKey(c.country)===cityKey(country)&&names.some(n=>alias(n)===cityKey(c.city)))
-      if(guide && places.some(p=>p.guide===guide))continue
-      places.push({row,guide,id,name,state,country,lat,lon,exact})
+
+export default function Header() {
+  const scrolled = useScrolled(30)
+  const [open, setOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const { pathname } = useLocation()
+  const navId = useId()
+  const authMenuId = useId()
+  const toggleRef = useRef(null)
+
+  const { user, loading, refetch } = useSession()
+  const [authMenuOpen, setAuthMenuOpen] = useState(false)
+  const [avatarFailed, setAvatarFailed] = useState(false)
+  const [signOutState, setSignOutState] = useState('idle') // idle | pending | error
+  const authSlotRef = useRef(null)
+  const authTriggerRef = useRef(null)
+
+  // Uses canonical nav breakpoint from src/lib/breakpoints.js
+  useEffect(() => {
+    const mq = window.matchMedia(QUERIES.nav) // bp:nav
+    const sync = () => {
+      setIsMobile(mq.matches)
+      if (!mq.matches) setOpen(false)
     }
-    places.sort((a,b)=>Number(b.exact)-Number(a.exact))
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  // Close both the mobile nav and the auth menu whenever the route changes.
+  useEffect(() => {
+    setOpen(false)
+    setAuthMenuOpen(false)
+  }, [pathname])
+
+  // Lock body scrolling while the mobile nav drawer is open
+  useEffect(() => {
+    if (!open || !isMobile) return
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [open, isMobile])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // A stale avatar-load-failure flag shouldn't survive a different picture URL.
+  useEffect(() => setAvatarFailed(false), [user?.picture])
+
+  useEffect(() => {
+    if (!authMenuOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setAuthMenuOpen(false)
+        authTriggerRef.current?.focus()
+      }
+    }
+    const onClickOutside = (e) => {
+      if (authSlotRef.current && !authSlotRef.current.contains(e.target)) {
+        setAuthMenuOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClickOutside)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClickOutside)
+    }
+  }, [authMenuOpen])
+
+  function toggleAuthMenu() {
+    setAuthMenuOpen((v) => {
+      const next = !v
+      if (next) setSignOutState('idle')
+      return next
+    })
   }
-  useEffect(()=>{
-    if(!pending||pending!==key||loading)return
-    setPending('')
-    const first=document.querySelector('.world-results details')
-    if(first){first.open=true;first.scrollIntoView({block:'center'})}
-  },[pending,key,loading])
-  const map='https://www.openstreetmap.org/search?query='+encodeURIComponent(term.trim())
-  return <>
-    <form className="discover-controls" role="search" onSubmit={e=>{
-      e.preventDefault()
-      if(key&&results.length===1&&cityKey(results[0].city)===key)navigate(results[0].path)
-      else setPending(key)
-    }}>
-      <input type="search" aria-label="City or country" placeholder="Search cities worldwide or browse guides by country" value={term} onChange={e=>{setTerm(e.target.value);setPending('')}}/>
-      <select aria-label="Region" value={region} onChange={e=>setRegion(e.target.value)}>
-        <option value="">All regions</option>
-        {Object.values(regionNames).map(r=><option key={r}>{r}</option>)}
-      </select>
-    </form>
-    <p role="status">{results.length?results.length+(results.length===1?' ÉCLAT guide':' ÉCLAT guides'):key?'Worldwide search':'No guides in this region yet. Search for a city above.'} {term||region?<button onClick={()=>{setRegion('');setTerm('')}}>Clear filters</button>:null}</p>
-    {results.length>0&&<Shelf items={results.map(s=>({...s,body:''}))}/>}
-    {key && <section className="world-results" aria-label="Worldwide results">
-      <h2>City directory</h2>
-      <p role="status">{!file?'Type at least two letters.':loading?'Looking up cities…':failed?'The directory is temporarily unavailable. Try the map link below.':places.length?'Choose a city for local time, currency, places to visit and trip planning.':results.length?'See the matching guides above.':'No match in this region. Try a different spelling or clear the region.'}</p>
-      {places.slice(0,12).map(p=><CityRow key={p.id} p={p}/>)}
-      {places.length>12&&<p>Showing the first 12 matches. Add a state or country to narrow the results.</p>}
-      <a className="discover-more" href={map} target="_blank" rel="noopener noreferrer">Search OpenStreetMap for “{term.trim()}” ↗</a>
-      <small className="photo-credit">City data adapted from <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-    </section>}
-  </>
-}
-function Entries({entries}){
-  return <ol className="journal-entries">{entries.map(e=><li key={e.title}>
-    <h2>{e.title}</h2><p>{e.body}</p>
-    {e.url && <a href={e.url}>{e.linkLabel || 'Explore '+e.title.split(' · ')[0]} ↗</a>}
-    {e.path && <Link to={e.path}>Open the guide →</Link>}
-  </li>)}</ol>
-}
-const cityReasons={
-  Lagos:'For the distance between a crowded canvas and a quiet walk in Lekki. Give each its own morning.',
-  'Cape Town':'For the way a working harbour, a museum and a mountain can share the same view.',
-  Marrakech:'For a lesson in colour. A blue wall can make even the shadow of a leaf feel deliberate.',
-  Paris:'For the walk after the museum, when reflections on the Seine begin to look like brushstrokes.',
-  London:'For a chance to study a century of design in the space between two galleries.',
-  Dubai:'For the view across the creek from a wooden boat, close enough to hear both banks.',
-  Minneapolis:'For a river that tells the story of the city, from the falls to its surviving mills.',
-  Accra:'For a conversation about independence that takes place in museums, monuments and open squares.',
-  Kigali:'For contemporary art seen against the intimate scale of a former residence.',
-  Nairobi:'For an afternoon spent moving between natural history, art and a garden.'
-}
-export default function Journal({item:s}) {
-  useSeo({...s.meta,path:s.path})
-  const cape=s.path==='/travel/cape-town'
-  const passport=s.path==='/passport'
-  const list=s.path==='/list'
-  const tour=s.path==='/list/cities'
-  const editor=s.path==='/editors-letter'
-  const index=passport||list||s.path==='/interviews'
-  const chapters=tour?cities.filter(c=>cityReasons[c.city]).map(c=>({title:c.city+' · '+c.country,body:cityReasons[c.city],path:c.path})):cape?weekend:s.entries
-  const more=s.links?.map(path=>features.find(f=>f.path===path)||pageAt(path))
-  const parent=s.city?'/passport':s.path.startsWith('/list/')?'/list':'/explore'
-  return <main className={'page discover journal '+(index?'':'journal-narrow')} id="main">
-    <Link className="discover-label" to="/">Home</Link>　/　<Link className="discover-label" to={parent}>{pageAt(parent)?.title||'Explore ÉCLAT'}</Link>
-    <h1>{s.title}</h1>
-    {!editor && <p className="journal-intro">{s.intro}</p>}
-    {!index && <><p className="discover-by">{editor?'Ebuka Osuorah · Issue 4':'ÉCLAT Editors · '+minutes(tour?chapters.map(x=>x.body).join(' '):s.body)+' min read'}</p>
-      <Save path={s.path}/>{s.photo!=null && <Photo id={s.photo}/>}</>}
-    {passport && <Passport/>}
-    {list && <Shelf items={[...lists.map(l=>pageAt(l.path)),pageAt('/list/cities')]}/>}
-    {s.path==='/interviews' && <Shelf items={interviews}/>}
-    {editor && <div className="editor-note"><Link to="/editions/4"><img src={s.image} alt="Cover of The Legacy of Giving, ÉCLAT issue four"/></Link>
-      <div><p>{letter}</p><p className="editor-name">Ebuka Osuorah</p><small>Publisher and Editor-in-Chief</small>
-      <Link className="discover-more" to="/editions/4">Read Issue 4 →</Link></div></div>}
-    {more ? <>{chapters.map(([title,body])=><section className="room-copy" key={title}><h2>{title}</h2><p>{body}</p></section>)}
-      <h2>Further reading</h2><Shelf items={more}/></>:chapters && <Entries entries={chapters}/>}
-    {s.city && !cape && <a className="discover-more" href={s.url}>{s.label} ↗</a>}
-    {cape && <><p>Check opening times and reservations with each venue before visiting.</p><Link className="discover-more" to="/wine/klein-constantia">Inside the harvest at Klein Constantia →</Link></>}
-    {s.city && <Link className="discover-more" to="/passport">Choose another city →</Link>}
-    {s.path.startsWith('/list/') && <Link className="discover-more" to="/list">More from The ÉCLAT List →</Link>}
-    {!index && <Share title={s.title} path={s.path}/>}
-  </main>
+
+  async function handleSignOut() {
+    setSignOutState('pending')
+    try {
+      const res = await fetch('/api/auth/session', { method: 'POST' })
+      if (!res.ok) throw new Error(`logout failed: ${res.status}`)
+      setSignOutState('idle')
+      setAuthMenuOpen(false)
+      refetch()
+    } catch {
+      setSignOutState('error')
+    }
+  }
+
+  const navHidden = isMobile && !open
+  const displayName = user ? truncateName(user.name) : ''
+
+  return (
+    <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
+      <div className="header__inner">
+        <div className="brand-home"><Link to="/" className="wordmark" aria-label="Éclat — home">
+          ÉCLAT
+        </Link><Link to="/" className="home-link">Home</Link></div>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="nav__toggle"
+          aria-expanded={open}
+          aria-controls={navId}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            {open ? (
+              <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <line x1="6" y1="6" x2="20" y2="20" />
+                <line x1="20" y1="6" x2="6" y2="20" />
+              </g>
+            ) : (
+              <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <line x1="4" y1="9" x2="22" y2="9" />
+                <line x1="4" y1="17" x2="22" y2="17" />
+              </g>
+            )}
+          </svg>
+        </button>
+
+        <nav id={navId} className={`nav${open ? ' is-open' : ''}`} hidden={navHidden} aria-label="Primary">
+          {LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} className="link-underline">
+              {l.label}
+            </NavLink>
+          ))}
+          {/*
+            Auth-aware nav slot (D-06): reuses the single "Account" nav
+            position rather than adding a second nav item. Renders exactly
+            one of three states — an invisible reserved-width placeholder
+            while useSession()'s fetch is in flight, a plain <a href> when
+            signed out, or a name+avatar disclosure trigger with a sign-out
+            menu when signed in (02-UI-SPEC.md Component Notes §1-2). The
+            signed-out anchor is a plain <a href> — NOT a React Router
+            <Link>/<NavLink> — because /api/* is a serverless function
+            route, not a client-side route; React Router would otherwise
+            intercept it and render NotFound (Pitfall 1).
+          */}
+          {loading ? (
+            <span className="auth-slot auth-slot--loading" aria-hidden="true" />
+          ) : user ? (
+            <div className="auth-slot" ref={authSlotRef}>
+              <button
+                ref={authTriggerRef}
+                type="button"
+                className="auth-trigger"
+                aria-expanded={authMenuOpen}
+                aria-controls={authMenuId}
+                onClick={toggleAuthMenu}
+              >
+                {!avatarFailed && user.picture ? (
+                  <img
+                    className="auth-avatar"
+                    src={user.picture}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
+                  />
+                ) : (
+                  <span className="auth-avatar auth-avatar--fallback" aria-hidden="true">
+                    {displayName.charAt(0)}
+                  </span>
+                )}
+                <span className="auth-trigger__name">{displayName}</span>
+                <svg
+                  className="auth-caret"
+                  width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  aria-hidden="true"
+                  style={authMenuOpen ? { transform: 'rotate(180deg)' } : undefined}
+                >
+                  <path
+                    d="M1 2.5L4 5.5L7 2.5"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              {authMenuOpen && (
+                <div id={authMenuId} className="auth-menu" role="menu">
+                  <Link
+                    to="/account"
+                    className="auth-menu__item"
+                    role="menuitem"
+                    onClick={() => setAuthMenuOpen(false)}
+                  >
+                    Account
+                  </Link>
+                  <button
+                    type="button"
+                    className={`auth-menu__item${signOutState === 'pending' ? ' is-pending' : ''}`}
+                    role="menuitem"
+                    onClick={handleSignOut}
+                  >
+                    Sign out
+                  </button>
+                  {signOutState === 'error' && (
+                    <p className="auth-menu__error">Couldn&rsquo;t sign out — try again.</p>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <span className="signin-slot">
+              <a
+                href={`/api/auth/google?return_to=${encodeURIComponent(pathname)}`}
+                className="link-underline"
+              >
+                Sign in
+              </a>
+              <span className="signin-note">Adds you to our email list</span>
+            </span>
+          )}
+          <Link to="/subscribe" className="btn btn--sm">
+            Subscribe
+          </Link>
+        </nav>
+      </div>
+
+      {open && isMobile && (
+        <div
+          className="nav-backdrop"
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </header>
+  )
 }
