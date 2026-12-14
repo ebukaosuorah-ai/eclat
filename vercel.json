@@ -29,12 +29,16 @@
         {
           "key": "Permissions-Policy",
           "value": "geolocation=(), microphone=(), camera=(), payment=()"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://i.ytimg.com; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://en.wikipedia.org; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
         }
       ]
+    },
+    {
+      "source": "/((?!travel-search$).*)",
+      "headers": [{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://i.ytimg.com; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://en.wikipedia.org; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"}]
+    },
+    {
+      "source": "/travel-search",
+      "headers": [{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' https://creator.expediagroup.com/products/widgets/assets/eg-widgets.js; style-src 'self' 'unsafe-inline' https://creator.expediagroup.com; img-src 'self' data: https://creator.expediagroup.com https://a.travel-assets.com; frame-src https://creator.expediagroup.com; connect-src 'self' https://creator.expediagroup.com; base-uri 'self'; form-action 'self' https://www.expedia.com https://creator.expediagroup.com; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"}]
     }
   ]
 }
