@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { books } from '../data/content.js'
 import './BookFilms.css'
 
-const slugs = ["african-folklores","under-the-baobab","we-come-from-kings","the-seven-year-promise","make-it-sell-it"]
+const slugs = ["african-folklores","under-the-baobab","we-come-from-kings","the-seven-year-promise","heir-to-the-obi","make-it-sell-it"]
 const films = slugs.map(slug => books.find(book => book.slug === slug))
 const featured = films.find(book => book.slug === 'the-seven-year-promise')
 const name = book => book.slug === 'african-folklores' ? 'African Folklores as Told by My Grandmother' : book.title
@@ -45,7 +45,7 @@ export function useBookFilms() {
       <header>Beyond the Pages<button type="button" onClick={()=>ref.current.close()} aria-label="Close trailer">Close ×</button></header>
       {book && <>
         <video key={book.slug} controls autoPlay playsInline preload="none" aria-label={name(book)} src={'/assets/trailers/'+book.slug+(book.slug === featured.slug ? '-film' : '')+'.mp4'}>
-          <track kind="captions" srcLang="en" label="English" src={book.slug === featured.slug ? '/assets/trailers/the-seven-year-promise-film.vtt' : '/assets/trailers/outro.vtt'}/>
+          <track kind="captions" srcLang="en" label="English" src={book.slug === featured.slug ? '/assets/trailers/the-seven-year-promise-film.vtt' : book.slug === 'heir-to-the-obi' ? '/assets/trailers/heir-to-the-obi.vtt' : '/assets/trailers/outro.vtt'}/>
         </video>
         <h2 aria-live="polite">{name(book)}</h2>
         <div className="film-actions"><Order book={book}/>
