@@ -109,3 +109,5 @@ main().catch((err) => {
   console.error('prerender failed:', err)
   process.exit(1)
 })
+
+await import('./scripts/press-photos.mjs')
