@@ -50,3 +50,18 @@
 .city-notes li{margin:10px 0}.city-notes ul{padding-left:20px}
 .discover .city-notes a{color:#70451c;text-decoration:underline;text-underline-offset:4px}
 .city-notes nav a{padding:8px 0}
+
+.passport-band{isolation:isolate;position:relative;background:#0c101a;color:#fff8e6;text-align:center;margin:0 auto 36px;max-width:1680px;padding:clamp(48px,7vw,100px) 20px 22px}
+.passport-band>img,.passport-band:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}
+.passport-band:before{content:"";z-index:-1;background:linear-gradient(#06091266,#07081299 46%,#05060cde)}
+.passport-band h2{font:400 clamp(2.2rem,5vw,5rem)/1.1 var(--serif);color:#ffe2a3;text-shadow:0 2px 12px #000}
+.passport-band a{color:inherit}
+.passport-band p{font:italic clamp(1.3rem,2vw,2rem)/1.35 var(--serif);margin:12px 0 28px}
+.passport-band form{display:flex;align-items:center;justify-content:center;gap:20px;max-width:680px;margin:0 auto 45px}
+.passport-band input{min-width:0;flex:1;background:#fffaf0;color:#191411;border:1px solid #cbab71;border-radius:40px;padding:15px 24px;font:400 16px Archivo,sans-serif}
+.passport-band .editorial-neon{margin:0;cursor:pointer;white-space:nowrap}
+.passport-band :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.passport-band .photo-credit{color:#fff6de;font-size:.75rem}
+.passport-band .photo-credit a{text-decoration:underline}
+@media(max-width:720px){.passport-band form{flex-direction:column}.passport-band input{width:100%;max-width:416px;box-sizing:border-box}.passport-band h2{max-width:12ch;margin:auto}}
+@media(min-width:901px) and (max-width:1250px){.header .header__inner{padding-inline:12px;gap:10px}.header .nav{gap:clamp(8px,1vw,12px);font-size:11px;letter-spacing:.025em}.header .brand-home{gap:9px}.header .wordmark{font-size:23px}}

@@ -6,6 +6,7 @@ import { QUERIES } from '../lib/breakpoints.js'
 
 const LINKS = [
   { to: '/explore', label: 'Explore' },
+  { to: '/passport', label: 'Passport' },
   { to: '/search', label: 'Search' },
   { to: '/archive', label: 'Archive' },
   { to: '/books', label: 'Books' },

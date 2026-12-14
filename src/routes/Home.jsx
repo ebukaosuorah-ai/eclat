@@ -1,3 +1,5 @@
+import { Credit } from '../components/Reading.jsx'
+import { photographs } from '../data/photographs.js'
 import { Today } from '../components/Discovery.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -291,6 +293,18 @@ export default function Home() {
         </p>
       </section>
       <Today />
+      <section className="passport-band" aria-labelledby="passport-title">
+        <img src={photographs[3].image} alt="" loading="lazy" />
+        <div>
+          <h2 id="passport-title"><Link to="/passport">The ÉCLAT Passport</Link></h2>
+          <p>Where will curiosity take you?</p>
+          <form role="search" aria-label="Find a destination" action="/passport" method="get">
+            <input type="search" name="q" aria-label="Search a city or country" placeholder="Search a city or country…" />
+            <button type="submit" className="editorial-neon">Explore the world <span aria-hidden="true">→</span></button>
+          </form>
+          <Credit id={3}/>
+        </div>
+      </section>
 
       <section
         className="section"

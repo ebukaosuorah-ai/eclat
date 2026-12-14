@@ -1,6 +1,6 @@
 import { alias, cityKey, bucket, regionNames } from '../data/cityKeys.js'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { cities, lists, rooms, letter, interviews, pageAt, weekend } from '../data/journal.js'
 import { photographs } from '../data/photographs.js'
 import { features, minutes } from '../data/discovery.js'
@@ -69,10 +69,10 @@ function CityRow({p}){
     {open && <CityNotes row={p.row}/>}
   </details>
 }
-function Passport(){
+function Passport({initialTerm}){
   const navigate=useNavigate()
   const [pending,setPending]=useState('')
-  const [term,setTerm]=useState('')
+  const [term,setTerm]=useState(initialTerm)
   const [region,setRegion]=useState('')
   const [page,setPage]=useState(null)
   const key=alias(cityKey(term))
@@ -162,6 +162,8 @@ const cityReasons={
 }
 export default function Journal({item:s}) {
   useSeo({...s.meta,path:s.path})
+  const [query]=useSearchParams()
+  const initialTerm=(query.get('q')||'').trim()
   const cape=s.path==='/travel/cape-town'
   const passport=s.path==='/passport'
   const list=s.path==='/list'
@@ -177,7 +179,7 @@ export default function Journal({item:s}) {
     {!editor && <p className="journal-intro">{s.intro}</p>}
     {!index && <><p className="discover-by">{editor?'Ebuka Osuorah · Issue 4':'ÉCLAT Editors · '+minutes(tour?chapters.map(x=>x.body).join(' '):s.body)+' min read'}</p>
       <Save path={s.path}/>{s.photo!=null && <Photo id={s.photo}/>}</>}
-    {passport && <Passport/>}
+    {passport && <Passport key={initialTerm} initialTerm={initialTerm}/>}
     {list && <Shelf items={[...lists.map(l=>pageAt(l.path)),pageAt('/list/cities')]}/>}
     {s.path==='/interviews' && <Shelf items={interviews}/>}
     {editor && <div className="editor-note"><Link to="/editions/4"><img src={s.image} alt="Cover of The Legacy of Giving, ÉCLAT issue four"/></Link>
