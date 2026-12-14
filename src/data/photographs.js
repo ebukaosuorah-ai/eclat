@@ -118,5 +118,37 @@ export const photographs = [
     "source": "https://commons.wikimedia.org/wiki/File%3ALiving_Room_-_House.jpg",
     "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Living_Room_-_House.jpg/960px-Living_Room_-_House.jpg",
     "image": "/assets/photos/14.jpg"
+  },
+  {
+    "author": "Panelxf",
+    "alt": "Green grapes on the vine",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABunch_Of_Grapes_On_Vine.jpg",
+    "license": "CC0",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bunch_Of_Grapes_On_Vine.jpg/960px-Bunch_Of_Grapes_On_Vine.jpg",
+    "image": "/assets/photos/15.jpg"
+  },
+  {
+    "author": "Javier Carro",
+    "alt": "A sporting bicycle in profile",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASporting_bicycle_side_view.JPG",
+    "license": "by-sa/4.0",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sporting_bicycle_side_view.JPG/960px-Sporting_bicycle_side_view.JPG",
+    "image": "/assets/photos/16.jpg"
+  },
+  {
+    "author": "No39188",
+    "alt": "Royal Copenhagen Blue Fluted Half Lace bowls",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABlue_Fluted_Half_Lace_Bowls.jpg",
+    "license": "by-sa/4.0",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Blue_Fluted_Half_Lace_Bowls.jpg/960px-Blue_Fluted_Half_Lace_Bowls.jpg",
+    "image": "/assets/photos/17.jpg"
+  },
+  {
+    "author": "EMore98",
+    "alt": "Patek Philippe reference 5270, circa 2015",
+    "source": "https://commons.wikimedia.org/wiki/File%3APatek_Philippe_crono_calendario_perpetuo_ref._5270%2C_risalente_al_2015_circa.jpg",
+    "license": "by-sa/4.0",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Patek_Philippe_crono_calendario_perpetuo_ref._5270%2C_risalente_al_2015_circa.jpg/500px-Patek_Philippe_crono_calendario_perpetuo_ref._5270%2C_risalente_al_2015_circa.jpg",
+    "image": "/assets/photos/18.jpg"
   }
 ]

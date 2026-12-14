@@ -10,6 +10,7 @@ async function download({original,image}) {
       const bytes=Buffer.from(await r.arrayBuffer())
       if(bytes.length<1500 || bytes[0]!==255 || bytes[1]!==216) throw Error('invalid jpeg')
       await writeFile('dist'+image,bytes)
+      if(process.env.VERCEL_ENV==='preview') await writeFile('dist'+image+'.txt', bytes.toString('base64'))
       console.log('Photo',image,bytes.length)
       return
     } catch(e){console.warn('Photo',image,e.message,e.cause?.code)}
