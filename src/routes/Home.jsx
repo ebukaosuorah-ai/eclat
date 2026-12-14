@@ -19,10 +19,11 @@ import { articles, books, editions } from '../data/content.js'
 import { iconFeatures } from '../data/cultural-icons.js'
 import { siteJsonLd, staticSeo } from '../data/seo.js'
 import { useSeo } from '../lib/useSeo.js'
-import { useReveal, useScrollFx, runFlip } from '../lib/motion.js'
+import { useReveal, useScrollFx } from '../lib/motion.js'
 import { useApp } from '../store.jsx'
 import { useOnlinePrice } from '../lib/useOnlinePrice.js'
 import '../styles/cultural-icons.css'
+import '../styles/home-page.css'
 
 // Hero fan geometry, preserved from the prototype: five fixed slots the fan
 // opens into on scroll. Real editions and books fill them outward from the
@@ -110,7 +111,6 @@ export default function Home() {
   const { label: onlinePriceLabel } = useOnlinePrice()
   const newest = editions[0]
   const highlights = articles.filter((a) => a.editionNo === newest.no)
-  const homeBooks = books.slice(0, 5)
   // Hero fan is strictly magazine covers — children's books get their own
   // "Books & writings" band below, so a browsing visitor doesn't see the two
   // formats interleaved in the same rotating spread.
@@ -275,7 +275,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="btn btn--sm hero__btn-complimentary"
             >
-              Complimentary Copy Available Here
+              Read a complimentary copy
               <span className="hero__btn-complimentary-arrow" aria-hidden="true"> &rarr;</span>
             </a>
           </div>
@@ -310,100 +310,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        className="section"
-        aria-labelledby="editor-note-heading"
-        style={{ paddingBlock: 'clamp(36px, 6vw, 80px)' }}
-      >
-        <div style={{ maxWidth: '65ch', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
-          <h2 className="h2" id="editor-note-heading">From the Editor</h2>
-          <p className="lede" style={{ marginTop: 16 }}>
-            I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know.
-          </p>
-          <p style={{ marginTop: 20 }}>
-            <strong>Ebuka Osuorah</strong><br />
-            Publisher and Editor-in-Chief
-          </p>
-          <Link className="link-quiet" to="/editors-letter">Read the letter →</Link>
-        </div>
-      </section>
-
-      {/* --- newest issue --- */}
-      <section className="newest" aria-labelledby="newest-h">
-        <div className="section-head reveal" data-rev="0">
-          <h2 className="h2" id="newest-h">
-            Just released
-          </h2>
-          <p className="section-head__meta">
-            <span className="cover__badge" style={{ position: 'static', marginRight: 10 }}>NEW</span>
-            No. {newest.no} · {newest.date}
-          </p>
-        </div>
-
-        <div className="newest__grid">
-          <div className="reveal newest__cover" data-rev="1">
-            <div style={{ overflow: 'hidden' }}>
-              <Cover
-                tint={newest.tint}
-                img={newest.img}
-                alt={`Cover of Éclat No. ${newest.no} — ${newest.title}`}
-                ratio={newest.ratio || '3/4'}
-                eager
-                width={newest.w || 1200}
-                height={newest.h || 1600}
-                data-par="6"
-                style={{ willChange: 'transform' }}
-              >
-                {!newest.plateSuppressed && (
-                  <div className="cover__plate">
-                    <div className="cover__top">
-                      <span className="cover__mark">ÉcLAT</span>
-                      <span className="cover__no">NO. {newest.no}</span>
-                    </div>
-                    <div>
-                      <div className="cover__title">{newest.title}</div>
-                      <div className="cover__foot">
-                        {newest.date.toUpperCase()} · {newest.pages} PAGES
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </Cover>
+      <section className="section issue-overview" aria-labelledby="features-h">
+        <div className="issue-overview__intro">
+          <div>
+            <p className="eyebrow">Issue {newest.no} · {newest.date}</p>
+            <h2 className="h2" id="features-h">Inside {newest.title}</h2>
+            <p className="issue-overview__text">{newest.blurb}</p>
+            <div className="issue-overview__actions">
+              <Link className="btn editorial-neon" to={`/editions/${newest.no}`}>Read or order in print</Link>
+              <Link className="link-quiet" to="/archive">All issues →</Link>
             </div>
           </div>
-
-          <div className="reveal" data-rev="2">
-            <p className="pull">{newest.blurb}</p>
-            <p className="body-copy">{newest.excerpt[1]}</p>
-            <div className="btn-row">
-              <Link to={`/editions/${newest.no}`} className="btn editorial-neon" style={{ borderRadius: 999 }}>
-              Explore this issue &amp; order in print
-              </Link>
-              <Link to="/subscribe" className="btn btn--ghost">
-                {onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}
-              </Link>
-            </div>
-          </div>
+          <aside aria-labelledby="editor-note-heading">
+            <h3 className="eyebrow" id="editor-note-heading">From the editor</h3>
+            <blockquote>“I started ÉCLAT to share stories about people doing extraordinary things and places worth getting to know.”</blockquote>
+            <p><strong>Ebuka Osuorah</strong><br/>Publisher and Editor-in-Chief</p>
+            <Link className="link-quiet" to="/editors-letter">Read the letter →</Link>
+          </aside>
         </div>
-      </section>
-
-      {/* --- featured articles --- */}
-      <section className="section" aria-labelledby="features-h">
-        <div className="section-head reveal" data-rev="0" style={{ marginBottom: 52 }}>
-          <h2 className="h2" id="features-h">
-            Inside {newest.title}
-          </h2>
-          <Link to="/archive" className="section-head__meta">
-            All issues →
-          </Link>
-        </div>
-
+        {highlights.length > 0 && <details className="home-more">
+          <summary>Preview stories from this issue</summary>
         <div className="cards">
           {highlights.map((a, i) => (
             <Link
               key={a.slug}
               to={`/editions/${a.editionNo}`}
-              className="card reveal"
+              className="card"
               data-rev={i}
               onClick={(e) => {
                 e.preventDefault()
@@ -419,7 +351,6 @@ export default function Home() {
                   width={1600}
                   height={1200}
                   data-cover="1"
-                  data-par="4"
                   style={{ willChange: 'transform', transition: 'transform .7s var(--ease)' }}
                 />
               </div>
@@ -429,6 +360,7 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        </details>}
       </section>
 
       {/* --- books & writings --- */}
@@ -440,7 +372,7 @@ export default function Home() {
             </h2>
             <div style={{ display: 'flex', gap: 22, paddingBottom: 8, flexWrap: 'wrap' }}>
               <Link to="/books" className="link-quiet">
-                Books →
+                All books &amp; trailers →
               </Link>
               <Link to="/writings" className="link-quiet">
                 Writings →
@@ -450,10 +382,12 @@ export default function Home() {
 
           <Spotlight open={films.open}/>
           {films.player}
-          <div className="shelf">
-            {homeBooks.map((b, i) => (
-              <div key={b.slug} className="reveal" data-rev={i}>
-                <Link to="/books" style={{ display: 'block' }}>
+          <details className="home-more">
+            <summary>Browse the bookshelf</summary>
+          <div className="home-shelf">
+            {books.map((b) => (
+              <div key={b.slug}>
+                <Link to={`/books#${b.slug}`} style={{ display: 'block' }}>
                   <Cover
                     tint={b.tint}
                     img={b.img}
@@ -484,6 +418,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          </details>
         </div>
       </section>
 
@@ -493,17 +428,6 @@ export default function Home() {
           <h2 id="icons-h">{iconFeatures[0].title}</h2>
           <p className="influence-showcase__motto">Some follow the world. Others shape it.</p>
         </header>
-        <div className="influence-showcase__feature">
-          <div className="influence-showcase__lead">
-            <Cover img={iconFeatures[0].portraits[0].img || '/assets/images/icons/toni-morrison.webp'} alt="Portrait of Toni Morrison" ratio="4/5" className="icon-portrait" />
-          </div>
-          <div className="influence-showcase__copy">
-            <p className="influence-showcase__eyebrow">The legacy makers · Literature</p>
-            <h3>Beyond power.<br />Beyond prestige.</h3>
-            <p>What does it take to change the way the world sees itself? Begin with Toni Morrison, then meet five more cultural icons whose work continues to resonate.</p>
-            <Link to="/cultural-icons" className="influence-showcase__link editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
         <div className="icons-exhibition__portraits">
           {iconFeatures[0].portraits.map(({ slug, name, field, img, credit, source, license, licenseUrl }) => (
             <article key={slug}>
@@ -522,15 +446,18 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="influence-showcase__closing">Influence is not measured by visibility, but by impact.</p>
+        <div className="home-influence-action">
         <Link to="/cultural-icons" className="influence-showcase__link influence-showcase__all editorial-neon" aria-label="Click to explore The Art of Influence">Click to explore <span aria-hidden="true">→</span></Link>
+        </div>
       </section>
 
       <MonthlyEditorial />
       <ArtRoomTeaser />
       <EclatEditTeaser />
+      <div className="home-pair">
       <LagosWeekendTeaser />
       <EclatTableTeaser />
+      </div>
 
       {/* --- closing CTA --- */}
       <section className="cta" aria-labelledby="cta-h">
@@ -544,25 +471,11 @@ export default function Home() {
               <br />
               <em style={{ fontStyle: 'italic' }}>Come belong.</em>
             </h2>
-            <div className="cta__complimentary">
-              <a
-                href="https://ladidier.com/#read"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta__complimentary-link"
-              >
-                <span className="cta__complimentary-row">
-                  Complimentary copy available to read at LaDidier.com
-                  <span className="cta__complimentary-arrow" aria-hidden="true"> &rarr;</span>
-                </span>
-                <span className="cta__complimentary-tap">Tap here</span>
-              </a>
-            </div>
             <p className="cta__lede">
-              New Edition Bimonthly
+              Six issues a year
             </p>
             <Link to="/subscribe" className="btn btn--light btn--lg">
-              Subscribe
+              {onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}
             </Link>
           </div>
         </div>

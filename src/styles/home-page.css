@@ -1,0 +1,47 @@
+.issue-overview.section {padding-block:clamp(44px,6vw,80px)}
+.issue-overview__intro {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,76px);margin-bottom:36px}
+.issue-overview h2 {margin-block:14px 20px;text-wrap:balance}
+.issue-overview__text {max-width:62ch;font-size:1.05rem;line-height:1.7}
+.issue-overview__actions {display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px;margin-top:26px}
+.issue-overview aside {border-inline-start:1px solid #b99b69;padding-inline-start:clamp(24px,4vw,56px)}
+.issue-overview blockquote {margin:18px 0;font:italic 400 clamp(1.32rem,2vw,1.85rem)/1.35 var(--serif);text-wrap:pretty}
+.issue-overview aside p {font-size:.88rem;line-height:1.55;margin-bottom:14px}
+.home-more {border-block:1px solid #ad906b88}
+.home-more>summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font:600 .82rem/1.45 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.home-more>summary::-webkit-details-marker {display:none}
+.home-more>summary::after {content:'+';font:400 1.5rem/1 Archivo,sans-serif}
+.home-more[open]>summary::after {content:'−'}
+.home-more>summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.home-more .cards,.home-shelf {padding-block:16px 36px}
+.home-shelf {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.home-shelf>div {min-width:0;overflow-wrap:anywhere}
+.home-shelf .book-buy-link {white-space:normal}
+.home-influence-action {margin-top:24px;text-align:center}
+.home-pair {max-width:1200px;margin:clamp(36px,6vw,84px) auto;padding-inline:clamp(20px,5vw,70px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,46px)}
+.home-pair>.section {width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;border:1px solid #ad906b77}
+.home-pair .weekend-guide-photo {position:relative}
+.home-pair .weekend-guide-photo figcaption {position:absolute;bottom:0;left:0;background:#12100ed9;color:#fff;padding:6px 10px;font-size:.72rem}
+.home-pair .weekend-guide-photo figcaption a {color:inherit}
+.home-pair .section img {width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 38%}
+.home-pair>.section>div {padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.home-pair>.section h2 {font-size:clamp(2rem,3.4vw,3.3rem);line-height:1.1;margin:12px 0 16px}
+.home-pair>.section p {margin:0}
+.home-pair>.section p.lede,.home-pair .table-teaser__copy>p:last-of-type {font:400 1rem/1.6 Archivo,sans-serif;margin:0 0 26px}
+.home-pair .table-motto {display:none}
+#main .home-pair .editorial-neon {margin-top:auto}
+.today .discover-cards {row-gap:26px}
+.today .discover-cards article:nth-child(n+4) {border-top:1px solid var(--line);padding-top:18px}
+.today .discover-cards article:nth-child(n+4)>a {display:grid;grid-template-columns:28% 1fr;gap:4px 14px;align-content:start}
+.today .discover-cards article:nth-child(n+4)>a>div {grid-row:1/3;aspect-ratio:1;margin:0}
+.today .discover-cards article:nth-child(n+4) h3 {font-size:clamp(1.16rem,1.45vw,1.45rem);line-height:1.18;margin:0}
+@media(max-width:1000px){.home-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){
+ .issue-overview__intro,.home-pair,.today .discover-cards {grid-template-columns:minmax(0,1fr)}
+ .issue-overview aside {border:0;border-top:1px solid var(--line);padding:26px 0 0}
+ .today .discover-cards article:nth-child(n+2)>a {display:grid;grid-template-columns:30% 1fr;gap:5px 16px}
+ .today .discover-cards article:nth-child(n+2)>a>div {grid-row:1/3;aspect-ratio:1;margin:0}
+ .today .discover-cards article:nth-child(n+2) h3 {font-size:1.28rem;line-height:1.2;margin:0}
+ .today .discover-cards article:nth-child(n+2) {border-top:1px solid var(--line);padding-top:18px}
+ .today .discover-topics {gap:0 16px;margin-bottom:28px}
+ .home-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+}
