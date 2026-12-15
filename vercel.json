@@ -4,28 +4,67 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": { "api/billing/prices.js": { "includeFiles": "editorial-pages.local" } },
+  "functions": {
+    "api/billing/prices.js": {
+      "includeFiles": "editorial-pages.local"
+    }
+  },
   "rewrites": [
-    { "source": "/:series(art-room|cultural-icons|the-edit)/:slug", "destination": "/api/billing/prices?eclatResource=editorial&story=/:series/:slug" },
-    { "source": "/48-hours-in/:slug((?!lagos$)[^/]+)", "destination": "/api/billing/prices?eclatResource=editorial&story=/48-hours-in/:slug" },
-    { "source": "/sitemap.xml", "destination": "/api/billing/prices?eclatResource=sitemap" },
-    { "source": "/api/auth/logout", "destination": "/api/auth/session" }
+    {
+      "source": "/assets/images/lifestyle/approved-edit-20261214.png",
+      "destination": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KaUTzAL9D42IX2Mny6pSfTYg8d/19e4b206-4fc1-40d7-9143-a457256504f6.png"
+    },
+    {
+      "source": "/:series(art-room|cultural-icons|the-edit)/:slug",
+      "destination": "/api/billing/prices?eclatResource=editorial&story=/:series/:slug"
+    },
+    {
+      "source": "/48-hours-in/:slug((?!lagos$)[^/]+)",
+      "destination": "/api/billing/prices?eclatResource=editorial&story=/48-hours-in/:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/billing/prices?eclatResource=sitemap"
+    },
+    {
+      "source": "/api/auth/logout",
+      "destination": "/api/auth/session"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/api/content/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
         {
           "key": "Permissions-Policy",
           "value": "geolocation=(), microphone=(), camera=(), payment=()"
@@ -34,11 +73,21 @@
     },
     {
       "source": "/((?!travel-search$).*)",
-      "headers": [{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://i.ytimg.com; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://en.wikipedia.org; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"}]
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://i.ytimg.com; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://en.wikipedia.org; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
     },
     {
       "source": "/travel-search",
-      "headers": [{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' https://creator.expediagroup.com/products/widgets/assets/eg-widgets.js; style-src 'self' 'unsafe-inline' https://creator.expediagroup.com; img-src 'self' data: https://creator.expediagroup.com https://a.travel-assets.com; frame-src https://creator.expediagroup.com; connect-src 'self' https://creator.expediagroup.com; base-uri 'self'; form-action 'self' https://www.expedia.com https://creator.expediagroup.com; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"}]
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://creator.expediagroup.com/products/widgets/assets/eg-widgets.js; style-src 'self' 'unsafe-inline' https://creator.expediagroup.com; img-src 'self' data: https://creator.expediagroup.com https://a.travel-assets.com; frame-src https://creator.expediagroup.com; connect-src 'self' https://creator.expediagroup.com; base-uri 'self'; form-action 'self' https://www.expedia.com https://creator.expediagroup.com; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
     }
   ]
 }
