@@ -39,3 +39,25 @@
 .edit-features a{display:block;width:fit-content;padding:7px 0;text-decoration:underline;text-underline-offset:4px}
 .edit-features .edit-index-link{margin-top:16px;font-size:.84rem}
 @media(max-width:760px){.edit-features article{grid-template-columns:1fr;gap:22px}.edit-page.edit-lifestyle{padding:24px 6%}.edit-features img{margin:auto}}
+
+
+/* Homepage editorial showcase — scoped to preserve the rest of the site. */
+.refined-edit.edit-lifestyle{background:#f6f2eb;color:#211e1a;padding:clamp(18px,4vw,54px);margin-block:24px}
+.refined-edit__hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.refined-edit__lead{display:block;text-decoration:none;color:#65594a;min-width:0}
+.refined-edit__lead img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.refined-edit__lead small{display:block;font-size:.68rem;letter-spacing:.08em;margin-top:8px}
+.refined-edit__intro .edit-kicker{color:#775b38}
+.refined-edit #edit-heading{color:#211e1a;font-size:clamp(2.5rem,5vw,5rem);letter-spacing:-.035em;line-height:1.04}
+.refined-edit .edit-motto{color:#775b38}
+.refined-edit.edit-lifestyle p.lede{color:#48413a;max-width:42ch}
+.refined-edit__stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);border-top:1px solid #c9bcaa;margin-top:clamp(24px,4vw,48px);padding-top:24px}
+.refined-edit__stories a{display:flex;flex-direction:column;text-decoration:none;color:#211e1a;min-width:0}
+.refined-edit__photo{display:block;overflow:hidden;background:#e4ddd1}
+.refined-edit__photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .9s ease,transform .9s ease}
+.refined-edit__title{font:400 clamp(1rem,1.7vw,1.5rem)/1.2 var(--serif);margin-top:12px}
+.refined-edit__stories em{color:#65594a;font-size:.78rem;margin-top:5px}
+.refined-edit :focus-visible{outline:2px solid #775b38;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.refined-edit__photo img{filter:grayscale(1)}.refined-edit__stories a:is(:hover,:focus-visible) img{filter:none;transform:scale(1.025)}}
+@media(max-width:760px){.refined-edit__hero{grid-template-columns:1fr;gap:18px}.refined-edit__stories{grid-template-columns:repeat(2,minmax(0,1fr))}.refined-edit__intro{padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.refined-edit__photo img{transition:none}.refined-edit__stories a:is(:hover,:focus-visible) img{transform:none}}
