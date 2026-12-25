@@ -1,6 +1,6 @@
 import {sql} from '../lib/db.js';
 import {getSessionUser} from '../lib/session-user.js';
-import {parseCookies,serializeCookie,cookieOptions} from '../lib/session.js';
+import {parseCookies} from '../lib/session.js';
 import {productIdsFor} from '../lib/products.js';
 import {get} from '@vercel/blob';
 import {createMobileHandler} from '../lib/mobile-handler.js';
@@ -10,7 +10,7 @@ import {verifyAppleIdentity} from '../lib/mobile-apple-verify.js';
 const enabled=()=>process.env.ECLAT_MOBILE_ENABLED==='1';
 const mobile=createMobileHandler({
   enabled,
-  manifest,sql,getSessionUser,parseCookies,serializeCookie,cookieOptions,productIdsFor,
+  manifest,sql,getSessionUser,parseCookies,csrfKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET,productIdsFor,
   getBlob:(pathname,options)=>get(pathname,options),
 });
 

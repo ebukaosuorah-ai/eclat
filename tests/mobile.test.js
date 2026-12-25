@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createMobileHandler} from '../lib/mobile-handler.js';
 import {hash,pagePath,origin} from '../lib/mobile-protocol.js';
 const token='a'.repeat(64), verifier='b'.repeat(64), code='c'.repeat(64), state='d'.repeat(64);
+const SESSION_A='a'.repeat(43), SESSION_B='b'.repeat(43), ROOT='f'.repeat(64);
 const image=Buffer.from([255,216,255,217]);
 const manifest={'4':{count:1,pages:[{width:1,height:1,bytes:image.length,sha256:hash(image)}]}};
 function fixture({enabled=true,subscribed=true,validSession=true,broken=false,corrupt=false}={}){
@@ -21,9 +22,9 @@ function fixture({enabled=true,subscribed=true,validSession=true,broken=false,co
     return {rows:[]};
   };
   const deps={enabled:()=>enabled,manifest,sql,productIdsFor:()=>['legacy','live'],
-    getSessionUser:async()=>validSession?{user:{id:3}}:null,
+    getSessionUser:async request=>validSession&&/session=[ab]{43}/.test(request.headers.get('cookie')||'')?{user:{id:3}}:null,
     parseCookies:val=>Object.fromEntries((val||'').split(';').map(c=>c.trim().split('='))),
-    serializeCookie:(k,v)=>k+'='+v+'; HttpOnly; Secure',cookieOptions:()=>({}),
+    csrfKey:()=>ROOT,
     getBlob:async(path,options)=>{reads++;assert.equal(path,'magazines/v1/issue-4/page-001.jpg');assert.equal(options.access,'private');return {statusCode:200,stream:new Response(corrupt?'tampered':image).body};}};
   const handler=createMobileHandler(deps);
   const call=(query,headers={},body,method)=>handler.fetch(new Request(origin+'/api/mobile?'+query,{method:method||(body!==undefined?'POST':'GET'),headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})}));
@@ -37,28 +38,50 @@ test('valid online subscriber receives only the requested verified page',async()
 test('invalid page and path traversal are rejected',async()=>{const f=fixture();for(const query of ['issue=4&page=2','issue=4&page=001','issue=../4&page=1','issue=4&page=0','issue=5&page=1'])assert.equal((await f.call('action=page&'+query,auth)).status,404);assert.equal(f.reads(),0);});
 test('DB failures and tampered storage fail closed',async()=>{const f=fixture({broken:true});assert.equal((await f.call('action=page&issue=4&page=1',auth)).status,503);assert.equal(f.reads(),0);assert.equal((await fixture({corrupt:true}).call('action=page&issue=4&page=1',auth)).status,503);});
 test('authorization code is one use and requires correct verifier',async()=>{const f=fixture();assert.equal((await f.call('action=exchange',{}, {code,verifier:state})).status,401);const ok=await f.call('action=exchange',{}, {code,verifier});assert.equal(ok.status,200);const {token:issued}=await ok.json();assert.match(issued,/^[a-f0-9]{64}$/);assert.equal((await f.call('action=exchange',{}, {code,verifier})).status,401);assert.notEqual(f.calls[1].args[2],issued);});
-test('authorization requires a browser session, trusted browser context and CSRF confirmation',async()=>{const path=origin+'/mobile-authorize?challenge='+hash(verifier)+'&state='+state;const f=fixture();const form=await f.handler.fetch(new Request(path));assert.equal(form.status,200);const csrf=(await form.text()).match(/name="csrf" value="([a-f0-9]+)"/)[1];const cookie=form.headers.get('set-cookie').split(';')[0];const post=(headers,csrfValue=csrf)=>f.handler.fetch(new Request(path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',...headers},body:'csrf='+csrfValue}));assert.equal((await post({Origin:'https://other.test',Cookie:cookie})).status,403);assert.equal((await post({Origin:origin,Cookie:cookie},state)).status,403);const response=await post({Origin:origin,Cookie:cookie});assert.equal(response.status,303);assert.match(response.headers.get('Location'),/^eclat-reader:\/\/auth\?code=[a-f0-9]{64}&state=/);});
-test('logout POST removes hashed session token; GET denied',async()=>{const f=fixture();assert.equal((await f.call('action=logout',auth)).status,405);assert.equal((await f.call('action=logout',auth,{})).status,200);assert.equal(f.calls[0].args[0],hash(token));});
-
-test('iOS no-referrer handoff accepts opaque or missing Origin only with bound CSRF proof',async()=>{
-  const path=origin+'/mobile-authorize?challenge='+hash(verifier)+'&state='+state;
-  for(const header of [{Origin:'null'},{}, {Origin:'null','Sec-Fetch-Site':'same-origin'}]){
-    const f=fixture();
-    const form=await f.handler.fetch(new Request(path));
-    const csrf=(await form.text()).match(/name="csrf" value="([a-f0-9]+)"/)[1];
-    const cookie=form.headers.get('set-cookie').split(';')[0];
-    assert.match(cookie,/^__Host-eclat_mobile_csrf=/);
-    const post=(headers,csrfValue=csrf,url=path)=>f.handler.fetch(new Request(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',...header,...headers},body:'csrf='+csrfValue}));
-    assert.equal((await post({})).status,403);
-    assert.equal((await post({Cookie:cookie},state)).status,403);
-    assert.equal((await post({Cookie:cookie,'Sec-Fetch-Site':'cross-site'})).status,403);
-    assert.equal((await post({Cookie:cookie,'Sec-Fetch-Site':'same-site'})).status,403);
-    assert.equal((await post({Cookie:cookie,Origin:'https://other.test'})).status,403);
-    assert.equal((await post({Cookie:cookie},csrf,path.replace(state,code))).status,403);
-    assert.equal(f.calls.length,0);
-    const response=await post({Cookie:cookie});
-    assert.equal(response.status,303);
-    assert.match(response.headers.get('Location'),/^eclat-reader:\/\/auth\?code=[a-f0-9]{64}&state=/);
-    assert.equal(f.calls.length,1);
+const path=origin+'/mobile-authorize?challenge='+hash(verifier)+'&state='+state;
+const cookie='session='+SESSION_A;
+const otherCookie='session='+SESSION_B;
+async function confirmation(f){
+  const form=await f.handler.fetch(new Request(path,{headers:{Cookie:cookie}}));
+  assert.equal(form.status,200);
+  assert.equal(form.headers.get('set-cookie'),null);
+  assert.match(form.headers.get('Cache-Control'),/no-store/);
+  const csrf=(await form.text()).match(/name="csrf" value="([^"]+)"/)[1];
+  assert.match(csrf,/^\d{10}\.[a-f0-9]{64}\.[a-f0-9]{64}$/);
+  return csrf;
+}
+test('authorization requires valid existing session, trusted browser context and signed confirmation',async()=>{
+  const f=fixture();
+  assert.equal((await f.handler.fetch(new Request(path))).status,303);
+  for(const context of [{Origin:origin},{Origin:'null'},{},{Origin:'null','Sec-Fetch-Site':'same-origin'}]){
+    const csrf=await confirmation(f);
+    const post=(headers={},csrfValue=csrf,url=path)=>f.handler.fetch(new Request(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Cookie:cookie,...context,...headers},body:'csrf='+csrfValue}));
+    assert.equal((await post({Cookie:''})).status,401);
+    assert.equal((await post({Cookie:otherCookie})).status,403);
+    assert.equal((await post({},state)).status,403);
+    assert.equal((await post({Origin:'https://other.test'})).status,403);
+    assert.equal((await post({'Sec-Fetch-Site':'cross-site'})).status,403);
+    assert.equal((await post({'Sec-Fetch-Site':'same-site'})).status,403);
+    assert.equal((await post({},csrf,path.replace(state,code))).status,403);
+    assert.equal((await post({},csrf,path.replace(hash(verifier),hash(code)))).status,403);
+    assert.equal((await post({},csrf+'&csrf='+csrf)).status,403);
+    const [expiry,nonce,sig]=csrf.split('.');
+    assert.equal((await post({},String(Number(expiry)+1)+'.'+nonce+'.'+sig)).status,403);
+    const count=f.calls.length;
+    const res=await post();
+    assert.equal(res.status,303);
+    assert.match(res.headers.get('Location'),/^eclat-reader:\/\/auth\?code=[a-f0-9]{64}&state=/);
+    assert.equal(f.calls.length,count+1);
   }
 });
+test('expired signed confirmation fails even when signature and session remain valid',async()=>{
+  const f=fixture();
+  const original=Date.now;
+  try{
+    const csrf=await confirmation(f);
+    const future=original()+301000;Date.now=()=>future;
+    const res=await f.handler.fetch(new Request(path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Origin:'null',Cookie:cookie},body:'csrf='+csrf}));
+    assert.equal(res.status,403);assert.equal(f.calls.length,0);
+  }finally{Date.now=original;}
+});
+test('logout POST removes hashed session token; GET denied',async()=>{const f=fixture();assert.equal((await f.call('action=logout',auth)).status,405);assert.equal((await f.call('action=logout',auth,{})).status,200);assert.equal(f.calls[0].args[0],hash(token));});
