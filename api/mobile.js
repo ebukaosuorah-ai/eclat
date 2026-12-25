@@ -6,9 +6,12 @@ import {get} from '@vercel/blob';
 import {createMobileHandler} from '../lib/mobile-handler.js';
 import manifest from '../lib/mobile-editions.js';
 import {createAppleHandler} from '../lib/mobile-apple.js';
+import {createReviewAccess} from '../lib/mobile-review.js';
 import {verifyAppleIdentity} from '../lib/mobile-apple-verify.js';
 const enabled=()=>process.env.ECLAT_MOBILE_ENABLED==='1';
+const reviewAccess=createReviewAccess({sql,credentialDigest:()=>process.env.ECLAT_REVIEW_PASSWORD_SHA256,csrfKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET});
 const mobile=createMobileHandler({
+  reviewAccess,
   enabled,
   manifest,sql,getSessionUser,parseCookies,csrfKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET,publisherDigest:()=>process.env.ECLAT_PUBLISHER_EMAIL_SHA256,productIdsFor,
   getBlob:(pathname,options)=>get(pathname,options),
