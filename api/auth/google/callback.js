@@ -71,6 +71,7 @@ export default {
     const returnTo = isSafeReturnTo(rawReturnTo) ? rawReturnTo : '/'
 
     const headers = new Headers()
+    const mobileReturn = new URL(returnTo, 'https://www.eclat.lifestyle').pathname === '/mobile-authorize'
 
     // Double-submit CSRF guard: the state param must exactly match the
     // cookie set by this app's own outbound leg — never trust the
@@ -122,7 +123,9 @@ export default {
 
     let userId, raw, hash
     try {
-      const { rows: userRows } = await sql`
+      const { rows: userRows } = mobileReturn ? await sql`
+        SELECT id FROM users WHERE google_sub = ${sub} LIMIT 1
+      ` : await sql`
         INSERT INTO users (google_sub, email, name, picture, last_login_at)
         VALUES (${sub}, ${email}, ${name}, ${picture}, now())
         ON CONFLICT (google_sub) DO UPDATE SET
@@ -132,6 +135,7 @@ export default {
           last_login_at = now()
         RETURNING id
       `
+      if (!userRows.length) return redirectWithError(returnTo, headers)
       userId = userRows[0].id
       ;({ raw, hash } = newSessionToken())
       await sql`
@@ -148,7 +152,7 @@ export default {
 
     // Email list: runs after the response, so it can never delay or fail sign-in.
     const listEmail = payload.email_verified === true && normalizeEmail(email)
-    if (listEmail) {
+    if (listEmail && !mobileReturn) {
       waitUntil(
         signup(
           { email: listEmail, country: detectCountry(request.headers), method: 'Google sign-in' },

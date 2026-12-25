@@ -31,6 +31,7 @@ export default {
     authUrl.searchParams.set('response_type', 'code')
     authUrl.searchParams.set('scope', 'openid email profile')
     authUrl.searchParams.set('state', state)
+    if (new URL(returnTo, 'https://www.eclat.lifestyle').pathname === '/mobile-authorize') authUrl.searchParams.set('prompt', 'select_account')
 
     const headers = new Headers()
     headers.append(

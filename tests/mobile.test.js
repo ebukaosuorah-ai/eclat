@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createMobileHandler} from '../lib/mobile-handler.js';
+import {hash,pagePath,origin} from '../lib/mobile-protocol.js';
+const token='a'.repeat(64), verifier='b'.repeat(64), code='c'.repeat(64), state='d'.repeat(64);
+const image=Buffer.from([255,216,255,217]);
+const manifest={'4':{count:1,pages:[{width:1,height:1,bytes:image.length,sha256:hash(image)}]}};
+function fixture({enabled=true,subscribed=true,validSession=true,broken=false,corrupt=false}={}){
+  let reads=0,consumed=false;
+  const calls=[];
+  const sql=async(strings,...args)=>{
+    const q=strings.join('?');calls.push({q,args});
+    if(broken)throw Error('DB unavailable');
+    if(q.includes('FROM mobile_reader_sessions s'))return {rows:validSession&&args[0]===hash(token)?[{id:3}]:[]};
+    if(q.includes('FROM subscriptions'))return {rows:subscribed?[{active:1}]:[]};
+    if(q.includes('WITH used')){
+      if(consumed||args[0]!==hash(code)||args[1]!==hash(verifier))return {rows:[]};
+      consumed=true;return {rows:[{user_id:3}]};
+    }
+    if(q.includes('INSERT INTO mobile_reader_codes'))return {rows:[]};
+    return {rows:[]};
+  };
+  const deps={enabled:()=>enabled,manifest,sql,productIdsFor:()=>['legacy','live'],
+    getSessionUser:async()=>validSession?{user:{id:3}}:null,
+    parseCookies:val=>Object.fromEntries((val||'').split(';').map(c=>c.trim().split('='))),
+    serializeCookie:(k,v)=>k+'='+v+'; HttpOnly; Secure',cookieOptions:()=>({}),
+    getBlob:async(path,options)=>{reads++;assert.equal(path,'magazines/v1/issue-4/page-001.jpg');assert.equal(options.access,'private');return {statusCode:200,stream:new Response(corrupt?'tampered':image).body};}};
+  const handler=createMobileHandler(deps);
+  const call=(query,headers={},body,method)=>handler.fetch(new Request(origin+'/api/mobile?'+query,{method:method||(body!==undefined?'POST':'GET'),headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})}));
+  return {handler,call,reads:()=>reads,calls};
+}
+const auth={Authorization:'Bearer '+token};
+test('feature flag defaults to unavailable',async()=>assert.equal((await fixture({enabled:false}).call('action=status',auth)).status,503));
+test('anonymous and invalid tokens cannot retrieve blob',async()=>{for(const headers of [{},{Authorization:'Bearer '+code}]){const f=fixture();assert.equal((await f.call('action=page&issue=4&page=1',headers)).status,401);assert.equal(f.reads(),0);}});
+test('no active online subscription denies paid pages',async()=>{const f=fixture({subscribed:false});assert.equal((await f.call('action=page&issue=4&page=1',auth)).status,403);assert.equal(f.reads(),0);assert.deepEqual((await (await f.call('action=status',auth)).json()).issues,{});});
+test('valid online subscriber receives only the requested verified page',async()=>{const f=fixture();const res=await f.call('action=page&issue=4&page=1',auth);assert.equal(res.status,200);assert.match(res.headers.get('Cache-Control'),/no-store/);assert.equal((await res.json()).jpeg,image.toString('base64'));assert.equal(f.reads(),1);assert.match(f.calls[1].q,/stripe_product_id IN/);assert.match(f.calls[1].q,/status='active'/);});
+test('invalid page and path traversal are rejected',async()=>{const f=fixture();for(const query of ['issue=4&page=2','issue=4&page=001','issue=../4&page=1','issue=4&page=0','issue=5&page=1'])assert.equal((await f.call('action=page&'+query,auth)).status,404);assert.equal(f.reads(),0);});
+test('DB failures and tampered storage fail closed',async()=>{const f=fixture({broken:true});assert.equal((await f.call('action=page&issue=4&page=1',auth)).status,503);assert.equal(f.reads(),0);assert.equal((await fixture({corrupt:true}).call('action=page&issue=4&page=1',auth)).status,503);});
+test('authorization code is one use and requires correct verifier',async()=>{const f=fixture();assert.equal((await f.call('action=exchange',{}, {code,verifier:state})).status,401);const ok=await f.call('action=exchange',{}, {code,verifier});assert.equal(ok.status,200);const {token:issued}=await ok.json();assert.match(issued,/^[a-f0-9]{64}$/);assert.equal((await f.call('action=exchange',{}, {code,verifier})).status,401);assert.notEqual(f.calls[1].args[2],issued);});
+test('authorization requires a browser session, exact origin and CSRF confirmation',async()=>{const path=origin+'/mobile-authorize?challenge='+hash(verifier)+'&state='+state;const f=fixture();const form=await f.handler.fetch(new Request(path));assert.equal(form.status,200);const csrf=(await form.text()).match(/name="csrf" value="([a-f0-9]+)"/)[1];const cookie=form.headers.get('set-cookie').split(';')[0];const post=(headers,csrfValue=csrf)=>f.handler.fetch(new Request(path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',...headers},body:'csrf='+csrfValue}));assert.equal((await post({Origin:'https://other.test',Cookie:cookie})).status,403);assert.equal((await post({Origin:origin,Cookie:cookie},state)).status,403);const response=await post({Origin:origin,Cookie:cookie});assert.equal(response.status,303);assert.match(response.headers.get('Location'),/^eclat-reader:\/\/auth\?code=[a-f0-9]{64}&state=/);});
+test('logout POST removes hashed session token; GET denied',async()=>{const f=fixture();assert.equal((await f.call('action=logout',auth)).status,405);assert.equal((await f.call('action=logout',auth,{})).status,200);assert.equal(f.calls[0].args[0],hash(token));});

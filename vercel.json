@@ -11,6 +11,10 @@
   },
   "rewrites": [
     {
+      "source": "/mobile-authorize",
+      "destination": "/api/mobile?action=authorize"
+    },
+    {
       "source": "/assets/images/lifestyle/approved-edit-20261214.png",
       "destination": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KaUTzAL9D42IX2Mny6pSfTYg8d/19e4b206-4fc1-40d7-9143-a457256504f6.png"
     },
@@ -32,6 +36,32 @@
     }
   ],
   "headers": [
+    {
+      "source": "/api/mobile",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/mobile-authorize",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
