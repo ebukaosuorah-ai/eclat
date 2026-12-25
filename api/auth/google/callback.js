@@ -34,6 +34,7 @@ import {
   serializeCookie,
 } from '../../../lib/session.js'
 import { detectCountry, normalizeEmail, signup } from '../../../lib/signup.js'
+import { grantPublisherAccess } from '../../../lib/mobile-publisher.js'
 
 const GOOGLE_JWKS = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
 
@@ -148,6 +149,18 @@ export default {
       // as every other failure path in this file, not an unhandled
       // rejection (WR-01).
       return redirectWithError(returnTo, headers)
+    }
+
+    // Complimentary publisher access is attached only to the existing account
+    // resolved by this verified Google subject, not to an arbitrary email input.
+    // No Stripe subscription or customer record is created.
+    if (mobileReturn && process.env.ECLAT_MOBILE_ENABLED === '1') {
+      try {
+        const granted = await grantPublisherAccess(sql, userId, payload, process.env.ECLAT_PUBLISHER_EMAIL_SHA256)
+        if (granted) console.info('mobile reader: publisher access confirmed')
+      } catch {
+        console.warn('mobile reader: publisher access not confirmed')
+      }
     }
 
     // Email list: runs after the response, so it can never delay or fail sign-in.

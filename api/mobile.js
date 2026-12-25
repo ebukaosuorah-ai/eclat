@@ -10,7 +10,7 @@ import {verifyAppleIdentity} from '../lib/mobile-apple-verify.js';
 const enabled=()=>process.env.ECLAT_MOBILE_ENABLED==='1';
 const mobile=createMobileHandler({
   enabled,
-  manifest,sql,getSessionUser,parseCookies,csrfKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET,productIdsFor,
+  manifest,sql,getSessionUser,parseCookies,csrfKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET,publisherDigest:()=>process.env.ECLAT_PUBLISHER_EMAIL_SHA256,productIdsFor,
   getBlob:(pathname,options)=>get(pathname,options),
 });
 
