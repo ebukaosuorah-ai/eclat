@@ -69,9 +69,15 @@ test('authorization requires valid existing session, trusted browser context and
     assert.equal((await post({},String(Number(expiry)+1)+'.'+nonce+'.'+sig)).status,403);
     const count=f.calls.length;
     const res=await post();
-    assert.equal(res.status,303);
-    assert.match(res.headers.get('Location'),/^eclat-reader:\/\/auth\?code=[a-f0-9]{64}&state=/);
+    assert.equal(res.status,200);
+    assert.equal(res.headers.get('Location'),null);
+    assert.match(res.headers.get('Cache-Control'),/no-store/);
+    const body=await res.text();
+    const link=body.match(/href="eclat-reader:\/\/auth\?code=([a-f0-9]{64})&amp;state=([a-f0-9]{64})"/);
+    assert.ok(link);assert.equal(link[2],state);assert.match(body,/Open ÉCLAT/);
     assert.equal(f.calls.length,count+1);
+    assert.equal(f.calls.at(-1).args[0],hash(link[1]));
+    assert.equal(f.calls.at(-1).args[1],hash(verifier));
   }
 });
 test('expired signed confirmation fails even when signature and session remain valid',async()=>{
