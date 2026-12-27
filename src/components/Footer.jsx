@@ -3,7 +3,7 @@ import { rooms } from '../data/journal.js'
 export default function Footer(){
   return <footer className="footer">
     <div className="press-footer">
-      <div><Link to="/" className="footer__mark" aria-label="ÉCLAT — home"><img className="eclat-brand-image" src="/assets/images/brand/eclat-official-wordmark-20261227.webp" alt="ÉCLAT" width="888" height="274" loading="lazy" /></Link><p>Published by ÉCLAT Lifestyle LLC<br/>Minnesota, USA · © 2026</p></div>
+      <div><Link to="/" className="footer__mark" aria-label="ÉCLAT — home"><img className="eclat-brand-image" src="/assets/images/brand/eclat-official-wordmark-20261227-v2.webp" alt="ÉCLAT" width="888" height="274" loading="lazy" /></Link><p>Published by ÉCLAT Lifestyle LLC<br/>Minnesota, USA · © 2026</p></div>
       <nav aria-label="Magazine"><h2>Magazine</h2><Link to="/">Home</Link>
         <Link to="/editors-letter">Editor’s Letter</Link><Link to="/archive">Archive</Link>
         <Link to="/books">Books</Link><Link to="/writings">Writings</Link><Link to="/videos">Videos</Link>

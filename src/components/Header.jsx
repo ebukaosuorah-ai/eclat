@@ -130,7 +130,7 @@ export default function Header() {
     <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="header__inner">
         <div className="brand-home"><Link to="/" className="wordmark" aria-label="Éclat — home">
-          <img className="eclat-brand-image" src="/assets/images/brand/eclat-official-wordmark-20261227.webp" alt="ÉCLAT" width="888" height="274" />
+          <img className="eclat-brand-image" src="/assets/images/brand/eclat-official-wordmark-20261227-v2.webp" alt="ÉCLAT" width="888" height="274" />
         </Link><Link to="/" className="home-link">Home</Link></div>
 
         <button

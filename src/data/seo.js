@@ -3,7 +3,7 @@ import { features } from './discovery.js'
 import { SITE, editions, writings } from './content.js'
 import { editorialImage, editorialStories } from './editorial.js'
 
-const DEFAULT_OG = '/assets/images/og/eclat-official-20261227.webp'
+const DEFAULT_OG = '/assets/images/og/eclat-official-20261227-v2.webp'
 
 /** Per-route <head> metadata. Consumed at runtime by useSeo() and at build time by prerender.js. */
 export const staticSeo = {
