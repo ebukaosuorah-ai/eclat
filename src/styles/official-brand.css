@@ -1,0 +1,11 @@
+/* Official ÉcLaT õ wordmark, approved 2026-12-27. Keep proportions and contrast. */
+.wordmark:has(.eclat-brand-image),
+.footer__mark:has(.eclat-brand-image) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+.eclat-brand-image { display: block; height: auto; max-width: 100%; object-fit: contain; }
+.wordmark .eclat-brand-image { width: clamp(110px, 10.5vw, 142px); }
+.footer__mark .eclat-brand-image { width: 150px; }

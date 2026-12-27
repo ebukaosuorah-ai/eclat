@@ -30,6 +30,7 @@ import SubscribeSuccess from './routes/SubscribeSuccess.jsx'
 import Account from './routes/Account.jsx'
 import NotFound from './routes/NotFound.jsx'
 import './styles/eclat.css'
+import './styles/official-brand.css'
 
 /** Reset scroll on route change, but not when only the query string moves. */
 function ScrollToTop() {
