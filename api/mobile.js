@@ -1,3 +1,4 @@
+import {routeMobileRequest} from '../lib/mobile-public-catalog.mjs';
 import {sql} from '../lib/db.js';
 import {getSessionUser} from '../lib/session-user.js';
 import {parseCookies} from '../lib/session.js';
@@ -18,4 +19,5 @@ const mobile=createMobileHandler({
 });
 
 const apple=createAppleHandler({enabled:()=>enabled()&&Boolean(process.env.ECLAT_APPLE_SIGNIN_PRIVATE_KEY&&process.env.ECLAT_APPLE_SIGNIN_KEY_ID&&process.env.ECLAT_APPLE_TEAM_ID),nonceKey:()=>process.env.ECLAT_APPLE_NONCE_SECRET,sql,verifyIdentity:verifyAppleIdentity});
-export default {fetch(request){return ['apple-start','apple-finish'].includes(new URL(request.url).searchParams.get('action'))?apple.fetch(request):mobile.fetch(request);}};
+export default {fetch(request){return routeMobileRequest(request,{apple,mobile});}};
+
