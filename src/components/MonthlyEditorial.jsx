@@ -5,9 +5,9 @@ import {
 import { useEditorialTime } from '../lib/EditorialClock.jsx'
 import '../styles/monthly-editorial.css'
 
-export function SeriesStories({ series }) {
+export function SeriesStories({ series, excludePath }) {
   const time = useEditorialTime()
-  const stories = publishedStories(time, series)
+  const stories = publishedStories(time, series).filter(story => story.path !== excludePath)
   if (!stories.length) return null
 
   return (
