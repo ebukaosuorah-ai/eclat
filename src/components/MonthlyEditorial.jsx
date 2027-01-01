@@ -25,7 +25,7 @@ export function SeriesStories({ series, excludePath }) {
   )
 }
 
-export default function MonthlyEditorial() {
+export default function MonthlyEditorial({ excludePath }) {
   const time = useEditorialTime()
   const stories = publishedStories(time)
   const [digest] = editorialDigests
@@ -33,9 +33,9 @@ export default function MonthlyEditorial() {
     .sort((first, second) => Date.parse(second.publishAt) - Date.parse(first.publishAt))
   const featured = Object.keys(seriesNames)
     .map(series => stories.find(story => story.series === series))
-    .filter(Boolean)
+    .filter(story => story && story.path !== excludePath)
 
-  if (!featured.length) return null
+  if (!featured.length && !digest) return null
 
   return (
     <section className="section monthly-editorial" aria-labelledby="monthly-editorial-heading">

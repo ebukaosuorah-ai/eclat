@@ -13,6 +13,7 @@ import LagosWeekendTeaser from '../components/LagosWeekendTeaser.jsx'
 import EclatTableTeaser from '../components/EclatTableTeaser.jsx'
 import SignupForm from '../components/SignupForm.jsx'
 import MonthlyEditorial from '../components/MonthlyEditorial.jsx'
+import { publishedStories } from '../data/editorial.js'
 import { seasonalTheme } from '../data/seasonal-themes.js'
 import { useEditorialTime } from '../lib/EditorialClock.jsx'
 import '../styles/seasonal-themes.css'
@@ -105,7 +106,9 @@ function buildFan(eds) {
 export default function Home() {
   const films = useBookFilms()
   const [snowPaused, setSnowPaused] = useState(false)
-  const theme = seasonalTheme(useEditorialTime())
+  const editorialTime = useEditorialTime()
+  const theme = seasonalTheme(editorialTime)
+  const [artFeature] = publishedStories(editorialTime, 'art')
   const holiday = theme === 'holiday'
   const navigate = useNavigate()
   const { setFlipFrom } = useApp()
@@ -296,6 +299,7 @@ export default function Home() {
           SCROLL
         </p>
       </section>
+      {artFeature && <ArtRoomTeaser story={artFeature} />}
       <Today />
       <section className="passport-band" aria-labelledby="passport-title">
         <img src={photographs[3].image} alt="" loading="lazy" />
@@ -452,8 +456,8 @@ export default function Home() {
         </div>
       </section>
 
-      <MonthlyEditorial />
-      <ArtRoomTeaser />
+      <MonthlyEditorial excludePath={artFeature?.path} />
+      {!artFeature && <ArtRoomTeaser />}
       <EclatEditTeaser />
       <div className="home-pair">
       <LagosWeekendTeaser />
