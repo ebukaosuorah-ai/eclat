@@ -22,16 +22,6 @@ export const cities = [
     "path": "/travel/cape-town"
   },
   {
-    "city": "Marrakech",
-    "country": "Morocco",
-    "region": "Africa",
-    "body": "Let a colour set the itinerary. Begin with the blue walls of Jardin Majorelle and watch the way a palm frond breaks the colour into light and shade. Reserve a timed visit before setting out.",
-    "url": "https://www.jardinmajorelle.com/en/",
-    "label": "Jardin Majorelle",
-    "photo": 20,
-    "path": "/passport/marrakech"
-  },
-  {
     "city": "Paris",
     "country": "France",
     "region": "Europe",

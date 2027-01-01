@@ -18,7 +18,11 @@ test('65 published stories organized under five topics, no future issues',()=>{
 });
 test('production catalog compatible with current native client and repeat generation',()=>{
   const valid=validateCatalog(snapshot);assert.deepEqual(valid.items.filter(x=>x.kind==='archive').map(x=>x.id).sort(),['issue-1','issue-2','issue-3','issue-4']);
-  assert.equal(valid.items.filter(x=>x.id.startsWith('free-archive-')).length,5);
+  assert.equal(valid.items.filter(x=>x.kind==='lifestyle').length,5);
+  assert.ok(valid.items.some(x=>x.title==='The Modern Gentleman' && x.body.length>3));
+  assert.ok(valid.items.filter(x=>x.kind==='lifestyle').every(x=>x.label.match(/^Issue [1-4] · Complimentary$/)));
+  assert.ok(valid.items.every(x=>x.title!=='Marrakech'));
+  assert.equal(valid.removedIds.length,5);
   assert.deepEqual(validateCatalog(withFreeArchiveCatalog(snapshot)),valid);
   assert.throws(()=>withFreeArchiveCatalog({...snapshot,items:[...snapshot.items,{id:"issue-5",kind:"archive"}]}));
 });
