@@ -18,7 +18,7 @@ test('65 published stories organized under five topics, no future issues',()=>{
 });
 test('production catalog compatible with current native client and repeat generation',()=>{
   const valid=validateCatalog(snapshot);assert.deepEqual(valid.items.filter(x=>x.kind==='archive').map(x=>x.id).sort(),['issue-1','issue-2','issue-3','issue-4']);
-  assert.equal(valid.items.filter(x=>x.kind==='lifestyle').length,6);
+  assert.equal(valid.items.filter(x=>x.kind==='lifestyle').length,7);
   assert.ok(valid.items.filter(x=>x.kind==='lifestyle').every(x=>x.imageUrl.endsWith('-fit-v1.jpg')));
   const fashion=valid.items.find(x=>x.id==='lifestyle-fashion');
   assert.equal(fashion.title,'Seven African fashion labels to know');
@@ -27,6 +27,13 @@ test('production catalog compatible with current native client and repeat genera
   assert.ok(valid.items.some(x=>x.title==='The Modern Gentleman' && x.body.length>3));
   assert.ok(valid.items.filter(x=>x.kind==='lifestyle'&&x.id!=='lifestyle-fashion').every(x=>x.label.match(/^Issue [1-4] · Complimentary$/)));
   assert.ok(valid.items.every(x=>x.title!=='Marrakech'));
+  const ride=valid.items.find(x=>x.id==='reading-3-the-ride-home');
+  assert.equal(ride.title,'The Ride Home');
+  assert.equal(ride.label,'Issue 3 · Complimentary');
+  assert.equal(ride.url,'https://www.eclat.lifestyle/editions/3');
+  assert.ok(ride.body[0].text.startsWith('I called Tony'));
+  assert.ok(ride.body.at(-1).text.endsWith('I should call him more often.'));
+  assert.equal(valid.items.at(-1).id,ride.id);
   assert.equal(valid.removedIds.length,5);
   assert.deepEqual(validateCatalog(withFreeArchiveCatalog(snapshot)),valid);
   assert.throws(()=>withFreeArchiveCatalog({...snapshot,items:[...snapshot.items,{id:"issue-5",kind:"archive"}]}));
