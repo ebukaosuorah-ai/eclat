@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,freeArchiveHref} from '../../lib/free-archive-policy.mjs'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { staticSeo } from '../data/seo.js'
@@ -127,12 +128,11 @@ export default function Account() {
               // Billing history section still renders below.
               <div className="upsell">
                 <p className="upsell__text">
-                  You don't have an active subscription yet. Subscribe to unlock full issues,
-                  books, and more.
+                  {FREE_BACK_ISSUES_ACTIVE ? 'Released magazines are free. No subscription is needed to read the archive.' : "You don't have an active subscription yet. Subscribe to unlock full issues, books, and more."}
                 </p>
-                <Link to="/subscribe" className="btn btn--sm btn--accent">
-                  Subscribe
-                </Link>
+                {FREE_BACK_ISSUES_ACTIVE ? <a href={freeArchiveHref} className="btn btn--sm btn--accent">Read free</a> : (
+                  <Link to="/subscribe" className="btn btn--sm btn--accent">Subscribe</Link>
+                )}
               </div>
             ) : (
               // Per-product panels in fixed D-16 order, held products only (§1).

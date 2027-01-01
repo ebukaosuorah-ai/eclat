@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { staticSeo } from '../data/seo.js'
@@ -159,8 +160,7 @@ export default function Subscribe() {
           Subscribe to Éclat
         </h1>
         <p className="lede" style={{ margin: '0 0 16px', maxWidth: '52ch', fontSize: 16 }}>
-          Full archive, all books, every essay, and each new edition as it
-          publishes.
+          {FREE_BACK_ISSUES_ACTIVE?'Read our released digital magazines free. Choose a printed edition or book below.':'Full archive, all books, every essay, and each new edition as it publishes.'}
         </p>
 
         {showEntitlementNotice && (
@@ -188,8 +188,9 @@ export default function Subscribe() {
           </div>
         )}
 
+        {FREE_BACK_ISSUES_ACTIVE&&<p><a href={freeArchiveHref} className="btn">Read ÉCLAT free</a></p>}
         <div className="plans" role="group" aria-label="Choose a product">
-          {PRODUCTS.map((product) => (
+          {PRODUCTS.filter(product=>!isFreeOnlineProduct(product.key)).map((product) => (
             <ProductTile
               key={product.key}
               product={product}

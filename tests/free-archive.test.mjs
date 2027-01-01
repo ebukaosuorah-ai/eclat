@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createFreeArchiveHandler} from '../lib/free-archive.mjs';
+const sample=Buffer.from([0xff,0xd8,0xff,0xd9]); // synthetic marker bytes, not production content
+const entry={width:1,height:1,bytes:sample.length,sha256:createHash('sha256').update(sample).digest('hex')};
+const manifest=Object.fromEntries(['1','2','3','4','5'].map(id=>[id,{count:1,pages:[entry]}]));
+let reads=[];
+const handler=(opts={})=>createFreeArchiveHandler({enabled:()=>true,manifest,getBlob:async(path)=>{reads.push(path);return{statusCode:200,stream:new Response(sample).body}},...opts});
+const req=(q,opts)=>new Request('https://www.eclat.lifestyle/api/mobile?'+q,opts);
+test('off by default returns no pages',async()=>{const r=await handler({enabled:()=>false})(req('action=free-page&issue=1&page=1'));assert.equal(r.status,404)});
+test('status only includes previously published issues',async()=>{const r=await handler()(req('action=free-status'));assert.deepEqual(await r.json(),{enabled:true,issues:{'issue-1':1,'issue-2':1,'issue-3':1,'issue-4':1}})});
+test('anonymous index, no subscriber account required',async()=>{const r=await handler()(req('action=free-archive'));const h=await r.text();assert.equal(r.status,200);assert.match(h,/Issue 4/);assert.doesNotMatch(h,/Issue 5/)});
+test('web reader contains bounded page navigation',async()=>{const r=await handler()(req('action=free-archive&issue=1&page=1'));const h=await r.text();assert.match(h,/Page 1 of 1/);assert.match(h,/free-image/);assert.match(h,/Last page/)});
+test('native JSON uses only allowed private blob path',async()=>{reads=[];const r=await handler()(req('action=free-page&issue=3&page=1'));assert.deepEqual(await r.json(),{page:1,width:1,height:1,jpeg:sample.toString('base64')});assert.deepEqual(reads,['magazines/v1/issue-3/page-001.jpg'])});
+test('anonymous JPEG returns image only',async()=>{const r=await handler()(req('action=free-image&issue=4&page=1'));assert.equal(r.headers.get('Content-Type'),'image/jpeg');assert.deepEqual(Buffer.from(await r.arrayBuffer()),sample)});
+test('issue 5, invalid page, traversal, duplicated and arbitrary path rejected before storage',async()=>{reads=[];for(const q of ['action=free-page&issue=5&page=1','action=free-page&issue=1&page=2','action=free-page&issue=../1&page=1','action=free-page&issue=1&issue=2&page=1','action=free-page&issue=1&page=1&path=private','action=free-page&issue=01&page=1','action=free-page&issue=1&page=001'])assert.ok((await handler()(req(q))).status>=400);assert.equal(reads.length,0)});
+test('non-GET denied',async()=>{assert.equal((await handler()(req('action=free-status',{method:'POST'}))).status,405)});
+test('bad hash, oversized stream and storage failures rejected',async()=>{for(const data of [Buffer.from([0xff,0xd8,0xff,0x00]),Buffer.alloc(5),null]){const r=await handler({getBlob:async()=>data?{statusCode:200,stream:new Response(data).body}:null})(req('action=free-page&issue=1&page=1'));assert.equal(r.status,503)}});
+test('unrelated actions do not expose account or other endpoints',async()=>{assert.equal((await handler()(req('action=status'))).status,404)});

@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
@@ -112,7 +113,7 @@ export default function Archive() {
               </Cover>
               <div className="cover-meta">
                 <span>{ed.date}</span>
-                <span>Preview free</span>
+                <span>{isFreeBackIssue(ed.no)?'Read free':'Preview free'}</span>
               </div>
             </Link>
           ))}

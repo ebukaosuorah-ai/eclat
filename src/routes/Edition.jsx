@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
@@ -196,7 +197,15 @@ export default function Edition() {
 
       {/* --- article body / paywall --- */}
       <section className="section" style={{ padding: '60px var(--gut) 130px' }}>
-        {kind === 'entitled' && paragraphs ? (
+        {isFreeBackIssue(ed.no) ? (
+          <div className="prose" style={{borderTop:'1px solid var(--line)',paddingTop:56}}>
+            <p className="eyebrow eyebrow--accent">Complimentary digital edition</p>
+            <h2 className="h2">Read this issue</h2>
+            <p>No subscription or sign-in required.</p>
+            <a className="btn" href={freeIssueHref(ed.no)}>Read free</a>
+            <p><Link to="/subscribe?product=eclat-hardcopy">Order printed magazines</Link></p>
+          </div>
+        ) : kind === 'entitled' && paragraphs ? (
           <div className="prose" style={{ borderTop: '1px solid var(--line)', paddingTop: 56 }}>
             <p className="eyebrow eyebrow--accent" style={{ marginBottom: 22 }}>
               Full issue unlocked

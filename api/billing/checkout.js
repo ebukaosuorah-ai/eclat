@@ -15,6 +15,7 @@
  * `interval` selects which one; defaults to monthly if omitted/invalid.
  */
 import { sql } from '../../lib/db.js'
+import {isFreeOnlineProduct,freeArchiveHref} from '../../lib/free-archive-policy.mjs'
 import { ECLAT_ONLINE_LIVE_PRODUCT, isProductKey, productIdsFor } from '../../lib/products.js'
 import { hashToken, parseCookies } from '../../lib/session.js'
 import { checkoutProductFor, stripeForProductId } from '../../lib/stripe.js'
@@ -80,6 +81,7 @@ export default {
     if (!isProductKey(key)) {
       return new Response('Unknown product', { status: 400 })
     }
+    if (isFreeOnlineProduct(key)) return redirectTo(freeArchiveHref,request)
     if (key === 'book-hardcopy') {
       return redirectTo('/books', request)
     }

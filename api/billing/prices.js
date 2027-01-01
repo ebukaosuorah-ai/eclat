@@ -15,6 +15,7 @@
 import { editorialResponse, isEditorialPath } from '../../lib/editorial-response.js'
 import { sitemapResponse } from '../../lib/sitemap-response.js'
 import { PRODUCTS } from '../../lib/products.js'
+import {isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 
 export default {
   async fetch(request) {
@@ -35,6 +36,7 @@ export default {
     const { checkoutProductFor, stripeForProductId } = await import('../../lib/stripe.js')
     const products = {}
     for (const key of Object.keys(PRODUCTS)) {
+      if(isFreeOnlineProduct(key))continue
       try {
         const product = checkoutProductFor(key)
         const stripe = stripeForProductId(product.productId)

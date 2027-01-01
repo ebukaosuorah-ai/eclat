@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { Link } from 'react-router-dom'
 import { rooms } from '../data/journal.js'
 export default function Footer(){
@@ -7,7 +8,7 @@ export default function Footer(){
       <nav aria-label="Magazine"><h2>Magazine</h2><Link to="/">Home</Link>
         <Link to="/editors-letter">Editor’s Letter</Link><Link to="/archive">Archive</Link>
         <Link to="/books">Books</Link><Link to="/writings">Writings</Link><Link to="/videos">Videos</Link>
-        <Link to="/subscribe">Subscribe</Link><Link to="/account">Account</Link>
+        {FREE_BACK_ISSUES_ACTIVE&&<a href={freeArchiveHref}>Read free</a>}<Link to="/subscribe">{FREE_BACK_ISSUES_ACTIVE?'Print & books':'Subscribe'}</Link><Link to="/account">Account</Link>
       </nav>
       <nav aria-label="Departments"><h2>Departments</h2>
         <Link to="/passport">The ÉCLAT Passport</Link><Link to="/list">The ÉCLAT List</Link>

@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { Spotlight, useBookFilms } from '../components/BookFilms.jsx'
 import TripLink from '../components/TripLink.jsx'
 import { Credit } from '../components/Reading.jsx'
@@ -474,9 +475,7 @@ export default function Home() {
             <p className="cta__lede">
               Six issues a year
             </p>
-            <Link to="/subscribe" className="btn btn--light btn--lg">
-              {onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}
-            </Link>
+            {FREE_BACK_ISSUES_ACTIVE?<a href={freeArchiveHref} className="btn btn--light btn--lg">Read ÉCLAT free</a>:<Link to="/subscribe" className="btn btn--light btn--lg">{onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}</Link>}
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import {FREE_BACK_ISSUES_ACTIVE,isFreeBackIssue,freeArchiveHref,freeIssueHref,isFreeOnlineProduct} from '../../lib/free-archive-policy.mjs'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useScrolled } from '../lib/motion.js'
@@ -255,9 +256,7 @@ export default function Header() {
               <span className="signin-note">Adds you to our email list</span>
             </span>
           )}
-          <Link to="/subscribe" className="btn btn--sm">
-            Subscribe
-          </Link>
+          {FREE_BACK_ISSUES_ACTIVE?<a href={freeArchiveHref} className="btn btn--sm">Read free</a>:<Link to="/subscribe" className="btn btn--sm">Subscribe</Link>}
         </nav>
       </div>
 

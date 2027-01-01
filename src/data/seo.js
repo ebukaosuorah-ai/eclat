@@ -73,7 +73,7 @@ export const staticSeo = {
   '/subscribe': {
     title: 'Subscribe — Éclat',
     description:
-      'Full archive, all books, every essay, and each new edition as it publishes. $9/month or $84/year.',
+      'Read released digital ÉCLAT magazines free. Shop printed editions and books.',
     og: DEFAULT_OG,
     robots: 'noindex,follow',
   },

@@ -3,6 +3,7 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {buildPublicCatalog,serializeCatalog} from '../lib/mobile-public-catalog-builder.mjs';
 import {validateCatalog} from '../lib/mobile-catalog-build6-validator.mjs';
+import {withFreeArchiveCatalog} from '../lib/free-archive-catalog.mjs';
 
 // Run at the website repository root, BEFORE committing a website-content publication.
 // Existing revision remains unchanged if the published catalog data has not changed.
@@ -34,7 +35,7 @@ function jpegInfo(path) {
   throw new Error('Missing JPEG dimensions: '+path);
 }
 const baseRevision = previous?.revision || 1;
-const catalog = buildPublicCatalog({editions,books,manifest,revision:baseRevision,getImage:jpegInfo});
+const catalog = withFreeArchiveCatalog(buildPublicCatalog({editions,books,manifest,revision:baseRevision,getImage:jpegInfo}));
 validateCatalog(catalog);
 if(previous && JSON.stringify(catalog)===JSON.stringify(previous)){
   console.log('Catalog unchanged. Revision '+baseRevision);
