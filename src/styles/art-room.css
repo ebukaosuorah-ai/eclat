@@ -19,6 +19,13 @@
   margin: 0 0 14px;
 }
 
+.art-room__lead {
+  max-width: 960px;
+  margin-inline: auto;
+  margin-bottom: clamp(48px, 8vw, 96px);
+  border-top: 0;
+}
+
 .art-room__artist {
   color: var(--muted);
   margin: 12px 0;
