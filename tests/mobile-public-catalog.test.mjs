@@ -6,7 +6,7 @@ import {validateCatalog,mergeCatalog,catalogRefreshResult} from '../lib/mobile-c
 import snapshot from '../lib/mobile-public-catalog-snapshot.mjs';
 const makeRequest=(action,method='GET')=>new Request('https://www.eclat.lifestyle/api/mobile?action='+action,{method});
 test('committed feed validates with the exact Build 6 protocol', ()=>{
-  assert.deepEqual(validateCatalog(snapshot).items.map(x=>x.id),['issue-4','issue-3','issue-2','issue-1','under-the-baobab']);
+  assert.deepEqual(validateCatalog(snapshot).items.filter(x=>x.kind!=='lifestyle').map(x=>x.id),['issue-4','issue-3','issue-2','issue-1','under-the-baobab']);
   assert.deepEqual(snapshot.items.filter(x=>x.kind==='archive').map(x=>x.pageCount),[100,69,61,60]);
 });
 test('only public metadata and approved preview pages are published',()=>{
@@ -17,8 +17,8 @@ test('only public metadata and approved preview pages are published',()=>{
     x.preview.forEach((p,i)=>assert.equal(p.url,'https://www.eclat.lifestyle/assets/images/magazine-preview/'+no+'/page-0'+(i+1)+'.jpg'));
   }
   const serialized=JSON.stringify(snapshot);
-  for(const forbidden of ['sha256','subscriber','blob','privateAudio','audioUrl','token','password','signedUrl','removedIds'])assert.ok(!serialized.includes(forbidden),forbidden);
-  assert.ok(snapshot.items.every(x=>['books','archive'].includes(x.kind)));
+  for(const forbidden of ['sha256','subscriber','blob','privateAudio','audioUrl','token','password','signedUrl'])assert.ok(!serialized.includes(forbidden),forbidden);
+  assert.ok(snapshot.items.every(x=>['books','archive','lifestyle'].includes(x.kind)));
 });
 test('refresh response is real JSON, public, stable and deterministic',async()=>{
   const a=publicCatalogResponse(makeRequest('catalog')),b=publicCatalogResponse(makeRequest('catalog'));

@@ -18,9 +18,14 @@ test('65 published stories organized under five topics, no future issues',()=>{
 });
 test('production catalog compatible with current native client and repeat generation',()=>{
   const valid=validateCatalog(snapshot);assert.deepEqual(valid.items.filter(x=>x.kind==='archive').map(x=>x.id).sort(),['issue-1','issue-2','issue-3','issue-4']);
-  assert.equal(valid.items.filter(x=>x.kind==='lifestyle').length,5);
+  assert.equal(valid.items.filter(x=>x.kind==='lifestyle').length,6);
+  assert.ok(valid.items.filter(x=>x.kind==='lifestyle').every(x=>x.imageUrl.endsWith('-fit-v1.jpg')));
+  const fashion=valid.items.find(x=>x.id==='lifestyle-fashion');
+  assert.equal(fashion.title,'Seven African fashion labels to know');
+  assert.equal(fashion.credit.license,'CC BY-SA 4.0');
+  assert.equal(fashion.body.length,7);
   assert.ok(valid.items.some(x=>x.title==='The Modern Gentleman' && x.body.length>3));
-  assert.ok(valid.items.filter(x=>x.kind==='lifestyle').every(x=>x.label.match(/^Issue [1-4] · Complimentary$/)));
+  assert.ok(valid.items.filter(x=>x.kind==='lifestyle'&&x.id!=='lifestyle-fashion').every(x=>x.label.match(/^Issue [1-4] · Complimentary$/)));
   assert.ok(valid.items.every(x=>x.title!=='Marrakech'));
   assert.equal(valid.removedIds.length,5);
   assert.deepEqual(validateCatalog(withFreeArchiveCatalog(snapshot)),valid);
